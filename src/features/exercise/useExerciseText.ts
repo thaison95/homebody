@@ -78,7 +78,12 @@ export function useExerciseText() {
 
       /** Technique steps in the UI language when translated, else in English. */
       instructions: (exercise: Exercise): { items: readonly string[]; lang: string } => {
-        const localized = format.locale === 'ru' ? exercise.instructions.ru : undefined;
+        const localized =
+          format.locale === 'ru'
+            ? exercise.instructions.ru
+            : format.locale === 'vi'
+              ? exercise.instructions.vi
+              : undefined;
         return localized
           ? { items: localized, lang: format.locale }
           : { items: exercise.instructions.en, lang: 'en' };

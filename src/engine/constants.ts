@@ -180,6 +180,10 @@ export const TEMPLATES: Record<TemplateId, { variant: number; slots: readonly Pa
   },
   GA: { variant: 0, slots: ['squat', 'hinge', 'lunge', 'glute', 'calves', 'core'] },
   GB: { variant: 1, slots: ['hinge', 'squat', 'lunge', 'glute', 'calves', 'core'] },
+  BM1: { variant: 0, slots: ['hinge', 'pull_vertical', 'push_horizontal', 'rear_delts'] },
+  BM2: { variant: 1, slots: ['lunge', 'core', 'core', 'forearms'] },
+  BM3: { variant: 2, slots: ['hinge', 'rear_delts', 'push_horizontal', 'forearms'] },
+  BMQ: { variant: 0, slots: ['hinge', 'pull_vertical', 'lunge', 'rear_delts'] },
 };
 
 /** Which templates rotate through the week, by number of training days. */
@@ -191,6 +195,160 @@ export const SPLITS: Record<number, readonly TemplateId[]> = {
   5: ['UA', 'LA', 'FC', 'UB', 'LB'],
   6: ['PA', 'QA', 'GA', 'PB', 'QB', 'GB'],
   7: ['PA', 'QA', 'GA', 'PB', 'QB', 'GB', 'FC'],
+};
+
+export type FixedProgramSlot = {
+  pattern: PatternId;
+  exerciseId: string;
+  sets: number;
+  rest: number;
+  reps?: RepRange;
+};
+
+export type FixedProgramTemplate = {
+  minutes: number;
+  items: readonly FixedProgramSlot[];
+};
+
+/** Fixed templates for the Badminton & Home Strength routines (`tap-gemini.md`). */
+export const PROGRAM_SPLITS: Record<'badminton_30' | 'badminton_15', readonly TemplateId[]> = {
+  badminton_30: ['BM1', 'BM2', 'BM3'],
+  badminton_15: ['BMQ'],
+};
+
+export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>> = {
+  BM1: {
+    minutes: 30,
+    items: [
+      {
+        pattern: 'hinge',
+        exerciseId: 'Kettlebell_Swing',
+        sets: 3,
+        rest: 45,
+        reps: { target: 15, min: 12, max: 20 },
+      },
+      {
+        pattern: 'pull_vertical',
+        exerciseId: 'Pullups',
+        sets: 3,
+        rest: 60,
+        reps: { target: 7, min: 6, max: 8 },
+      },
+      {
+        pattern: 'push_horizontal',
+        exerciseId: 'Power_Twister_Bend',
+        sets: 3,
+        rest: 45,
+        reps: { target: 11, min: 10, max: 12 },
+      },
+      {
+        pattern: 'rear_delts',
+        exerciseId: 'External_Rotation_with_Band',
+        sets: 3,
+        rest: 60,
+        reps: { target: 15, min: 15, max: 15 },
+      },
+    ],
+  },
+  BM2: {
+    minutes: 30,
+    items: [
+      {
+        pattern: 'lunge',
+        exerciseId: 'Kettlebell_Goblet_Lunge',
+        sets: 3,
+        rest: 60,
+        reps: { target: 10, min: 8, max: 12 },
+      },
+      {
+        pattern: 'core',
+        exerciseId: 'Hanging_Leg_Raise',
+        sets: 3,
+        rest: 60,
+        reps: { target: 11, min: 10, max: 12 },
+      },
+      {
+        pattern: 'core',
+        exerciseId: 'Band_Woodchopper',
+        sets: 3,
+        rest: 45,
+        reps: { target: 12, min: 12, max: 12 },
+      },
+      {
+        pattern: 'forearms',
+        exerciseId: 'Band_Kettlebell_Wrist_Curl',
+        sets: 3,
+        rest: 45,
+        reps: { target: 18, min: 15, max: 20 },
+      },
+    ],
+  },
+  BM3: {
+    minutes: 30,
+    items: [
+      {
+        pattern: 'hinge',
+        exerciseId: 'Kettlebell_One-Legged_Deadlift',
+        sets: 3,
+        rest: 60,
+        reps: { target: 9, min: 8, max: 10 },
+      },
+      {
+        pattern: 'rear_delts',
+        exerciseId: 'Band_Face_Pull',
+        sets: 3,
+        rest: 45,
+        reps: { target: 15, min: 15, max: 15 },
+      },
+      {
+        pattern: 'push_horizontal',
+        exerciseId: 'Power_Twister_Bend',
+        sets: 3,
+        rest: 45,
+        reps: { target: 11, min: 10, max: 12 },
+      },
+      {
+        pattern: 'forearms',
+        exerciseId: 'Band_Wrist_Snap',
+        sets: 3,
+        rest: 45,
+        reps: { target: 20, min: 20, max: 20 },
+      },
+    ],
+  },
+  BMQ: {
+    minutes: 15,
+    items: [
+      {
+        pattern: 'hinge',
+        exerciseId: 'Kettlebell_Swing',
+        sets: 3,
+        rest: 20,
+        reps: { target: 15, min: 12, max: 20 },
+      },
+      {
+        pattern: 'pull_vertical',
+        exerciseId: 'Pullups',
+        sets: 3,
+        rest: 20,
+        reps: { target: 7, min: 6, max: 8 },
+      },
+      {
+        pattern: 'lunge',
+        exerciseId: 'Kettlebell_Goblet_Lunge',
+        sets: 3,
+        rest: 60,
+        reps: { target: 8, min: 6, max: 10 },
+      },
+      {
+        pattern: 'rear_delts',
+        exerciseId: 'External_Rotation_with_Band',
+        sets: 1,
+        rest: 30,
+        reps: { target: 18, min: 15, max: 20 },
+      },
+    ],
+  },
 };
 
 /** When nothing fits a slot, try this pattern instead. */

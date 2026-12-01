@@ -6,6 +6,8 @@ import {
   DELOAD_RIR,
   GOALS,
   PATTERN_FALLBACKS,
+  PROGRAM_SPLITS,
+  PROGRAM_TEMPLATES,
   SPLITS,
   TEMPLATES,
   TIMING,
@@ -196,6 +198,46 @@ function deloadSets(sets: number): number {
   return Math.max(Math.min(2, sets), sets - 1);
 }
 
+/** Builds a fixed template from a curated program while respecting swaps and exclusions. */
+function buildFixedTemplate(
+  template: TemplateId,
+  input: Pick<EngineInput, 'equipment' | 'swaps' | 'excluded'>,
+  catalog: Catalog,
+): TemplatePlan {
+  const spec = PROGRAM_TEMPLATES[template];
+  if (!spec) return { items: [], minutes: 0 };
+
+  const pool = catalog.list.filter((e) => !input.excluded[e.id]);
+  const used = new Set<string>();
+  const items: (SlotPick & { sets: number })[] = [];
+
+  spec.items.forEach((slot, index) => {
+    const key = slotKey(template, index);
+    const swapId = input.swaps[key];
+    const swap = swapId === undefined ? undefined : catalog.byId.get(swapId);
+
+    let exercise: Exercise | undefined;
+    if (
+      swap &&
+      hasEquipment(swap, input.equipment) &&
+      !used.has(swap.id) &&
+      !input.excluded[swap.id]
+    ) {
+      exercise = swap;
+    } else if (!input.excluded[slot.exerciseId] && !used.has(slot.exerciseId)) {
+      exercise = catalog.byId.get(slot.exerciseId);
+    } else {
+      exercise = candidates(slot.pattern, input.equipment, pool).find((e) => !used.has(e.id));
+    }
+
+    if (!exercise) return;
+    used.add(exercise.id);
+    items.push({ key, pattern: slot.pattern, exerciseId: exercise.id, sets: slot.sets });
+  });
+
+  return { items, minutes: spec.minutes };
+}
+
 /**
  * Builds the whole plan: one session per training day for the length of the
  * schedule, rotating through the templates of the split.
@@ -203,11 +245,19 @@ function deloadSets(sets: number): number {
 export function buildPlan(input: EngineInput, catalog: Catalog): Plan {
   const { schedule, profile } = input;
   const days = [...schedule.days].sort((a, b) => a - b);
-  const split = SPLITS[Math.min(7, Math.max(1, days.length))] ?? [];
+  const program = input.program ?? 'auto';
+  const isFixed = program !== 'auto';
+  const split = isFixed
+    ? days.length > 0
+      ? PROGRAM_SPLITS[program]
+      : []
+    : (SPLITS[Math.min(7, Math.max(1, days.length))] ?? []);
 
   const templates: Partial<Record<TemplateId, TemplatePlan>> = {};
   for (const template of new Set(split)) {
-    templates[template] = fitToTime(fillTemplate(template, input, catalog), input, catalog);
+    templates[template] = isFixed
+      ? buildFixedTemplate(template, input, catalog)
+      : fitToTime(fillTemplate(template, input, catalog), input, catalog);
   }
 
   const block = schedule.deload ? BLOCK_WITH_DELOAD : BLOCK_WITHOUT_DELOAD;
@@ -226,6 +276,7 @@ export function buildPlan(input: EngineInput, catalog: Catalog): Plan {
     const phase = block[week % block.length];
     const deload = phase === 'deload';
     const shift = shifts.reduce((total, s) => total + (id >= s.at ? s.days : 0), 0);
+    const fixedSpec = isFixed ? PROGRAM_TEMPLATES[template] : undefined;
 
     sessions.push({
       id,
@@ -236,14 +287,15 @@ export function buildPlan(input: EngineInput, catalog: Catalog): Plan {
       deload,
       rir: typeof phase === 'number' ? phase : DELOAD_RIR,
       minutes: templatePlan.minutes,
-      items: templatePlan.items.map((item) => {
+      items: templatePlan.items.map((item, idx) => {
         const exercise = catalog.byId.get(item.exerciseId);
         if (!exercise) throw new Error(`Unknown exercise id "${item.exerciseId}"`);
+        const fixedSlot = fixedSpec?.items[idx];
         return {
           ...item,
           sets: deload ? deloadSets(item.sets) : item.sets,
-          reps: repRange(exercise, profile.goal),
-          rest: restSeconds(exercise, profile.goal),
+          reps: fixedSlot?.reps ?? repRange(exercise, profile.goal),
+          rest: fixedSlot?.rest ?? restSeconds(exercise, profile.goal),
         };
       }),
     });

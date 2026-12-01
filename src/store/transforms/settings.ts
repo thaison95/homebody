@@ -1,5 +1,5 @@
 import type { EquipmentId } from '@/data';
-import type { EquipmentConfig, IsoDate, Profile, Schedule } from '@/engine';
+import type { EquipmentConfig, IsoDate, Profile, ProgramId, Schedule } from '@/engine';
 
 import type { AppState } from '../schema';
 import type { Patch, Snapshot } from '../types';
@@ -8,7 +8,7 @@ import type { Patch, Snapshot } from '../types';
 export const LOAD_SCALE = { min: 0.4, max: 1.3, step: 0.05 } as const;
 
 /** Limits of the session length slider, in minutes. */
-export const SESSION_MINUTES = { min: 20, max: 120, step: 5 } as const;
+export const SESSION_MINUTES = { min: 15, max: 120, step: 5 } as const;
 
 /** Plan lengths the user can choose from, in weeks. */
 export const PLAN_WEEKS = [4, 6, 8, 12] as const;
@@ -19,6 +19,37 @@ export const PLAN_WEEKS = [4, 6, 8, 12] as const;
  */
 function personal(state: AppState, changes: Partial<AppState>): Patch {
   return { state: { ...state, ...changes, setupDone: true } };
+}
+
+export function setProgram({ state }: Snapshot, program: ProgramId): Patch {
+  if (program === 'auto') {
+    return personal(state, { program: 'auto' });
+  }
+  const kb = state.equipment.kb
+    ? state.equipmentConfig.kb.includes(8)
+      ? state.equipmentConfig.kb
+      : [...state.equipmentConfig.kb, 8].sort((a, b) => a - b)
+    : [8];
+  const days = state.schedule.days.length > 0 ? state.schedule.days : [0, 2, 4];
+  return personal(state, {
+    program,
+    schedule: {
+      ...state.schedule,
+      days,
+      minutes: program === 'badminton_15' ? 15 : 30,
+    },
+    equipment: {
+      ...state.equipment,
+      kb: true,
+      bar: true,
+      bands: true,
+      twister: true,
+    },
+    equipmentConfig: {
+      ...state.equipmentConfig,
+      kb,
+    },
+  });
 }
 
 export function setProfile({ state }: Snapshot, changes: Partial<Profile>): Patch {

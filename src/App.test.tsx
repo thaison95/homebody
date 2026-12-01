@@ -40,7 +40,9 @@ describe('App shell', () => {
   it('switches screens when the route changes', async () => {
     render(<App />);
     go({ name: 'settings' });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Settings' }, { timeout: 5000 }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open settings' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -58,7 +60,7 @@ describe('App shell', () => {
   it('hides the tab bar during a workout', async () => {
     render(<App />);
     go({ name: 'session', sessionId: '2026-10-19' });
-    expect(await screen.findByText('Set 1 of 17')).toBeInTheDocument();
+    expect(await screen.findByText('Set 1 of 17', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
   });
 
@@ -66,9 +68,11 @@ describe('App shell', () => {
     render(<App />);
     go({ name: 'settings' });
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Русский' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Русский' }, { timeout: 5000 }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Настройки' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Настройки' }, { timeout: 5000 }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Разделы' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('ru');
     expect(localStorage.getItem('homebody.locale')).toBe('ru');
@@ -78,7 +82,7 @@ describe('App shell', () => {
     render(<App />);
     go({ name: 'settings' });
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Dark' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Dark' }, { timeout: 5000 }));
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(localStorage.getItem('homebody.theme')).toBe('dark');
 

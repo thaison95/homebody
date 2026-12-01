@@ -1,10 +1,7 @@
 [
   {
     "id": "Barbell_Squat",
-    "name": {
-      "en": "Barbell Squat",
-      "ru": "Приседания со штангой"
-    },
+    "name": { "en": "Barbell Squat", "ru": "Приседания со штангой" },
     "patterns": ["squat"],
     "equipment": [["bb", "rack"]],
     "type": "weighted",
@@ -36,10 +33,7 @@
   },
   {
     "id": "Goblet_Squat",
-    "name": {
-      "en": "Goblet Squat",
-      "ru": "Гоблет-присед"
-    },
+    "name": { "en": "Goblet Squat", "ru": "Гоблет-присед" },
     "patterns": ["squat"],
     "equipment": [["db"], ["kb"]],
     "type": "weighted",
@@ -51,14 +45,8 @@
     "secondary": ["calves", "glutes", "hamstrings"],
     "level": "beginner",
     "implementNames": {
-      "db": {
-        "en": "Dumbbell Goblet Squat",
-        "ru": "Гоблет-присед с гантелью"
-      },
-      "kb": {
-        "en": "Kettlebell Goblet Squat",
-        "ru": "Гоблет-присед с гирей"
-      }
+      "db": { "en": "Dumbbell Goblet Squat", "ru": "Гоблет-присед с гантелью" },
+      "kb": { "en": "Kettlebell Goblet Squat", "ru": "Гоблет-присед с гирей" }
     },
     "photoImplement": "kb",
     "instructions": {
@@ -76,10 +64,7 @@
   },
   {
     "id": "Dumbbell_Squat",
-    "name": {
-      "en": "Dumbbell Squat",
-      "ru": "Приседания с гантелями"
-    },
+    "name": { "en": "Dumbbell Squat", "ru": "Приседания с гантелями" },
     "patterns": ["squat"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -109,10 +94,7 @@
   },
   {
     "id": "Bodyweight_Squat",
-    "name": {
-      "en": "Bodyweight Squat",
-      "ru": "Приседания без веса"
-    },
+    "name": { "en": "Bodyweight Squat", "ru": "Приседания без веса" },
     "patterns": ["squat"],
     "equipment": [[]],
     "type": "reps",
@@ -137,10 +119,7 @@
   },
   {
     "id": "Barbell_Deadlift",
-    "name": {
-      "en": "Barbell Deadlift",
-      "ru": "Становая тяга"
-    },
+    "name": { "en": "Barbell Deadlift", "ru": "Становая тяга" },
     "patterns": ["hinge"],
     "equipment": [["bb"]],
     "type": "weighted",
@@ -170,15 +149,12 @@
   },
   {
     "id": "Romanian_Deadlift",
-    "name": {
-      "en": "Barbell Romanian Deadlift",
-      "ru": "Румынская тяга со штангой"
-    },
+    "name": { "en": "Barbell Romanian Deadlift", "ru": "Румынская тяга со штангой" },
     "patterns": ["hinge"],
     "equipment": [["bb"]],
     "type": "weighted",
     "loadMode": "bar",
-    "baseline": 1.0,
+    "baseline": 1,
     "unilateral": false,
     "compound": true,
     "primary": ["hamstrings"],
@@ -203,10 +179,7 @@
   },
   {
     "id": "Stiff-Legged_Dumbbell_Deadlift",
-    "name": {
-      "en": "Dumbbell Romanian Deadlift",
-      "ru": "Румынская тяга с гантелями"
-    },
+    "name": { "en": "Dumbbell Romanian Deadlift", "ru": "Румынская тяга с гантелями" },
     "patterns": ["hinge"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -236,34 +209,21 @@
   },
   {
     "id": "One-Arm_Kettlebell_Swings",
-    "name": {
-      "en": "Kettlebell Swing",
-      "ru": "Махи гирей"
-    },
+    "name": { "en": "Kettlebell Swing", "ru": "Махи гирей" },
     "patterns": ["hinge"],
     "equipment": [["kb"], ["db"]],
     "type": "weighted",
     "loadMode": "single",
     "baseline": 0.42,
-    "repRange": {
-      "target": 15,
-      "min": 12,
-      "max": 20
-    },
+    "repRange": { "target": 15, "min": 12, "max": 20 },
     "unilateral": false,
     "compound": true,
     "primary": ["hamstrings"],
     "secondary": ["calves", "glutes", "lower_back"],
     "level": "intermediate",
     "implementNames": {
-      "db": {
-        "en": "Dumbbell Swing",
-        "ru": "Махи гантелью"
-      },
-      "kb": {
-        "en": "Kettlebell Swing",
-        "ru": "Махи гирей"
-      }
+      "db": { "en": "Dumbbell Swing", "ru": "Махи гантелью" },
+      "kb": { "en": "Kettlebell Swing", "ru": "Махи гирей" }
     },
     "photoImplement": "kb",
     "instructions": {
@@ -283,7 +243,8 @@
     "id": "Kettlebell_One-Legged_Deadlift",
     "name": {
       "en": "Single-Leg Deadlift",
-      "ru": "Тяга на одной ноге"
+      "ru": "Тяга на одной ноге",
+      "vi": "Deadlift 1 chân với tạ ấm"
     },
     "patterns": ["hinge"],
     "equipment": [["kb"], ["db"]],
@@ -296,14 +257,8 @@
     "secondary": ["glutes", "lower_back"],
     "level": "intermediate",
     "implementNames": {
-      "db": {
-        "en": "Single-Leg Dumbbell Deadlift",
-        "ru": "Тяга гантели на одной ноге"
-      },
-      "kb": {
-        "en": "Single-Leg Kettlebell Deadlift",
-        "ru": "Тяга гири на одной ноге"
-      }
+      "db": { "en": "Single-Leg Dumbbell Deadlift", "ru": "Тяга гантели на одной ноге" },
+      "kb": { "en": "Single-Leg Kettlebell Deadlift", "ru": "Тяга гири на одной ноге" }
     },
     "photoImplement": "kb",
     "instructions": {
@@ -316,15 +271,17 @@
         "Возьми гирю за ручку одной рукой. Встань на одну ногу — с той же стороны, где держишь гирю.",
         "Слегка согнув колено опорной ноги, выполни тягу на прямых ногах: наклоняйся в тазобедренном суставе и отводи свободную ногу назад для равновесия.",
         "Опускай гирю, пока корпус не станет параллелен полу, затем вернись в вертикальное положение."
+      ],
+      "vi": [
+        "Đứng một chân trụ hơi chùng nhẹ gối, tay đối diện (hoặc cùng bên) cầm tạ ấm 8kg.",
+        "Giữ lưng thẳng, gập hông đẩy mông ra sau và duỗi chân còn lại ra sau để giữ thăng bằng khi hạ tạ xuống sát cẳng chân.",
+        "Siết cơ mông và đùi sau để đẩy hông về phía trước, đứng thẳng dậy vững vàng trên chân trụ."
       ]
     }
   },
   {
     "id": "Band_Good_Morning",
-    "name": {
-      "en": "Band Good Morning",
-      "ru": "Наклоны с резинкой"
-    },
+    "name": { "en": "Band Good Morning", "ru": "Наклоны с резинкой" },
     "patterns": ["hinge"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -349,10 +306,7 @@
   },
   {
     "id": "Hyperextensions_With_No_Hyperextension_Bench",
-    "name": {
-      "en": "Floor Back Extension",
-      "ru": "Гиперэкстензия на полу"
-    },
+    "name": { "en": "Floor Back Extension", "ru": "Гиперэкстензия на полу" },
     "patterns": ["hinge"],
     "equipment": [[]],
     "type": "reps",
@@ -381,10 +335,7 @@
   },
   {
     "id": "Split_Squat_with_Dumbbells",
-    "name": {
-      "en": "Dumbbell Split Squat",
-      "ru": "Сплит-присед с гантелями"
-    },
+    "name": { "en": "Dumbbell Split Squat", "ru": "Сплит-присед с гантелями" },
     "patterns": ["lunge"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -412,10 +363,7 @@
   },
   {
     "id": "Dumbbell_Rear_Lunge",
-    "name": {
-      "en": "Dumbbell Reverse Lunge",
-      "ru": "Обратные выпады с гантелями"
-    },
+    "name": { "en": "Dumbbell Reverse Lunge", "ru": "Обратные выпады с гантелями" },
     "patterns": ["lunge"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -443,10 +391,7 @@
   },
   {
     "id": "Dumbbell_Step_Ups",
-    "name": {
-      "en": "Dumbbell Step-Up",
-      "ru": "Зашагивания с гантелями"
-    },
+    "name": { "en": "Dumbbell Step-Up", "ru": "Зашагивания с гантелями" },
     "patterns": ["lunge"],
     "equipment": [["db", "box"]],
     "type": "weighted",
@@ -474,10 +419,7 @@
   },
   {
     "id": "Barbell_Lunge",
-    "name": {
-      "en": "Barbell Lunge",
-      "ru": "Выпады со штангой"
-    },
+    "name": { "en": "Barbell Lunge", "ru": "Выпады со штангой" },
     "patterns": ["lunge"],
     "equipment": [["bb", "rack"]],
     "type": "weighted",
@@ -507,10 +449,7 @@
   },
   {
     "id": "Bodyweight_Walking_Lunge",
-    "name": {
-      "en": "Walking Lunge",
-      "ru": "Выпады без веса"
-    },
+    "name": { "en": "Walking Lunge", "ru": "Выпады без веса" },
     "patterns": ["lunge"],
     "equipment": [[]],
     "type": "reps",
@@ -537,10 +476,7 @@
   },
   {
     "id": "Step-up_with_Knee_Raise",
-    "name": {
-      "en": "Step-Up with Knee Raise",
-      "ru": "Зашагивания с подъёмом колена"
-    },
+    "name": { "en": "Step-Up with Knee Raise", "ru": "Зашагивания с подъёмом колена" },
     "patterns": ["lunge"],
     "equipment": [["box"]],
     "type": "reps",
@@ -565,10 +501,7 @@
   },
   {
     "id": "Barbell_Hip_Thrust",
-    "name": {
-      "en": "Barbell Hip Thrust",
-      "ru": "Ягодичный мост со штангой (от скамьи)"
-    },
+    "name": { "en": "Barbell Hip Thrust", "ru": "Ягодичный мост со штангой (от скамьи)" },
     "patterns": ["glute"],
     "equipment": [["bb", "bench"]],
     "type": "weighted",
@@ -594,10 +527,7 @@
   },
   {
     "id": "Barbell_Glute_Bridge",
-    "name": {
-      "en": "Barbell Glute Bridge",
-      "ru": "Ягодичный мост со штангой"
-    },
+    "name": { "en": "Barbell Glute Bridge", "ru": "Ягодичный мост со штангой" },
     "patterns": ["glute"],
     "equipment": [["bb"]],
     "type": "weighted",
@@ -623,10 +553,7 @@
   },
   {
     "id": "Single_Leg_Glute_Bridge",
-    "name": {
-      "en": "Single-Leg Glute Bridge",
-      "ru": "Ягодичный мост на одной ноге"
-    },
+    "name": { "en": "Single-Leg Glute Bridge", "ru": "Ягодичный мост на одной ноге" },
     "patterns": ["glute"],
     "equipment": [[]],
     "type": "reps",
@@ -653,10 +580,7 @@
   },
   {
     "id": "Hip_Lift_with_Band",
-    "name": {
-      "en": "Band Glute Bridge",
-      "ru": "Ягодичный мост с резинкой"
-    },
+    "name": { "en": "Band Glute Bridge", "ru": "Ягодичный мост с резинкой" },
     "patterns": ["glute"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -683,10 +607,7 @@
   },
   {
     "id": "Butt_Lift_Bridge",
-    "name": {
-      "en": "Glute Bridge",
-      "ru": "Ягодичный мост"
-    },
+    "name": { "en": "Glute Bridge", "ru": "Ягодичный мост" },
     "patterns": ["glute"],
     "equipment": [[]],
     "type": "reps",
@@ -711,15 +632,12 @@
   },
   {
     "id": "Barbell_Bench_Press_-_Medium_Grip",
-    "name": {
-      "en": "Barbell Bench Press",
-      "ru": "Жим штанги лёжа"
-    },
+    "name": { "en": "Barbell Bench Press", "ru": "Жим штанги лёжа" },
     "patterns": ["push_horizontal"],
     "equipment": [["bb", "bench", "rack"]],
     "type": "weighted",
     "loadMode": "bar",
-    "baseline": 1.0,
+    "baseline": 1,
     "unilateral": false,
     "compound": true,
     "primary": ["chest"],
@@ -744,10 +662,7 @@
   },
   {
     "id": "Dumbbell_Bench_Press",
-    "name": {
-      "en": "Dumbbell Bench Press",
-      "ru": "Жим гантелей лёжа"
-    },
+    "name": { "en": "Dumbbell Bench Press", "ru": "Жим гантелей лёжа" },
     "patterns": ["push_horizontal"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -777,10 +692,7 @@
   },
   {
     "id": "Incline_Dumbbell_Press",
-    "name": {
-      "en": "Incline Dumbbell Press",
-      "ru": "Жим гантелей на наклонной"
-    },
+    "name": { "en": "Incline Dumbbell Press", "ru": "Жим гантелей на наклонной" },
     "patterns": ["push_horizontal"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -814,10 +726,7 @@
   },
   {
     "id": "Dumbbell_Floor_Press",
-    "name": {
-      "en": "Dumbbell Floor Press",
-      "ru": "Жим гантелей с пола"
-    },
+    "name": { "en": "Dumbbell Floor Press", "ru": "Жим гантелей с пола" },
     "patterns": ["push_horizontal"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -843,10 +752,7 @@
   },
   {
     "id": "One-Arm_Kettlebell_Floor_Press",
-    "name": {
-      "en": "One-Arm Kettlebell Floor Press",
-      "ru": "Жим гири с пола"
-    },
+    "name": { "en": "One-Arm Kettlebell Floor Press", "ru": "Жим гири с пола" },
     "patterns": ["push_horizontal"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -872,10 +778,7 @@
   },
   {
     "id": "Dips_-_Chest_Version",
-    "name": {
-      "en": "Chest Dip",
-      "ru": "Отжимания на брусьях"
-    },
+    "name": { "en": "Chest Dip", "ru": "Отжимания на брусьях" },
     "patterns": ["push_horizontal"],
     "equipment": [["dip"]],
     "type": "reps",
@@ -902,10 +805,7 @@
   },
   {
     "id": "Push-Ups_With_Feet_Elevated",
-    "name": {
-      "en": "Decline Push-Up",
-      "ru": "Отжимания с ногами на опоре"
-    },
+    "name": { "en": "Decline Push-Up", "ru": "Отжимания с ногами на опоре" },
     "patterns": ["push_horizontal", "push_vertical"],
     "equipment": [["box"]],
     "type": "reps",
@@ -934,10 +834,7 @@
   },
   {
     "id": "Pushups",
-    "name": {
-      "en": "Push-Up",
-      "ru": "Отжимания"
-    },
+    "name": { "en": "Push-Up", "ru": "Отжимания" },
     "patterns": ["push_horizontal"],
     "equipment": [[]],
     "type": "reps",
@@ -964,10 +861,7 @@
   },
   {
     "id": "Push-Up_Wide",
-    "name": {
-      "en": "Wide Push-Up",
-      "ru": "Отжимания широким хватом"
-    },
+    "name": { "en": "Wide Push-Up", "ru": "Отжимания широким хватом" },
     "patterns": ["push_horizontal"],
     "equipment": [[]],
     "type": "reps",
@@ -994,10 +888,7 @@
   },
   {
     "id": "Incline_Push-Up",
-    "name": {
-      "en": "Incline Push-Up",
-      "ru": "Отжимания от опоры"
-    },
+    "name": { "en": "Incline Push-Up", "ru": "Отжимания от опоры" },
     "patterns": ["push_horizontal"],
     "equipment": [["box"]],
     "type": "reps",
@@ -1022,10 +913,7 @@
   },
   {
     "id": "Dumbbell_Flyes",
-    "name": {
-      "en": "Dumbbell Fly",
-      "ru": "Разводка гантелей лёжа"
-    },
+    "name": { "en": "Dumbbell Fly", "ru": "Разводка гантелей лёжа" },
     "patterns": ["chest_fly"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -1055,10 +943,7 @@
   },
   {
     "id": "Standing_Military_Press",
-    "name": {
-      "en": "Barbell Overhead Press",
-      "ru": "Армейский жим штанги"
-    },
+    "name": { "en": "Barbell Overhead Press", "ru": "Армейский жим штанги" },
     "patterns": ["push_vertical"],
     "equipment": [["bb", "rack"]],
     "type": "weighted",
@@ -1090,10 +975,7 @@
   },
   {
     "id": "Standing_Dumbbell_Press",
-    "name": {
-      "en": "Standing Dumbbell Press",
-      "ru": "Жим гантелей стоя"
-    },
+    "name": { "en": "Standing Dumbbell Press", "ru": "Жим гантелей стоя" },
     "patterns": ["push_vertical"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1119,10 +1001,7 @@
   },
   {
     "id": "Arnold_Dumbbell_Press",
-    "name": {
-      "en": "Arnold Press",
-      "ru": "Жим Арнольда"
-    },
+    "name": { "en": "Arnold Press", "ru": "Жим Арнольда" },
     "patterns": ["push_vertical"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1152,10 +1031,7 @@
   },
   {
     "id": "One-Arm_Kettlebell_Military_Press_To_The_Side",
-    "name": {
-      "en": "One-Arm Kettlebell Press",
-      "ru": "Жим гири одной рукой"
-    },
+    "name": { "en": "One-Arm Kettlebell Press", "ru": "Жим гири одной рукой" },
     "patterns": ["push_vertical"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -1181,10 +1057,7 @@
   },
   {
     "id": "Bent_Over_Barbell_Row",
-    "name": {
-      "en": "Bent-Over Barbell Row",
-      "ru": "Тяга штанги в наклоне"
-    },
+    "name": { "en": "Bent-Over Barbell Row", "ru": "Тяга штанги в наклоне" },
     "patterns": ["pull_horizontal"],
     "equipment": [["bb"]],
     "type": "weighted",
@@ -1212,10 +1085,7 @@
   },
   {
     "id": "One-Arm_Dumbbell_Row",
-    "name": {
-      "en": "One-Arm Dumbbell Row",
-      "ru": "Тяга гантели одной рукой"
-    },
+    "name": { "en": "One-Arm Dumbbell Row", "ru": "Тяга гантели одной рукой" },
     "patterns": ["pull_horizontal"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1249,10 +1119,7 @@
   },
   {
     "id": "Bent_Over_Two-Dumbbell_Row",
-    "name": {
-      "en": "Bent-Over Dumbbell Row",
-      "ru": "Тяга двух гантелей в наклоне"
-    },
+    "name": { "en": "Bent-Over Dumbbell Row", "ru": "Тяга двух гантелей в наклоне" },
     "patterns": ["pull_horizontal"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1280,10 +1147,7 @@
   },
   {
     "id": "One-Arm_Kettlebell_Row",
-    "name": {
-      "en": "One-Arm Kettlebell Row",
-      "ru": "Тяга гири одной рукой"
-    },
+    "name": { "en": "One-Arm Kettlebell Row", "ru": "Тяга гири одной рукой" },
     "patterns": ["pull_horizontal"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -1305,10 +1169,7 @@
   },
   {
     "id": "Inverted_Row",
-    "name": {
-      "en": "Inverted Row",
-      "ru": "Австралийские подтягивания"
-    },
+    "name": { "en": "Inverted Row", "ru": "Австралийские подтягивания" },
     "patterns": ["pull_horizontal"],
     "equipment": [["bar"]],
     "type": "reps",
@@ -1337,10 +1198,7 @@
   },
   {
     "id": "Superman",
-    "name": {
-      "en": "Superman",
-      "ru": "Супермен"
-    },
+    "name": { "en": "Superman", "ru": "Супермен" },
     "patterns": ["pull_horizontal"],
     "equipment": [[]],
     "type": "reps",
@@ -1367,10 +1225,7 @@
   },
   {
     "id": "Pullups",
-    "name": {
-      "en": "Pull-Up",
-      "ru": "Подтягивания"
-    },
+    "name": { "en": "Pull-Up", "ru": "Подтягивания", "vi": "Hít xà đơn" },
     "patterns": ["pull_vertical"],
     "equipment": [["bar"]],
     "type": "reps",
@@ -1394,15 +1249,17 @@
         "Подтянись, пока перекладина не коснётся верха груди, опуская плечи и локти вниз и назад. На этой части движения делай выдох. Совет: в верхней точке сосредоточься на сокращении мышц спины. Корпус не раскачивается, работают только руки. Предплечья лишь удерживают перекладину.",
         "Задержись на секунду в верхней точке, затем на вдохе медленно опустись в исходное положение — до полностью выпрямленных рук и растянутых широчайших.",
         "Повтори движение заданное количество раз."
+      ],
+      "vi": [
+        "Nắm chặt xà đơn với lòng bàn tay hướng về phía trước, tay rộng hơn vai một chút. Treo người thả lỏng hoàn toàn tay (tư thế chuẩn bị).",
+        "Kéo thân người lên bằng cách kéo khuỷu tay xuống dưới và ra sau, kích hoạt cơ xô (Lats) cho đến khi cằm vượt qua xà. Nếu chưa hít đủ 6–8 lần, có thể dùng dây kháng lực hỗ trợ.",
+        "Hạ người xuống có kiểm soát trong khoảng 2 giây về lại tư thế treo thẳng tay để kích thích cơ bắp tối đa."
       ]
     }
   },
   {
     "id": "Chin-Up",
-    "name": {
-      "en": "Chin-Up",
-      "ru": "Подтягивания обратным хватом"
-    },
+    "name": { "en": "Chin-Up", "ru": "Подтягивания обратным хватом" },
     "patterns": ["pull_vertical"],
     "equipment": [["bar"]],
     "type": "reps",
@@ -1433,7 +1290,8 @@
     "id": "Band_Assisted_Pull-Up",
     "name": {
       "en": "Band-Assisted Pull-Up",
-      "ru": "Подтягивания с резинкой"
+      "ru": "Подтягивания с резинкой",
+      "vi": "Hít xà đơn hỗ trợ dây kháng lực"
     },
     "patterns": ["pull_vertical"],
     "equipment": [["bar", "bands"]],
@@ -1456,15 +1314,17 @@
         "Оттяни конец резинки вниз и поставь в петлю согнутое колено так, чтобы оно не выскользнуло. Возьмись за перекладину средним или широким хватом. Это исходное положение.",
         "Подтянись, сокращая широчайшие и сгибая локти. Локти уходят к бокам. Тянись грудью вперёд, стараясь поднять подбородок над перекладиной. Избегай раскачивания и рывков.",
         "После короткой паузы вернись в исходное положение."
+      ],
+      "vi": [
+        "Vòng dây kháng lực lên xà đơn và xỏ một bàn chân hoặc đầu gối vào đầu dưới của dây.",
+        "Nắm xà rộng hơn vai, siết cơ bụng và kéo người lên cho đến khi cằm vượt xà, tập trung dùng lực cơ xô.",
+        "Hạ người xuống chậm rãi trong 2 giây về vị trí ban đầu và lặp lại."
       ]
     }
   },
   {
     "id": "Straight-Arm_Dumbbell_Pullover",
-    "name": {
-      "en": "Dumbbell Pullover",
-      "ru": "Пуловер с гантелью"
-    },
+    "name": { "en": "Dumbbell Pullover", "ru": "Пуловер с гантелью" },
     "patterns": ["pull_vertical"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -1496,10 +1356,7 @@
   },
   {
     "id": "Side_Lateral_Raise",
-    "name": {
-      "en": "Dumbbell Lateral Raise",
-      "ru": "Махи гантелями в стороны"
-    },
+    "name": { "en": "Dumbbell Lateral Raise", "ru": "Махи гантелями в стороны" },
     "patterns": ["delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1527,10 +1384,7 @@
   },
   {
     "id": "Lateral_Raise_-_With_Bands",
-    "name": {
-      "en": "Band Lateral Raise",
-      "ru": "Махи в стороны с резинкой"
-    },
+    "name": { "en": "Band Lateral Raise", "ru": "Махи в стороны с резинкой" },
     "patterns": ["delts"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -1557,10 +1411,7 @@
   },
   {
     "id": "Standing_Dumbbell_Upright_Row",
-    "name": {
-      "en": "Dumbbell Upright Row",
-      "ru": "Тяга гантелей к подбородку"
-    },
+    "name": { "en": "Dumbbell Upright Row", "ru": "Тяга гантелей к подбородку" },
     "patterns": ["delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1588,10 +1439,7 @@
   },
   {
     "id": "Reverse_Flyes",
-    "name": {
-      "en": "Bent-Over Reverse Fly",
-      "ru": "Разводка в наклоне (задняя дельта)"
-    },
+    "name": { "en": "Bent-Over Reverse Fly", "ru": "Разводка в наклоне (задняя дельта)" },
     "patterns": ["rear_delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1623,10 +1471,7 @@
   },
   {
     "id": "Band_Pull_Apart",
-    "name": {
-      "en": "Band Pull Apart",
-      "ru": "Разведение резинки"
-    },
+    "name": { "en": "Band Pull Apart", "ru": "Разведение резинки" },
     "patterns": ["rear_delts"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -1653,10 +1498,7 @@
   },
   {
     "id": "Barbell_Curl",
-    "name": {
-      "en": "Barbell Curl",
-      "ru": "Подъём штанги на бицепс"
-    },
+    "name": { "en": "Barbell Curl", "ru": "Подъём штанги на бицепс" },
     "patterns": ["biceps"],
     "equipment": [["bb"]],
     "type": "weighted",
@@ -1686,10 +1528,7 @@
   },
   {
     "id": "Close-Grip_EZ_Bar_Curl",
-    "name": {
-      "en": "EZ-Bar Curl",
-      "ru": "Сгибания с EZ-грифом"
-    },
+    "name": { "en": "EZ-Bar Curl", "ru": "Сгибания с EZ-грифом" },
     "patterns": ["biceps"],
     "equipment": [["ez"]],
     "type": "weighted",
@@ -1719,10 +1558,7 @@
   },
   {
     "id": "Dumbbell_Bicep_Curl",
-    "name": {
-      "en": "Dumbbell Biceps Curl",
-      "ru": "Сгибания с гантелями"
-    },
+    "name": { "en": "Dumbbell Biceps Curl", "ru": "Сгибания с гантелями" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1750,10 +1586,7 @@
   },
   {
     "id": "Hammer_Curls",
-    "name": {
-      "en": "Hammer Curl",
-      "ru": "Молотки"
-    },
+    "name": { "en": "Hammer Curl", "ru": "Молотки" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1783,10 +1616,7 @@
   },
   {
     "id": "Incline_Dumbbell_Curl",
-    "name": {
-      "en": "Incline Dumbbell Curl",
-      "ru": "Сгибания на наклонной скамье"
-    },
+    "name": { "en": "Incline Dumbbell Curl", "ru": "Сгибания на наклонной скамье" },
     "patterns": ["biceps"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -1814,10 +1644,7 @@
   },
   {
     "id": "Concentration_Curls",
-    "name": {
-      "en": "Concentration Curl",
-      "ru": "Концентрированные сгибания"
-    },
+    "name": { "en": "Concentration Curl", "ru": "Концентрированные сгибания" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -1847,10 +1674,7 @@
   },
   {
     "id": "Close-Grip_Barbell_Bench_Press",
-    "name": {
-      "en": "Close-Grip Barbell Bench Press",
-      "ru": "Жим лёжа узким хватом"
-    },
+    "name": { "en": "Close-Grip Barbell Bench Press", "ru": "Жим лёжа узким хватом" },
     "patterns": ["triceps"],
     "equipment": [["bb", "bench", "rack"]],
     "type": "weighted",
@@ -1880,10 +1704,7 @@
   },
   {
     "id": "Lying_Triceps_Press",
-    "name": {
-      "en": "EZ-Bar Skull Crusher",
-      "ru": "Французский жим (EZ)"
-    },
+    "name": { "en": "EZ-Bar Skull Crusher", "ru": "Французский жим (EZ)" },
     "patterns": ["triceps"],
     "equipment": [["ez", "bench"]],
     "type": "weighted",
@@ -1913,10 +1734,7 @@
   },
   {
     "id": "Lying_Dumbbell_Tricep_Extension",
-    "name": {
-      "en": "Dumbbell Skull Crusher",
-      "ru": "Французский жим с гантелями"
-    },
+    "name": { "en": "Dumbbell Skull Crusher", "ru": "Французский жим с гантелями" },
     "patterns": ["triceps"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -1944,10 +1762,7 @@
   },
   {
     "id": "Standing_Dumbbell_Triceps_Extension",
-    "name": {
-      "en": "Overhead Triceps Extension",
-      "ru": "Разгибание из-за головы"
-    },
+    "name": { "en": "Overhead Triceps Extension", "ru": "Разгибание из-за головы" },
     "patterns": ["triceps"],
     "equipment": [["db"], ["kb"]],
     "type": "weighted",
@@ -1963,10 +1778,7 @@
         "en": "Overhead Dumbbell Triceps Extension",
         "ru": "Разгибание гантели из-за головы"
       },
-      "kb": {
-        "en": "Overhead Kettlebell Triceps Extension",
-        "ru": "Разгибание гири из-за головы"
-      }
+      "kb": { "en": "Overhead Kettlebell Triceps Extension", "ru": "Разгибание гири из-за головы" }
     },
     "photoImplement": "db",
     "instructions": {
@@ -1988,10 +1800,7 @@
   },
   {
     "id": "Tricep_Dumbbell_Kickback",
-    "name": {
-      "en": "Dumbbell Triceps Kickback",
-      "ru": "Разгибания в наклоне"
-    },
+    "name": { "en": "Dumbbell Triceps Kickback", "ru": "Разгибания в наклоне" },
     "patterns": ["triceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2019,10 +1828,7 @@
   },
   {
     "id": "Dips_-_Triceps_Version",
-    "name": {
-      "en": "Triceps Dip",
-      "ru": "Брусья (трицепс)"
-    },
+    "name": { "en": "Triceps Dip", "ru": "Брусья (трицепс)" },
     "patterns": ["triceps"],
     "equipment": [["dip"]],
     "type": "reps",
@@ -2049,10 +1855,7 @@
   },
   {
     "id": "Bench_Dips",
-    "name": {
-      "en": "Bench Dip",
-      "ru": "Обратные отжимания от опоры"
-    },
+    "name": { "en": "Bench Dip", "ru": "Обратные отжимания от опоры" },
     "patterns": ["triceps"],
     "equipment": [["box"]],
     "type": "reps",
@@ -2079,10 +1882,7 @@
   },
   {
     "id": "Push-Ups_-_Close_Triceps_Position",
-    "name": {
-      "en": "Close-Grip Push-Up",
-      "ru": "Узкие отжимания"
-    },
+    "name": { "en": "Close-Grip Push-Up", "ru": "Узкие отжимания" },
     "patterns": ["triceps"],
     "equipment": [[]],
     "type": "reps",
@@ -2109,10 +1909,7 @@
   },
   {
     "id": "Band_Skull_Crusher",
-    "name": {
-      "en": "Band Skull Crusher",
-      "ru": "Разгибания с резинкой"
-    },
+    "name": { "en": "Band Skull Crusher", "ru": "Разгибания с резинкой" },
     "patterns": ["triceps"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -2137,10 +1934,7 @@
   },
   {
     "id": "Plank",
-    "name": {
-      "en": "Plank",
-      "ru": "Планка"
-    },
+    "name": { "en": "Plank", "ru": "Планка" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "timed",
@@ -2165,7 +1959,8 @@
     "id": "Hanging_Leg_Raise",
     "name": {
       "en": "Hanging Leg Raise",
-      "ru": "Подъём ног в висе"
+      "ru": "Подъём ног в висе",
+      "vi": "Treo người gập bụng trên xà"
     },
     "patterns": ["core"],
     "equipment": [["bar"]],
@@ -2188,15 +1983,17 @@
         "Поднимай ноги, пока они не образуют с корпусом угол 90 градусов. На этом движении делай выдох и задержись в верхней точке примерно на секунду.",
         "На вдохе медленно вернись в исходное положение.",
         "Повтори нужное количество раз."
+      ],
+      "vi": [
+        "Treo người trên xà đơn với hai tay rộng bằng vai, cơ thể thẳng tự nhiên.",
+        "Siết chặt cơ bụng (core) và nâng hai chân (hoặc gập gối lên ngực) về phía trước sao cho thân người không bị đung đưa.",
+        "Hạ chân xuống chậm rãi, có kiểm soát trong 2 giây rồi lặp lại."
       ]
     }
   },
   {
     "id": "Dead_Bug",
-    "name": {
-      "en": "Dead Bug",
-      "ru": "Мёртвый жук"
-    },
+    "name": { "en": "Dead Bug", "ru": "Мёртвый жук" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -2229,10 +2026,7 @@
   },
   {
     "id": "Reverse_Crunch",
-    "name": {
-      "en": "Reverse Crunch",
-      "ru": "Обратные скручивания"
-    },
+    "name": { "en": "Reverse Crunch", "ru": "Обратные скручивания" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -2261,10 +2055,7 @@
   },
   {
     "id": "Side_Bridge",
-    "name": {
-      "en": "Side Plank",
-      "ru": "Боковая планка"
-    },
+    "name": { "en": "Side Plank", "ru": "Боковая планка" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "timed",
@@ -2289,10 +2080,7 @@
   },
   {
     "id": "Russian_Twist",
-    "name": {
-      "en": "Russian Twist",
-      "ru": "Русские скручивания"
-    },
+    "name": { "en": "Russian Twist", "ru": "Русские скручивания" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -2321,10 +2109,7 @@
   },
   {
     "id": "Overhead_Slam",
-    "name": {
-      "en": "Medicine Ball Slam",
-      "ru": "Броски медбола в пол"
-    },
+    "name": { "en": "Medicine Ball Slam", "ru": "Броски медбола в пол" },
     "patterns": ["core"],
     "equipment": [["medball"]],
     "type": "reps",
@@ -2351,10 +2136,7 @@
   },
   {
     "id": "Crunches",
-    "name": {
-      "en": "Crunch",
-      "ru": "Скручивания"
-    },
+    "name": { "en": "Crunch", "ru": "Скручивания" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -2385,10 +2167,7 @@
   },
   {
     "id": "Mountain_Climbers",
-    "name": {
-      "en": "Mountain Climber",
-      "ru": "Скалолаз"
-    },
+    "name": { "en": "Mountain Climber", "ru": "Скалолаз" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -2411,10 +2190,7 @@
   },
   {
     "id": "Standing_Dumbbell_Calf_Raise",
-    "name": {
-      "en": "Dumbbell Calf Raise",
-      "ru": "Подъёмы на носки с гантелями"
-    },
+    "name": { "en": "Dumbbell Calf Raise", "ru": "Подъёмы на носки с гантелями" },
     "patterns": ["calves"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2442,10 +2218,7 @@
   },
   {
     "id": "Calf_Raises_-_With_Bands",
-    "name": {
-      "en": "Band Calf Raise",
-      "ru": "Подъёмы на носки с резинкой"
-    },
+    "name": { "en": "Band Calf Raise", "ru": "Подъёмы на носки с резинкой" },
     "patterns": ["calves"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -2474,10 +2247,7 @@
   },
   {
     "id": "Calf_Raise_On_A_Dumbbell",
-    "name": {
-      "en": "Standing Calf Raise",
-      "ru": "Подъёмы на носки"
-    },
+    "name": { "en": "Standing Calf Raise", "ru": "Подъёмы на носки" },
     "patterns": ["calves"],
     "equipment": [[]],
     "type": "reps",
@@ -2506,10 +2276,7 @@
   },
   {
     "id": "Dumbbell_Shrug",
-    "name": {
-      "en": "Dumbbell Shrug",
-      "ru": "Шраги с гантелями"
-    },
+    "name": { "en": "Dumbbell Shrug", "ru": "Шраги с гантелями" },
     "patterns": ["traps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2537,15 +2304,12 @@
   },
   {
     "id": "Barbell_Shrug",
-    "name": {
-      "en": "Barbell Shrug",
-      "ru": "Шраги со штангой"
-    },
+    "name": { "en": "Barbell Shrug", "ru": "Шраги со штангой" },
     "patterns": ["traps"],
     "equipment": [["bb"]],
     "type": "weighted",
     "loadMode": "bar",
-    "baseline": 1.0,
+    "baseline": 1,
     "unilateral": false,
     "compound": false,
     "primary": ["traps"],
@@ -2568,10 +2332,7 @@
   },
   {
     "id": "Scapular_Pull-Up",
-    "name": {
-      "en": "Scapular Pull-Up",
-      "ru": "Лопаточные подтягивания"
-    },
+    "name": { "en": "Scapular Pull-Up", "ru": "Лопаточные подтягивания" },
     "patterns": ["traps"],
     "equipment": [["bar"]],
     "type": "reps",
@@ -2596,10 +2357,7 @@
   },
   {
     "id": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
-    "name": {
-      "en": "Dumbbell Wrist Curl",
-      "ru": "Сгибания запястий с гантелями"
-    },
+    "name": { "en": "Dumbbell Wrist Curl", "ru": "Сгибания запястий с гантелями" },
     "patterns": ["forearms"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2633,10 +2391,7 @@
   },
   {
     "id": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
-    "name": {
-      "en": "Dumbbell Reverse Wrist Curl",
-      "ru": "Разгибания запястий с гантелями"
-    },
+    "name": { "en": "Dumbbell Reverse Wrist Curl", "ru": "Разгибания запястий с гантелями" },
     "patterns": ["forearms"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2670,10 +2425,7 @@
   },
   {
     "id": "Band_Hip_Adductions",
-    "name": {
-      "en": "Band Hip Adduction",
-      "ru": "Сведение ноги с резинкой"
-    },
+    "name": { "en": "Band Hip Adduction", "ru": "Сведение ноги с резинкой" },
     "patterns": ["adductors"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -2704,10 +2456,7 @@
   },
   {
     "id": "Monster_Walk",
-    "name": {
-      "en": "Monster Walk",
-      "ru": "Монстр-шаги с резинкой"
-    },
+    "name": { "en": "Monster Walk", "ru": "Монстр-шаги с резинкой" },
     "patterns": ["abductors"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -2732,10 +2481,7 @@
   },
   {
     "id": "Isometric_Neck_Exercise_-_Front_And_Back",
-    "name": {
-      "en": "Isometric Neck Hold: Front and Back",
-      "ru": "Изометрия шеи: вперёд и назад"
-    },
+    "name": { "en": "Isometric Neck Hold: Front and Back", "ru": "Изометрия шеи: вперёд и назад" },
     "patterns": ["neck"],
     "equipment": [[]],
     "type": "timed",
@@ -2764,10 +2510,7 @@
   },
   {
     "id": "Isometric_Neck_Exercise_-_Sides",
-    "name": {
-      "en": "Isometric Neck Hold: Sides",
-      "ru": "Изометрия шеи: в стороны"
-    },
+    "name": { "en": "Isometric Neck Hold: Sides", "ru": "Изометрия шеи: в стороны" },
     "patterns": ["neck"],
     "equipment": [[]],
     "type": "timed",
@@ -2796,10 +2539,7 @@
   },
   {
     "id": "Plie_Dumbbell_Squat",
-    "name": {
-      "en": "Dumbbell Plié Squat",
-      "ru": "Плие-присед с гантелью"
-    },
+    "name": { "en": "Dumbbell Plié Squat", "ru": "Плие-присед с гантелью" },
     "patterns": ["squat"],
     "equipment": [["db"], ["kb"]],
     "type": "weighted",
@@ -2830,10 +2570,7 @@
   },
   {
     "id": "Dumbbell_Squat_To_A_Bench",
-    "name": {
-      "en": "Dumbbell Box Squat",
-      "ru": "Присед с гантелями до скамьи"
-    },
+    "name": { "en": "Dumbbell Box Squat", "ru": "Присед с гантелями до скамьи" },
     "patterns": ["squat"],
     "equipment": [
       ["db", "bench"],
@@ -2867,10 +2604,7 @@
   },
   {
     "id": "Front_Squats_With_Two_Kettlebells",
-    "name": {
-      "en": "Double Kettlebell Front Squat",
-      "ru": "Фронтальный присед с двумя гирями"
-    },
+    "name": { "en": "Double Kettlebell Front Squat", "ru": "Фронтальный присед с двумя гирями" },
     "patterns": ["squat"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -2897,10 +2631,7 @@
   },
   {
     "id": "Squats_-_With_Bands",
-    "name": {
-      "en": "Band Squat",
-      "ru": "Приседания с резинкой"
-    },
+    "name": { "en": "Band Squat", "ru": "Приседания с резинкой" },
     "patterns": ["squat"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -2930,10 +2661,7 @@
   },
   {
     "id": "Freehand_Jump_Squat",
-    "name": {
-      "en": "Jump Squat",
-      "ru": "Приседания с выпрыгиванием"
-    },
+    "name": { "en": "Jump Squat", "ru": "Приседания с выпрыгиванием" },
     "patterns": ["squat"],
     "equipment": [[]],
     "type": "reps",
@@ -2965,10 +2693,7 @@
   },
   {
     "id": "Dumbbell_Lunges",
-    "name": {
-      "en": "Dumbbell Lunge",
-      "ru": "Выпады с гантелями"
-    },
+    "name": { "en": "Dumbbell Lunge", "ru": "Выпады с гантелями" },
     "patterns": ["lunge"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -2997,10 +2722,7 @@
   },
   {
     "id": "Weighted_Ball_Hyperextension",
-    "name": {
-      "en": "Stability Ball Back Extension",
-      "ru": "Гиперэкстензия на фитболе"
-    },
+    "name": { "en": "Stability Ball Back Extension", "ru": "Гиперэкстензия на фитболе" },
     "patterns": ["hinge"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -3028,10 +2750,7 @@
   },
   {
     "id": "Ball_Leg_Curl",
-    "name": {
-      "en": "Stability Ball Leg Curl",
-      "ru": "Сгибание ног на фитболе"
-    },
+    "name": { "en": "Stability Ball Leg Curl", "ru": "Сгибание ног на фитболе" },
     "patterns": ["glute"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -3061,10 +2780,7 @@
   },
   {
     "id": "Glute_Kickback",
-    "name": {
-      "en": "Glute Kickback",
-      "ru": "Отведение ноги назад на четвереньках"
-    },
+    "name": { "en": "Glute Kickback", "ru": "Отведение ноги назад на четвереньках" },
     "patterns": ["glute"],
     "equipment": [[]],
     "type": "reps",
@@ -3092,10 +2808,7 @@
   },
   {
     "id": "Hip_Extension_with_Bands",
-    "name": {
-      "en": "Band Glute Kickback",
-      "ru": "Отведение ноги назад с резинкой"
-    },
+    "name": { "en": "Band Glute Kickback", "ru": "Отведение ноги назад с резинкой" },
     "patterns": ["glute"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -3123,10 +2836,7 @@
   },
   {
     "id": "Physioball_Hip_Bridge",
-    "name": {
-      "en": "Stability Ball Hip Bridge",
-      "ru": "Ягодичный мост на фитболе"
-    },
+    "name": { "en": "Stability Ball Hip Bridge", "ru": "Ягодичный мост на фитболе" },
     "patterns": ["glute"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -3152,10 +2862,7 @@
   },
   {
     "id": "Dumbbell_Bench_Press_with_Neutral_Grip",
-    "name": {
-      "en": "Neutral-Grip Dumbbell Bench Press",
-      "ru": "Жим гантелей нейтральным хватом"
-    },
+    "name": { "en": "Neutral-Grip Dumbbell Bench Press", "ru": "Жим гантелей нейтральным хватом" },
     "patterns": ["push_horizontal"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -3184,10 +2891,7 @@
   },
   {
     "id": "Alternating_Floor_Press",
-    "name": {
-      "en": "Alternating Kettlebell Floor Press",
-      "ru": "Поочерёдный жим гирь с пола"
-    },
+    "name": { "en": "Alternating Kettlebell Floor Press", "ru": "Поочерёдный жим гирь с пола" },
     "patterns": ["push_horizontal"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -3216,10 +2920,7 @@
   },
   {
     "id": "Bench_Press_-_With_Bands",
-    "name": {
-      "en": "Band Chest Press",
-      "ru": "Жим резинки от груди"
-    },
+    "name": { "en": "Band Chest Press", "ru": "Жим резинки от груди" },
     "patterns": ["push_horizontal"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -3253,10 +2954,7 @@
   },
   {
     "id": "Push-Ups_With_Feet_On_An_Exercise_Ball",
-    "name": {
-      "en": "Stability Ball Decline Push-Up",
-      "ru": "Отжимания с ногами на фитболе"
-    },
+    "name": { "en": "Stability Ball Decline Push-Up", "ru": "Отжимания с ногами на фитболе" },
     "patterns": ["push_horizontal"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -3286,10 +2984,7 @@
   },
   {
     "id": "Incline_Dumbbell_Flyes",
-    "name": {
-      "en": "Incline Dumbbell Fly",
-      "ru": "Разводка гантелей на наклонной"
-    },
+    "name": { "en": "Incline Dumbbell Fly", "ru": "Разводка гантелей на наклонной" },
     "patterns": ["chest_fly"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -3322,10 +3017,7 @@
   },
   {
     "id": "Cross_Over_-_With_Bands",
-    "name": {
-      "en": "Band Chest Fly",
-      "ru": "Сведение рук с резинкой"
-    },
+    "name": { "en": "Band Chest Fly", "ru": "Сведение рук с резинкой" },
     "patterns": ["chest_fly"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -3357,10 +3049,7 @@
   },
   {
     "id": "Seated_Dumbbell_Press",
-    "name": {
-      "en": "Seated Dumbbell Press",
-      "ru": "Жим гантелей сидя"
-    },
+    "name": { "en": "Seated Dumbbell Press", "ru": "Жим гантелей сидя" },
     "patterns": ["push_vertical"],
     "equipment": [
       ["db", "bench"],
@@ -3396,10 +3085,7 @@
   },
   {
     "id": "Standing_Alternating_Dumbbell_Press",
-    "name": {
-      "en": "Standing Alternating Dumbbell Press",
-      "ru": "Поочерёдный жим гантелей стоя"
-    },
+    "name": { "en": "Standing Alternating Dumbbell Press", "ru": "Поочерёдный жим гантелей стоя" },
     "patterns": ["push_vertical"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3428,10 +3114,7 @@
   },
   {
     "id": "Two-Arm_Kettlebell_Military_Press",
-    "name": {
-      "en": "Double Kettlebell Press",
-      "ru": "Жим двух гирь стоя"
-    },
+    "name": { "en": "Double Kettlebell Press", "ru": "Жим двух гирь стоя" },
     "patterns": ["push_vertical"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -3456,10 +3139,7 @@
   },
   {
     "id": "Shoulder_Press_-_With_Bands",
-    "name": {
-      "en": "Band Shoulder Press",
-      "ru": "Жим резинки вверх"
-    },
+    "name": { "en": "Band Shoulder Press", "ru": "Жим резинки вверх" },
     "patterns": ["push_vertical"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -3485,10 +3165,7 @@
   },
   {
     "id": "Seated_Side_Lateral_Raise",
-    "name": {
-      "en": "Seated Lateral Raise",
-      "ru": "Махи в стороны сидя"
-    },
+    "name": { "en": "Seated Lateral Raise", "ru": "Махи в стороны сидя" },
     "patterns": ["delts"],
     "equipment": [
       ["db", "bench"],
@@ -3520,10 +3197,7 @@
   },
   {
     "id": "One-Arm_Side_Laterals",
-    "name": {
-      "en": "One-Arm Lateral Raise",
-      "ru": "Мах в сторону одной рукой"
-    },
+    "name": { "en": "One-Arm Lateral Raise", "ru": "Мах в сторону одной рукой" },
     "patterns": ["delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3556,10 +3230,7 @@
   },
   {
     "id": "Front_Dumbbell_Raise",
-    "name": {
-      "en": "Front Dumbbell Raise",
-      "ru": "Подъёмы гантелей перед собой"
-    },
+    "name": { "en": "Front Dumbbell Raise", "ru": "Подъёмы гантелей перед собой" },
     "patterns": ["delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3588,10 +3259,7 @@
   },
   {
     "id": "Dumbbell_Scaption",
-    "name": {
-      "en": "Dumbbell Scaption",
-      "ru": "Подъёмы гантелей под углом"
-    },
+    "name": { "en": "Dumbbell Scaption", "ru": "Подъёмы гантелей под углом" },
     "patterns": ["delts"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3618,10 +3286,7 @@
   },
   {
     "id": "Back_Flyes_-_With_Bands",
-    "name": {
-      "en": "Band Reverse Fly",
-      "ru": "Разведение рук назад с резинкой"
-    },
+    "name": { "en": "Band Reverse Fly", "ru": "Разведение рук назад с резинкой" },
     "patterns": ["rear_delts"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -3653,10 +3318,7 @@
   },
   {
     "id": "Seated_Bent-Over_Rear_Delt_Raise",
-    "name": {
-      "en": "Seated Bent-Over Rear Delt Raise",
-      "ru": "Разводка сидя в наклоне"
-    },
+    "name": { "en": "Seated Bent-Over Rear Delt Raise", "ru": "Разводка сидя в наклоне" },
     "patterns": ["rear_delts"],
     "equipment": [
       ["db", "bench"],
@@ -3692,10 +3354,7 @@
   },
   {
     "id": "Lying_Rear_Delt_Raise",
-    "name": {
-      "en": "Prone Rear Delt Raise",
-      "ru": "Разводка лёжа на животе"
-    },
+    "name": { "en": "Prone Rear Delt Raise", "ru": "Разводка лёжа на животе" },
     "patterns": ["rear_delts"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -3728,7 +3387,8 @@
     "id": "External_Rotation_with_Band",
     "name": {
       "en": "Band External Rotation",
-      "ru": "Наружная ротация плеча с резинкой"
+      "ru": "Наружная ротация плеча с резинкой",
+      "vi": "Xoay vai ngoài với dây kháng lực"
     },
     "patterns": ["rear_delts"],
     "equipment": [["bands"]],
@@ -3754,6 +3414,11 @@
         "Плечо неподвижно, локоть согнут под 90 градусов, кисть находится перед корпусом. Это исходное положение.",
         "Выполни движение: поворачивай руку наружу, как при ударе слева в теннисе, не отрывая локоть от бока.",
         "Доведи до предела своей амплитуды, сделай паузу и вернись в исходное положение."
+      ],
+      "vi": [
+        "Neo dây kháng lực vào tay nắm cửa hoặc điểm cố định ngang tầm thắt lưng. Đứng vuông góc với điểm neo, tay bên ngoài cầm đầu dây.",
+        "Gập khuỷu tay thành góc 90°, kẹp sát khuỷu tay vào hông (có thể kẹp cuộn khăn mỏng vào nách để giữ khuỷu tay không hở).",
+        "Giữ khuỷu tay dính sát hông, dùng cơ vai kéo cẳng tay xoay ra ngoài tối đa. Dừng 1 giây ở điểm căng nhất rồi nhả chậm trong 2 giây. Không xoay cả người hay dùng đà hông."
       ]
     }
   },
@@ -3791,10 +3456,7 @@
   },
   {
     "id": "Dumbbell_Incline_Row",
-    "name": {
-      "en": "Dumbbell Incline Row",
-      "ru": "Тяга гантелей лёжа на наклонной"
-    },
+    "name": { "en": "Dumbbell Incline Row", "ru": "Тяга гантелей лёжа на наклонной" },
     "patterns": ["pull_horizontal"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -3823,10 +3485,7 @@
   },
   {
     "id": "Two-Arm_Kettlebell_Row",
-    "name": {
-      "en": "Double Kettlebell Row",
-      "ru": "Тяга двух гирь в наклоне"
-    },
+    "name": { "en": "Double Kettlebell Row", "ru": "Тяга двух гирь в наклоне" },
     "patterns": ["pull_horizontal"],
     "equipment": [["kb"]],
     "type": "weighted",
@@ -3851,10 +3510,7 @@
   },
   {
     "id": "Dumbbell_Alternate_Bicep_Curl",
-    "name": {
-      "en": "Alternating Dumbbell Curl",
-      "ru": "Поочерёдные сгибания с гантелями"
-    },
+    "name": { "en": "Alternating Dumbbell Curl", "ru": "Поочерёдные сгибания с гантелями" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3885,10 +3541,7 @@
   },
   {
     "id": "Alternate_Hammer_Curl",
-    "name": {
-      "en": "Alternating Hammer Curl",
-      "ru": "Поочерёдные молотки"
-    },
+    "name": { "en": "Alternating Hammer Curl", "ru": "Поочерёдные молотки" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3921,10 +3574,7 @@
   },
   {
     "id": "Cross_Body_Hammer_Curl",
-    "name": {
-      "en": "Cross-Body Hammer Curl",
-      "ru": "Молотки к противоположному плечу"
-    },
+    "name": { "en": "Cross-Body Hammer Curl", "ru": "Молотки к противоположному плечу" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3953,10 +3603,7 @@
   },
   {
     "id": "Zottman_Curl",
-    "name": {
-      "en": "Zottman Curl",
-      "ru": "Сгибания Зоттмана"
-    },
+    "name": { "en": "Zottman Curl", "ru": "Сгибания Зоттмана" },
     "patterns": ["biceps"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -3993,10 +3640,7 @@
   },
   {
     "id": "Seated_Dumbbell_Curl",
-    "name": {
-      "en": "Seated Dumbbell Curl",
-      "ru": "Сгибания гантелей сидя"
-    },
+    "name": { "en": "Seated Dumbbell Curl", "ru": "Сгибания гантелей сидя" },
     "patterns": ["biceps"],
     "equipment": [
       ["db", "bench"],
@@ -4030,10 +3674,7 @@
   },
   {
     "id": "Incline_Hammer_Curls",
-    "name": {
-      "en": "Incline Hammer Curl",
-      "ru": "Молотки на наклонной скамье"
-    },
+    "name": { "en": "Incline Hammer Curl", "ru": "Молотки на наклонной скамье" },
     "patterns": ["biceps"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -4060,10 +3701,7 @@
   },
   {
     "id": "Close-Grip_Dumbbell_Press",
-    "name": {
-      "en": "Close-Grip Dumbbell Press",
-      "ru": "Жим гантелей узким хватом"
-    },
+    "name": { "en": "Close-Grip Dumbbell Press", "ru": "Жим гантелей узким хватом" },
     "patterns": ["triceps"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -4165,10 +3803,7 @@
   },
   {
     "id": "Tate_Press",
-    "name": {
-      "en": "Tate Press",
-      "ru": "Жим Тейта"
-    },
+    "name": { "en": "Tate Press", "ru": "Жим Тейта" },
     "patterns": ["triceps"],
     "equipment": [["db", "bench"]],
     "type": "weighted",
@@ -4199,10 +3834,7 @@
   },
   {
     "id": "Speed_Band_Overhead_Triceps",
-    "name": {
-      "en": "Band Overhead Triceps Extension",
-      "ru": "Разгибание с резинкой из-за головы"
-    },
+    "name": { "en": "Band Overhead Triceps Extension", "ru": "Разгибание с резинкой из-за головы" },
     "patterns": ["triceps"],
     "equipment": [["bands"]],
     "type": "reps",
@@ -4230,10 +3862,7 @@
   },
   {
     "id": "Incline_Push-Up_Close-Grip",
-    "name": {
-      "en": "Close-Grip Incline Push-Up",
-      "ru": "Узкие отжимания от опоры"
-    },
+    "name": { "en": "Close-Grip Incline Push-Up", "ru": "Узкие отжимания от опоры" },
     "patterns": ["triceps"],
     "equipment": [["box"]],
     "type": "reps",
@@ -4263,10 +3892,7 @@
   },
   {
     "id": "Dumbbell_Side_Bend",
-    "name": {
-      "en": "Dumbbell Side Bend",
-      "ru": "Наклоны в сторону с гантелью"
-    },
+    "name": { "en": "Dumbbell Side Bend", "ru": "Наклоны в сторону с гантелью" },
     "patterns": ["core"],
     "equipment": [["db"]],
     "type": "weighted",
@@ -4295,10 +3921,7 @@
   },
   {
     "id": "Exercise_Ball_Crunch",
-    "name": {
-      "en": "Stability Ball Crunch",
-      "ru": "Скручивания на фитболе"
-    },
+    "name": { "en": "Stability Ball Crunch", "ru": "Скручивания на фитболе" },
     "patterns": ["core"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -4328,10 +3951,7 @@
   },
   {
     "id": "Exercise_Ball_Pull-In",
-    "name": {
-      "en": "Stability Ball Knee Tuck",
-      "ru": "Подтягивание коленей на фитболе"
-    },
+    "name": { "en": "Stability Ball Knee Tuck", "ru": "Подтягивание коленей на фитболе" },
     "patterns": ["core"],
     "equipment": [["ball"]],
     "type": "reps",
@@ -4361,10 +3981,7 @@
   },
   {
     "id": "Flat_Bench_Lying_Leg_Raise",
-    "name": {
-      "en": "Bench Leg Raise",
-      "ru": "Подъём ног лёжа на скамье"
-    },
+    "name": { "en": "Bench Leg Raise", "ru": "Подъём ног лёжа на скамье" },
     "patterns": ["core"],
     "equipment": [["bench"]],
     "type": "reps",
@@ -4392,10 +4009,7 @@
   },
   {
     "id": "Oblique_Crunches_-_On_The_Floor",
-    "name": {
-      "en": "Oblique Crunch",
-      "ru": "Косые скручивания"
-    },
+    "name": { "en": "Oblique Crunch", "ru": "Косые скручивания" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -4425,10 +4039,7 @@
   },
   {
     "id": "Air_Bike",
-    "name": {
-      "en": "Bicycle Crunch",
-      "ru": "Велосипед"
-    },
+    "name": { "en": "Bicycle Crunch", "ru": "Велосипед" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -4460,10 +4071,7 @@
   },
   {
     "id": "Leg_Pull-In",
-    "name": {
-      "en": "Lying Knee Tuck",
-      "ru": "Подтягивание коленей лёжа"
-    },
+    "name": { "en": "Lying Knee Tuck", "ru": "Подтягивание коленей лёжа" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -4491,10 +4099,7 @@
   },
   {
     "id": "Alternate_Heel_Touchers",
-    "name": {
-      "en": "Heel Touches",
-      "ru": "Касания пяток"
-    },
+    "name": { "en": "Heel Touches", "ru": "Касания пяток" },
     "patterns": ["core"],
     "equipment": [[]],
     "type": "reps",
@@ -4524,10 +4129,7 @@
   },
   {
     "id": "Dumbbell_Seated_One-Leg_Calf_Raise",
-    "name": {
-      "en": "Seated One-Leg Dumbbell Calf Raise",
-      "ru": "Подъём на носок сидя с гантелью"
-    },
+    "name": { "en": "Seated One-Leg Dumbbell Calf Raise", "ru": "Подъём на носок сидя с гантелью" },
     "patterns": ["calves"],
     "equipment": [
       ["db", "bench"],
@@ -4558,6 +4160,273 @@
         "На выдохе поднимись на носок как можно выше, сокращая икроножную мышцу. Задержись на секунду.",
         "Медленно вернись в исходное положение, опуская пятку как можно ниже для растяжения.",
         "Выполни заданное количество повторений, затем повтори правой ногой."
+      ]
+    }
+  },
+  {
+    "id": "Kettlebell_Swing",
+    "name": {
+      "en": "Two-Arm Kettlebell Swing",
+      "ru": "Махи гирей двумя руками",
+      "vi": "Vung tạ ấm (Kettlebell Swing)"
+    },
+    "patterns": ["hinge"],
+    "equipment": [["kb"], ["db"]],
+    "type": "weighted",
+    "loadMode": "single",
+    "baseline": 0.45,
+    "repRange": { "target": 15, "min": 12, "max": 20 },
+    "unilateral": false,
+    "compound": true,
+    "primary": ["glutes", "hamstrings"],
+    "secondary": ["lower_back", "shoulders", "abs"],
+    "level": "beginner",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Stand with feet slightly wider than shoulder-width, holding a kettlebell with both hands between your legs.",
+        "Hinge at the hips with a flat back to swing the kettlebell back between your thighs, then explosively drive your hips forward to swing it to chest height.",
+        "Control the descent back into the hip hinge and immediately flow into the next rep."
+      ],
+      "ru": [
+        "Встаньте, поставив ноги чуть шире плеч, и возьмите гирю обеими руками перед собой.",
+        "Отведите таз назад с прямой спиной, заведя гирю между бёдер, затем мощно вытолкните таз вперёд и выведите гирю до уровня груди.",
+        "Контролируемо верните гирю назад в сгибание таза и сразу перейдите к следующему повторению."
+      ],
+      "vi": [
+        "Đứng hai chân rộng hơn vai một chút, hai tay nắm quai tạ ấm (8kg) đặt trước hông.",
+        "Gập hông giữ lưng thẳng đưa tạ ra sau giữa hai đùi, sau đó đánh hông bộc phát về phía trước để vung tạ lên ngang tầm ngực.",
+        "Kiểm soát nhịp hạ tạ theo quán tính về giữa hai chân và tiếp tục nhịp tiếp theo để phát triển lực bật nhảy."
+      ]
+    }
+  },
+  {
+    "id": "Kettlebell_Goblet_Lunge",
+    "name": {
+      "en": "Kettlebell Goblet Lunge",
+      "ru": "Выпады с гирей у груди",
+      "vi": "Chùng chân ôm tạ ấm (Goblet Lunge)"
+    },
+    "patterns": ["lunge"],
+    "equipment": [["kb"], ["db"]],
+    "type": "weighted",
+    "loadMode": "single",
+    "baseline": 0.35,
+    "repRange": { "target": 10, "min": 8, "max": 12 },
+    "unilateral": true,
+    "compound": true,
+    "primary": ["quads"],
+    "secondary": ["glutes", "hamstrings", "calves"],
+    "level": "beginner",
+    "implementNames": {
+      "db": {
+        "en": "Dumbbell Goblet Lunge",
+        "ru": "Выпады с гантелью у груди",
+        "vi": "Chùng chân ôm tạ đơn"
+      },
+      "kb": {
+        "en": "Kettlebell Goblet Lunge",
+        "ru": "Выпады с гирей у груди",
+        "vi": "Chùng chân ôm tạ ấm"
+      }
+    },
+    "photoImplement": "kb",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Hold a kettlebell close to your chest by the horns with elbows tucked in and torso upright.",
+        "Step forward (or backward) into a deep lunge until both knees form roughly 90-degree angles, keeping the front knee stable over the foot.",
+        "Push forcefully through the front heel to return to standing and repeat for the prescribed reps per leg."
+      ],
+      "ru": [
+        "Держите гирю у груди за дужки, прижав локти к корпусу и сохраняя спину прямой.",
+        "Сделайте шаг вперёд (или назад) и опуститесь в выпад до угла около 90° в обоих коленях, удерживая переднее колено стабильным.",
+        "Мощно оттолкнитесь пяткой передней ноги, вернитесь в исходное положение и выполните повторения на каждую ногу."
+      ],
+      "vi": [
+        "Ôm tạ ấm 8kg sát trước ngực, giữ thân người thẳng và siết nhẹ cơ bụng.",
+        "Bước dài một chân về phía trước (mô phỏng bước sải chân cứu cầu sát lưới), hạ gối sau xuống gần chạm sàn sao cho hai gối tạo góc vuông 90°.",
+        "Đạp mạnh gót chân trước để đẩy người đứng thẳng về vị trí ban đầu, thực hiện đều hai bên chân."
+      ]
+    }
+  },
+  {
+    "id": "Power_Twister_Bend",
+    "name": {
+      "en": "Power Twister Chest Bend (30kg)",
+      "ru": "Сгибание эспандера-палки (30 кг)",
+      "vi": "Gậy bẻ lò xo 30kg (Power Twister)"
+    },
+    "patterns": ["push_horizontal"],
+    "equipment": [["twister"]],
+    "type": "reps",
+    "baseline": 14,
+    "repRange": { "target": 11, "min": 10, "max": 12 },
+    "unilateral": false,
+    "compound": true,
+    "primary": ["chest"],
+    "secondary": ["shoulders", "triceps", "forearms"],
+    "level": "intermediate",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Loop the safety straps around your wrists and grip both handles of the 30kg power twister bar horizontally at chest height.",
+        "Squeeze your chest, front delts, and forearms to bend the steel spring bar inward and downward into a tight U-shape in front of your torso.",
+        "Slowly resist the spring tension over 2 seconds as you return to the starting position without snapping."
+      ],
+      "ru": [
+        "Наденьте страховочные петли на запястья и возьмитесь за обе рукоятки пружинного эспандера на уровне груди.",
+        "Усилием грудных мышц, передних дельт и предплечий согните пружину в форме буквы U перед собой.",
+        "Медленно, контролируя сопротивление пружины в течение 2 секунд, вернитесь в исходное положение без рывков."
+      ],
+      "vi": [
+        "Đeo dây an toàn vào cổ tay, hai tay nắm chặt hai đầu gậy bẻ lò xo 30kg đưa ra trước ngực.",
+        "Siết cơ ngực, vai trước và cẳng tay để bẻ cong thanh lò xo vào giữa thân người (có thể bẻ kiểm soát hoặc nhịp nhanh bộc phát).",
+        "Giữ lực kìm khi nhả gậy ra từ từ trong 2 giây về tư thế ban đầu, tránh để lò xo bật ngược đột ngột."
+      ]
+    }
+  },
+  {
+    "id": "Band_Woodchopper",
+    "name": {
+      "en": "Band Woodchopper",
+      "ru": "Дровосек с резинкой",
+      "vi": "Kéo dây kháng lực chéo thân (Band Woodchopper)"
+    },
+    "patterns": ["core"],
+    "equipment": [["bands"]],
+    "type": "reps",
+    "baseline": 15,
+    "repRange": { "target": 12, "min": 12, "max": 12 },
+    "unilateral": true,
+    "compound": false,
+    "primary": ["abs"],
+    "secondary": ["shoulders", "glutes"],
+    "level": "beginner",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Anchor a resistance band high (such as on a pull-up bar or top of a door). Stand sideways with feet wider than shoulder-width and hold the band high with both hands.",
+        "Brace your core and rotate your torso and hips to pull the band diagonally down across your body toward the opposite hip, pivoting your back foot slightly.",
+        "Slowly return along the same diagonal path against band tension without letting the band go slack."
+      ],
+      "ru": [
+        "Закрепите резинку наверху (на турнике или верхней части двери). Встаньте боком, поставив ноги шире плеч, и возьмитесь обеими руками наверху.",
+        "Напрягите пресс и скрутите корпус и таз, протянув резинку по диагонали вниз к противоположному бедру и слегка разворачивая заднюю стопу.",
+        "Плавно вернитесь в исходное положение по той же диагонали, не давая резинке провисать."
+      ],
+      "vi": [
+        "Neo dây kháng lực ở vị trí cao (trên đỉnh cửa hoặc xà đơn). Đứng xéo nhẹ với điểm neo, hai chân rộng hơn vai, hai tay giơ cao cùng nắm một đầu dây.",
+        "Siết chặt cơ bụng, xoay hông và thân người kéo dây xéo từ trên cao bên này xuống dưới hông bên kia (xoay nhẹ mũi chân sau để bảo vệ gối).",
+        "Từ từ nhả dây ngược lại theo hướng chéo về vị trí ban đầu, phát lực bằng cơ bụng và lườn chứ không co kéo bằng tay."
+      ]
+    }
+  },
+  {
+    "id": "Band_Face_Pull",
+    "name": {
+      "en": "Band Face Pull",
+      "ru": "Тяга резинки к лицу",
+      "vi": "Kéo dây kháng lực ép vai/lưng (Band Face Pull)"
+    },
+    "patterns": ["rear_delts", "pull_horizontal"],
+    "equipment": [["bands"]],
+    "type": "reps",
+    "baseline": 18,
+    "repRange": { "target": 15, "min": 15, "max": 15 },
+    "unilateral": false,
+    "compound": true,
+    "primary": ["shoulders", "middle_back"],
+    "secondary": ["traps", "biceps"],
+    "level": "beginner",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Anchor a resistance band at eye level. Stand facing the anchor holding both ends with palms facing inward or down, knees slightly bent and core braced.",
+        "Pull the band straight toward your forehead and nose while flaring your elbows out to shoulder height into a W-shape.",
+        "Squeeze your shoulder blades together for 1 second at peak contraction, then return slowly over 2 seconds."
+      ],
+      "ru": [
+        "Закрепите резинку на уровне глаз. Встаньте лицом к точке крепления, возьмите концы резинки, слегка согните колени и напрягите пресс.",
+        "Тяните резинку к области между лбом и носом, разводя локти в стороны на высоте плеч в форме буквы W.",
+        "Сведите лопатки на 1 секунду в конечной точке, затем медленно верните руки назад за 2 секунды."
+      ],
+      "vi": [
+        "Neo dây ngang tầm mắt hoặc cao hơn một chút. Đứng đối diện điểm neo, hai tay cầm hai đầu dây, đùi hơi chùng và siết bụng giữ lưng thẳng.",
+        "Kéo dây thẳng về phía giữa trán và mũi, đồng thời mở rộng hai khuỷu tay sang hai bên ngang tầm vai tạo thành hình chữ W.",
+        "Siết chặt hai bả vai ở điểm cuối trong 1 giây rồi nhả chậm trong 2 giây, luôn giữ dây hơi căng."
+      ]
+    }
+  },
+  {
+    "id": "Band_Kettlebell_Wrist_Curl",
+    "name": {
+      "en": "Kettlebell & Band Wrist Flexion / Extension",
+      "ru": "Сгибания и разгибания запястья с гирей/резинкой",
+      "vi": "Cuộn cổ tay với Tạ ấm / Dây kháng lực"
+    },
+    "patterns": ["forearms"],
+    "equipment": [["kb"], ["bands"], ["db"]],
+    "type": "reps",
+    "baseline": 21,
+    "repRange": { "target": 18, "min": 15, "max": 20 },
+    "unilateral": false,
+    "compound": false,
+    "primary": ["forearms"],
+    "secondary": [],
+    "level": "beginner",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Sit on a chair or bench and rest your forearms flat on your thighs with your wrists and hands hanging over your knees, holding a band anchored under your feet or a light weight.",
+        "Keep your forearms completely still and curl your wrists upward to full flexion (or extend upward with palms down).",
+        "Lower slowly over 2 seconds to stretch the forearms and repeat for smooth, controlled reps."
+      ],
+      "ru": [
+        "Сядьте и положите предплечья на бёдра так, чтобы кисти свисали за коленями, удерживая резинку под стопами или лёгкий вес.",
+        "Не отрывая предплечий от бёдер, максимально согните (или разогните) запястья вверх.",
+        "Медленно опустите за 2 секунды, растягивая предплечья, и повторите без рывков."
+      ],
+      "vi": [
+        "Ngồi trên ghế, giậm một đầu dây dưới lòng bàn chân (hoặc cầm tạ), đặt cẳng tay cố định lên đùi sao cho cổ tay và bàn tay thò ra khỏi đầu gối.",
+        "Chỉ dùng lực cổ tay để cuộn/gập lên tối đa (lòng bàn tay ngửa hoặc úp tùy chiều tập).",
+        "Hạ xuống chậm rãi trong 2 giây để tăng độ dẻo dai và lực miết cổ tay khi bỏ nhỏ, tạt cầu."
+      ]
+    }
+  },
+  {
+    "id": "Band_Wrist_Snap",
+    "name": {
+      "en": "Band Wrist Snap (Badminton)",
+      "ru": "Взрывное движение кистью с резинкой",
+      "vi": "Búng cổ tay với dây kháng lực (Band Wrist Snap)"
+    },
+    "patterns": ["forearms"],
+    "equipment": [["bands"]],
+    "type": "reps",
+    "baseline": 23,
+    "repRange": { "target": 20, "min": 20, "max": 20 },
+    "unilateral": true,
+    "compound": false,
+    "primary": ["forearms"],
+    "secondary": [],
+    "level": "beginner",
+    "swapOnly": true,
+    "instructions": {
+      "en": [
+        "Anchor one end of a light resistance band under your foot. Sit and rest your forearm on your thigh with your hand gripping the band in a neutral racket-like position.",
+        "Keep your forearm pinned to your thigh so only the wrist joint moves, and explosively snap your wrist forward.",
+        "Control the return back to the starting angle and repeat briskly for 20 reps per hand."
+      ],
+      "ru": [
+        "Прижмите один конец лёгкой резинки стопой к полу. Сядьте и положите предплечье на бедро, удерживая резинку нейтральным хватом, как ракетку.",
+        "Зафиксируйте предплечье на бедре, чтобы двигалась только кисть, и сделайте быстрое взрывное движение кистью вперёд.",
+        "Контролируемо верните кисть в исходное положение и выполните 20 повторений на каждую руку."
+      ],
+      "vi": [
+        "Giậm một đầu dây kháng lực dưới lòng bàn chân, ngồi đặt cẳng tay cố định lên đùi, tay cầm dây ở tư thế nghiêng như đang cầm vợt cầu lông.",
+        "Cố định chặt toàn bộ cẳng tay trên đùi, chỉ duy nhất khớp cổ tay di chuyển, thực hiện động tác nhấp/búng cổ tay nhanh bộc phát về phía trước.",
+        "Nhả có kiểm soát về vị trí ban đầu rồi lặp lại liên tục 20 lần/bên để tăng lực phông cầu và đẩy cầu nhanh trên lưới."
       ]
     }
   }

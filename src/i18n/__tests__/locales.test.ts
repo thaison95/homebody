@@ -6,8 +6,9 @@ import { TEMPLATES } from '@/engine';
 import { DEFAULT_LOCALE, LOCALE_NAMES, LOCALES } from '../locale';
 import en from '../locales/en.json';
 import ru from '../locales/ru.json';
+import vi from '../locales/vi.json';
 
-const resources: Record<string, unknown> = { en, ru };
+const resources: Record<string, unknown> = { en, ru, vi };
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 
 /** Flattens a resource tree into `a.b.c` → string. */
@@ -67,6 +68,7 @@ describe('locale resources', () => {
     const forms: Record<string, string[]> = {
       en: ['one', 'other'],
       ru: ['one', 'few', 'many', 'other'],
+      vi: ['other'],
     };
     for (const locale of LOCALES) {
       const flat = flatten(resources[locale]);

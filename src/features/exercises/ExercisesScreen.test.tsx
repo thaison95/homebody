@@ -114,7 +114,7 @@ describe('ExercisesScreen: overview', () => {
   it('lists every exercise below the map, and only those of the chosen muscle', async () => {
     const view = renderRoute();
     const all = screen.getByRole('list', { name: 'All exercises' });
-    expect(within(all).getAllByRole('listitem')).toHaveLength(141);
+    expect(within(all).getAllByRole('listitem')).toHaveLength(148);
 
     await userEvent.click(
       within(screen.getByRole('group', { name: /front view/ })).getByRole('button', {
@@ -126,7 +126,7 @@ describe('ExercisesScreen: overview', () => {
     expect(window.location.hash).toBe('#/exercises?muscle=chest');
     expect(screen.getByRole('heading', { level: 2, name: 'Chest exercises' })).toBeInTheDocument();
     const chest = within(screen.getByRole('list', { name: 'Chest exercises' }));
-    expect(chest.getAllByRole('listitem')).toHaveLength(28);
+    expect(chest.getAllByRole('listitem')).toHaveLength(29);
     expect(chest.getByRole('button', { name: 'Open the photos of Push-Up' })).toBeInTheDocument();
     expect(
       chest.queryByRole('button', { name: 'Open the photos of Dumbbell Goblet Squat' }),
@@ -146,8 +146,8 @@ describe('ExercisesScreen: catalog', () => {
   it('lists the whole catalog as a grid, plan exercises first', () => {
     renderRoute();
     expect(screen.getByRole('heading', { level: 2, name: 'All exercises' })).toBeInTheDocument();
-    expect(count()).toBe('141 exercises');
-    expect(names()).toHaveLength(141);
+    expect(count()).toBe('148 exercises');
+    expect(names()).toHaveLength(148);
     expect(screen.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
 
     const first = screen.getAllByRole('button', { name: /^Open the photos of/ })[0]!;
@@ -159,7 +159,7 @@ describe('ExercisesScreen: catalog', () => {
     const search = screen.getByRole('searchbox', { name: 'Search exercises' });
 
     await userEvent.type(search, 'goblet');
-    expect(names()).toEqual(['Dumbbell Goblet Squat']);
+    expect(names()).toEqual(['Dumbbell Goblet Squat', 'Dumbbell Goblet Lunge']);
 
     await userEvent.clear(search);
     await userEvent.type(search, 'планка');
@@ -200,12 +200,12 @@ describe('ExercisesScreen: catalog', () => {
     const chips = screen.getByRole('group', { name: 'Filter by muscle' });
     expect(within(chips).getAllByRole('button')).toHaveLength(17);
 
-    await userEvent.click(within(chips).getByRole('button', { name: 'Chest 17' }));
+    await userEvent.click(within(chips).getByRole('button', { name: 'Chest 18' }));
     expect(window.location.hash).toBe('#/exercises?muscle=chest');
 
     view.unmount();
     renderRoute();
-    expect(screen.getByRole('button', { name: 'Chest 17' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Chest 18' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -215,11 +215,11 @@ describe('ExercisesScreen: catalog', () => {
       }),
     ).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('region', { name: 'Chest details' })).toBeInTheDocument();
-    expect(count()).toBe('28 exercises');
+    expect(count()).toBe('29 exercises');
     expect(names()[0]).toBe('Dumbbell Bench Press');
     expect(screen.getAllByText('Assists')).toHaveLength(11);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Chest 17' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Chest 18' }));
     expect(window.location.hash).toBe('#/exercises');
   });
 
@@ -360,14 +360,14 @@ describe('ExercisesScreen: done mode', () => {
     const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
     const view = renderRoute();
     expect(screen.getByRole('searchbox', { name: 'Search exercises' })).toBeInTheDocument();
-    expect(count()).toBe('141 exercises');
+    expect(count()).toBe('148 exercises');
 
     await userEvent.click(screen.getByRole('button', { name: /^Chest:/ }));
     view.unmount();
     renderRoute();
     const heading = screen.getByRole('heading', { level: 2, name: 'Chest exercises' });
     const detail = screen.getByRole('region', { name: 'Chest details' });
-    await userEvent.click(within(detail).getByRole('button', { name: /17 chest exercises/ }));
+    await userEvent.click(within(detail).getByRole('button', { name: /18 chest exercises/ }));
     expect(scrollIntoView.mock.contexts).toContain(heading.parentElement);
     expect(window.location.hash).toBe('#/exercises?mode=done&muscle=chest');
   });
@@ -391,7 +391,7 @@ describe('ExercisesScreen: Russian', () => {
     await i18n.changeLanguage('ru');
     renderRoute();
     expect(screen.getByRole('heading', { level: 1, name: 'Упражнения' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('141 упражнение');
+    expect(screen.getByRole('status')).toHaveTextContent('148 упражнений');
     await userEvent.type(screen.getByRole('searchbox'), 'goblet');
     expect(
       screen.getByRole('button', { name: 'Открыть фото: Гоблет-присед с гантелью' }),
@@ -405,7 +405,7 @@ describe('ExercisesScreen: Russian', () => {
     expect(screen.getByRole('group', { name: 'Карта мышц, вид спереди' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Грудь: ниже нормы' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Грудь: подробности' })).toHaveTextContent(
-      '17 упражнений: грудь',
+      '18 упражнений: грудь',
     );
   });
 });

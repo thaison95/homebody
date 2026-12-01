@@ -220,6 +220,19 @@ describe('PlanScreen', () => {
     );
     expect(screen.getAllByText(/6 упражнений · 17 подходов · ~45 мин/)[0]).toBeInTheDocument();
   });
+
+  it('switches to the badminton programs right from the plan screen', async () => {
+    render(<PlanScreen />);
+    await userEvent.click(screen.getByRole('radio', { name: 'Badminton 30′' }));
+    expect(store().state.program).toBe('badminton_30');
+    expect(screen.getByRole('region', { name: 'Badminton 1 · Power & Smash' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Badminton 15′' }));
+    expect(store().state.program).toBe('badminton_15');
+    expect(
+      screen.getByRole('region', { name: 'Badminton Express · 15′ Pareto' }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe('PlanScreen: missed sessions', () => {

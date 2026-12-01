@@ -1,0 +1,870 @@
+{
+  "app": {
+    "name": "Homebody",
+    "tagline": "Lập lịch tập tại nhà & tính mức tạ khoa học"
+  },
+  "nav": {
+    "label": "Danh mục",
+    "plan": "Lịch tập",
+    "progress": "Tiến độ",
+    "exercises": "Bài tập",
+    "body": "Cơ thể",
+    "settings": "Cài đặt",
+    "openSettings": "Mở cài đặt"
+  },
+  "common": {
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "back": "Quay lại",
+    "open": "Mở",
+    "undo": "Hoàn tác",
+    "restore": "Khôi phục",
+    "loading": "Đang tải…",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "comingSoon": "Màn hình này đang được phát triển.",
+    "quote": "“{{text}}”",
+    "andMore": "và {{count}} bài nữa",
+    "or": "hoặc"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "units": {
+    "kg": "{{value}} kg",
+    "cm": "{{value}} cm",
+    "seconds": "{{value}} giây",
+    "minutes": "{{value}} phút",
+    "percent": "{{value}}%",
+    "reps_other": "{{count}} lần",
+    "sets_other": "{{count}} hiệp",
+    "days_other": "{{count}} ngày",
+    "weeks_other": "{{count}} tuần",
+    "exercises_other": "{{count}} bài tập"
+  },
+  "muscles": {
+    "chest": {
+      "name": "ngực",
+      "about": "Cơ ngực lớn. Đưa hai tay khép về phía trước: các bài đẩy, chống đẩy, ép ngực."
+    },
+    "shoulders": {
+      "name": "vai",
+      "about": "Cơ delta trước, giữa và sau. Đẩy vai qua đầu, nâng tạ sang ngang và kéo vai sau."
+    },
+    "traps": {
+      "name": "cầu vai",
+      "about": "Lưng trên và cổ. Nhún vai và siết chặt hai xương bả vai."
+    },
+    "neck": {
+      "name": "cổ",
+      "about": "Nhóm cơ cổ giúp giữ đầu và bảo vệ đốt sống cổ. Tập chậm rãi, không giật cục."
+    },
+    "biceps": {
+      "name": "tay trước",
+      "about": "Cơ nhị đầu cánh tay. Gập khuỷu tay: cuốn tạ, hít xà tay ngửa."
+    },
+    "triceps": {
+      "name": "tay sau",
+      "about": "Cơ tam đầu chiếm khoảng 2/3 kích thước cánh tay. Duỗi thẳng khuỷu tay: đẩy hẹp tay, xà kép."
+    },
+    "forearms": {
+      "name": "cẳng tay",
+      "about": "Nhóm cơ cẳng tay và cổ tay giúp tăng lực nắm, lực miết và búng vợt."
+    },
+    "abs": {
+      "name": "bụng & core",
+      "about": "Cơ bụng thẳng và cơ liên sườn. Gập, xoay vặn thân người và giữ ổn định khi bật nhảy."
+    },
+    "lats": {
+      "name": "cơ xô",
+      "about": "Nhóm cơ lưng rộng tạo lực kéo từ trên xuống: hít xà đơn, kéo tạ và quật vợt đập cầu."
+    },
+    "middle_back": {
+      "name": "lưng giữa",
+      "about": "Cơ trám và cầu vai giữa. Ép hai bả vai lại với nhau: chèo tạ, kéo dây face pull."
+    },
+    "lower_back": {
+      "name": "lưng dưới",
+      "about": "Cơ dựng sống lưng. Giữ cột sống vững chắc khi deadlift, vung tạ ấm."
+    },
+    "glutes": {
+      "name": "mông",
+      "about": "Cơ mông lớn, nguồn phát lực mạnh nhất cơ thể cho các pha bật nhảy và di chuyển."
+    },
+    "abductors": {
+      "name": "dạng hông",
+      "about": "Cơ mông nhỡ và cơ dạng hông. Giữ ổn định khớp gối và khung chậu khi di chuyển ngang."
+    },
+    "adductors": {
+      "name": "khép đùi",
+      "about": "Cơ đùi trong. Hỗ trợ giữ thăng bằng và ổn định khi squat, lunge cứu cầu."
+    },
+    "quads": {
+      "name": "đùi trước",
+      "about": "Cơ tứ đầu đùi. Duỗi gối và tạo trụ vững khi bước sải chân lunge hoặc bật nhảy."
+    },
+    "hamstrings": {
+      "name": "đùi sau",
+      "about": "Cơ đùi sau. Gập gối và phát lực hông: deadlift 1 chân, vung tạ ấm."
+    },
+    "calves": {
+      "name": "bắp chân",
+      "about": "Cơ bắp chân và cổ chân. Nhón gót, bật nhảy và đổi hướng di chuyển nhanh."
+    }
+  },
+  "equipment": {
+    "none": "không cần dụng cụ",
+    "db": {
+      "name": "Tạ đơn",
+      "inline": "tạ đơn"
+    },
+    "bench": {
+      "name": "Ghế tập",
+      "inline": "ghế tập"
+    },
+    "bb": {
+      "name": "Tạ đòn",
+      "inline": "tạ đòn"
+    },
+    "rack": {
+      "name": "Giá đỡ tạ",
+      "inline": "giá đỡ tạ"
+    },
+    "ez": {
+      "name": "Đòn cong EZ",
+      "inline": "đòn EZ"
+    },
+    "kb": {
+      "name": "Tạ ấm",
+      "inline": "tạ ấm"
+    },
+    "bar": {
+      "name": "Xà đơn",
+      "inline": "xà đơn"
+    },
+    "dip": {
+      "name": "Xà kép",
+      "inline": "xà kép"
+    },
+    "bands": {
+      "name": "Dây kháng lực",
+      "inline": "dây kháng lực"
+    },
+    "twister": {
+      "name": "Gậy bẻ lò xo 30 kg",
+      "inline": "gậy bẻ lò xo"
+    },
+    "box": {
+      "name": "Bục, ghế tựa",
+      "inline": "bục hoặc ghế"
+    },
+    "ball": {
+      "name": "Bóng tập",
+      "inline": "bóng tập"
+    },
+    "medball": {
+      "name": "Bóng tạ",
+      "inline": "bóng tạ"
+    }
+  },
+  "sex": {
+    "male": "Nam",
+    "female": "Nữ"
+  },
+  "level": {
+    "beginner": {
+      "name": "Mới tập",
+      "hint": "dưới 6 tháng"
+    },
+    "intermediate": {
+      "name": "Trung bình",
+      "hint": "6 tháng đến 2 năm"
+    },
+    "advanced": {
+      "name": "Nâng cao",
+      "hint": "trên 2 năm"
+    }
+  },
+  "goal": {
+    "hypertrophy": "Tăng cơ",
+    "strength": "Sức mạnh",
+    "endurance": "Sức bền & dẻo dai"
+  },
+  "difficulty": {
+    "beginner": "cơ bản",
+    "intermediate": "trung bình",
+    "expert": "nâng cao"
+  },
+  "programs": {
+    "label": "Giáo án",
+    "auto": {
+      "short": "Tự động"
+    },
+    "badminton_30": {
+      "short": "Cầu lông 30′"
+    },
+    "badminton_15": {
+      "short": "Cầu lông 15′"
+    },
+    "session": {
+      "guideTitle": "Cấu trúc buổi tập & Lưu ý cầu lông",
+      "warmup30": "5 phút khởi động: xoay kỹ cổ tay, cổ chân, vai và khớp gối trước khi vào bài chính.",
+      "warmup15": "2 phút khởi động nhanh (cổ tay, vai, khớp gối). Tập liên tục 3 vòng (Rounds) các bài 1–3, nghỉ 60 giây sau mỗi vòng; kết thúc bằng 1 hiệp Xoay vai ngoài.",
+      "BM1": "Tập Superset: Nhóm A (Bài 1 + 2), Nhóm B (Bài 3 + 4). Nghỉ 30–45 giây giữa các bài, nghỉ 60 giây giữa các hiệp. Cuối buổi giãn cơ 5 phút.",
+      "BM2": "Tập trung giữ vững khớp gối khi Lunge cứu cầu, siết cơ bụng trên xà và cuộn cổ tay chậm rãi. Cuối buổi giãn cơ 5 phút.",
+      "BM3": "Tập trung thăng bằng đơn chân khi tiếp đất, ép bả vai ở Face Pull, bẻ gậy lò xo nhịp kiểm soát/nhanh và búng cổ tay bộc phát.",
+      "BMQ": "Lịch trình Pareto 80/20 (11 phút mạch chính + 2 phút Finisher bảo vệ vai): không nghỉ giữa các bài trong cùng 1 vòng.",
+      "tips": "Kiểm soát chiều hạ/nhả chậm 2 giây (Eccentric), luôn giữ dây kháng lực hơi căng từ đầu và khởi động thật kỹ cổ tay & khớp vai."
+    }
+  },
+  "templates": {
+    "FA": {
+      "name": "Toàn thân A",
+      "focus": "Trọng tâm: Squat & Đẩy ngực"
+    },
+    "FB": {
+      "name": "Toàn thân B",
+      "focus": "Trọng tâm: Hinge & Đẩy vai"
+    },
+    "FC": {
+      "name": "Toàn thân C",
+      "focus": "Trọng tâm: Lunge & Đẩy ngực"
+    },
+    "UA": {
+      "name": "Thân trên A",
+      "focus": "Trọng tâm: Đẩy ngực & Kéo lưng"
+    },
+    "UB": {
+      "name": "Thân trên B",
+      "focus": "Trọng tâm: Đẩy vai & Hít xà"
+    },
+    "LA": {
+      "name": "Thân dưới A",
+      "focus": "Trọng tâm: Squat"
+    },
+    "LB": {
+      "name": "Thân dưới B",
+      "focus": "Trọng tâm: Chuỗi cơ sau"
+    },
+    "PA": {
+      "name": "Đẩy A",
+      "focus": "Trọng tâm: Ngực"
+    },
+    "PB": {
+      "name": "Đẩy B",
+      "focus": "Trọng tâm: Vai"
+    },
+    "QA": {
+      "name": "Kéo A",
+      "focus": "Trọng tâm: Cơ xô"
+    },
+    "QB": {
+      "name": "Kéo B",
+      "focus": "Trọng tâm: Lưng giữa"
+    },
+    "GA": {
+      "name": "Chân A",
+      "focus": "Trọng tâm: Squat"
+    },
+    "GB": {
+      "name": "Chân B",
+      "focus": "Trọng tâm: Đùi sau & Mông"
+    },
+    "BM1": {
+      "name": "Buổi 1 · Bộc phát & Đập cầu",
+      "focus": "Sức bật nhảy, cơ xô đập cầu, ngực & bảo vệ vai"
+    },
+    "BM2": {
+      "name": "Buổi 2 · Di chuyển sân & Core",
+      "focus": "Bước lunge cứu cầu, vặn lườn & cuộn cổ tay"
+    },
+    "BM3": {
+      "name": "Buổi 3 · Thăng bằng & Phản xạ",
+      "focus": "Trụ đơn chân, lưng trên thủ cầu & búng cổ tay"
+    },
+    "BMQ": {
+      "name": "Cấp tốc 15′ · Pareto 80/20",
+      "focus": "3 vòng Compound bộc phát + Finisher bảo vệ vai"
+    }
+  },
+  "phase": {
+    "intro": "Làm quen",
+    "working": "Tích lũy",
+    "peak": "Đỉnh điểm",
+    "deload": "Giảm tải"
+  },
+  "rating": {
+    "easy": {
+      "name": "Nhẹ",
+      "hint": "còn dư 3+ lần"
+    },
+    "ok": {
+      "name": "Đúng kế hoạch",
+      "hint": "vừa đúng sức"
+    },
+    "hard": {
+      "name": "Nặng",
+      "hint": "gần tới ngưỡng"
+    },
+    "fail": {
+      "name": "Thiếu reps",
+      "hint": "làm ít hơn dự kiến"
+    }
+  },
+  "notes": {
+    "lightestTooHeavy": "Ngay cả mức tạ nhẹ nhất vẫn hơi nặng: hãy làm ít lần hơn và tăng dần qua từng tuần.",
+    "notEnoughWeight": "Mức tạ hiện có hơi nhẹ so với mục tiêu: hãy hãm chậm pha hạ tạ trong 3 giây.",
+    "bigStep": "Bước nhảy tạ khá lớn: tạm thời làm ít lần hơn, số lần sẽ tăng lại ở tuần sau.",
+    "tooManyReps": "Số lần lặp đã khá cao: hãy chuyển sang biến thể khó hơn hoặc hạ chậm 3 giây mỗi lần."
+  },
+  "shell": {
+    "skip": "Chuyển đến nội dung",
+    "savedLocally": "Lưu trực tiếp trên thiết bị này",
+    "notSaved": "Bộ nhớ không khả dụng: thay đổi sẽ mất khi đóng trang.",
+    "saveFailed": "Không thể lưu thay đổi vừa rồi.",
+    "updateReady": "Đã có phiên bản Homebody mới.",
+    "reload": "Tải lại"
+  },
+  "loadError": {
+    "title": "Không thể đọc dữ liệu đã lưu",
+    "body": "Chưa có dữ liệu nào bị xóa. Bạn có thể đặt lại hồ sơ mới (sẽ xóa dữ liệu đang lưu trên thiết bị này).",
+    "details": "Chi tiết: {{message}}",
+    "reset": "Xóa dữ liệu và bắt đầu lại",
+    "confirm": "Xác nhận xóa tất cả"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "system": "Theo hệ thống",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "settings": {
+    "appearance": "Giao diện & Ngôn ngữ",
+    "intro": "Mọi thay đổi sẽ tự động tính lại lịch tập ngay lập tức. Các lần tự sửa tạ và đổi bài của bạn vẫn được giữ nguyên.",
+    "profile": {
+      "title": "Hồ sơ cá nhân",
+      "age": "Tuổi",
+      "height": "Chiều cao, cm",
+      "weight": "Cân nặng hiện tại, kg",
+      "sex": "Giới tính",
+      "level": "Kinh nghiệm tập luyện",
+      "goal": "Mục tiêu"
+    },
+    "scale": {
+      "title": "Mức tạ tổng thể",
+      "about": "Tăng hoặc giảm mức tạ gợi ý cho toàn bộ bài tập. Các bài bạn đã tự nhập tạ/số lần sẽ giữ nguyên theo số của bạn.",
+      "label": "Tỷ lệ tải so với tính toán",
+      "quick": "Chỉnh nhanh",
+      "reset": "100%"
+    },
+    "schedule": {
+      "title": "Lịch tập & Giáo án",
+      "days": "Ngày tập trong tuần",
+      "perWeek_other": "{{count}} buổi / tuần",
+      "minutes": "Thời lượng mỗi buổi",
+      "start": "Ngày bắt đầu",
+      "length": "Độ dài chu kỳ",
+      "deload": "Tuần giảm tải (Deload)",
+      "deloadOn": "Mỗi tuần thứ 4",
+      "deloadOff": "Không giảm tải"
+    },
+    "equipment": {
+      "title": "Dụng cụ tại nhà",
+      "about": "Lịch tập tự động cập nhật ngay khi bạn chọn dụng cụ: bài thiếu dụng cụ sẽ được thay thế phù hợp.",
+      "list": "Dụng cụ bạn đang có",
+      "dbList": "Tạ đơn: các mức tạ có sẵn (mỗi bên), kg",
+      "kbList": "Tạ ấm: các mức tạ có sẵn, kg",
+      "listHint": "Ngăn cách các mức tạ bằng dấu phẩy hoặc dấu cách, ví dụ: 8, 12, 16.",
+      "bar": "Thanh đòn, kg",
+      "step": "Bước nhảy tạ, kg",
+      "max": "Tổng tối đa, kg",
+      "added": "Đã thêm: {{item}}.",
+      "removed": "Đã bỏ: {{item}}.",
+      "rebuilt": "Lịch tập đã được cập nhật.",
+      "newExercises": "Bài tập mới: {{list}}.",
+      "goneExercises": "Không còn trong lịch: {{list}}.",
+      "recalculated": "Đã tính lại mức tạ.",
+      "unchanged": "Các bài tập trong lịch không thay đổi.",
+      "unchangedAdded": "Các bài tập trong lịch không đổi: bài hiện tại phù hợp hơn, nhưng bạn có thể đổi sang bài mới trong danh sách."
+    },
+    "about": "Dữ liệu bài tập từ Free Exercise DB (Unlicense) cùng giáo án cầu lông bổ trợ tại nhà. Công thức Epley ước tính 1RM theo RIR và tăng tiến hàng tuần. Homebody chỉ mang tính hỗ trợ lập lịch, không thay thế tư vấn y tế.",
+    "excluded": {
+      "title": "Bài tập đã loại bỏ",
+      "about": "Các bài này không xuất hiện trong lịch tập. Nhấn để khôi phục lại.",
+      "restore": "Khôi phục {{name}}"
+    }
+  },
+  "plan": {
+    "sample": {
+      "title": "Đây là lịch tập mẫu.",
+      "body": "Cân nặng 80 kg, tạ đơn đến 24 kg, 3 buổi/tuần (45 phút). Bạn có thể chọn giáo án Cầu lông ở dưới hoặc nhập thông số riêng.",
+      "cta": "Nhập thông số của tôi"
+    },
+    "empty": "Hãy chọn ít nhất một ngày tập trong phần Cài đặt để tạo lịch.",
+    "hero": {
+      "today": "Hôm nay",
+      "next": "Buổi tiếp theo",
+      "week": "tuần {{week}}",
+      "about": "khoảng {{minutes}} phút",
+      "rir_other": "dư {{count}} lần (RIR)",
+      "deload": "giảm tải",
+      "start": "Bắt đầu tập",
+      "resume": "Tiếp tục buổi tập",
+      "rirChip": "RIR {{rir}}",
+      "more": "+{{count}}",
+      "exercises_other": "bài tập",
+      "workingSets_other": "hiệp chính",
+      "minutes": "{{minutes}}′",
+      "withRest": "gồm nghỉ"
+    },
+    "blockDone": {
+      "title": "Hoàn thành chu kỳ",
+      "body": "Bạn đã hoàn thành toàn bộ các buổi tập. Nhấn “Bắt đầu chu kỳ tiếp theo” ở cuối trang để tiếp tục từ mức sức mạnh hiện tại."
+    },
+    "week": "Tuần {{week}}",
+    "phaseRir": "{{phase}} · dư {{rir}} lần",
+    "phaseDeload": "{{phase}} · giảm hiệp, nhẹ tạ hơn",
+    "session": {
+      "about": "~{{minutes}} phút",
+      "partial": "{{done}} / {{total}} hiệp",
+      "markDone": "Đánh dấu “{{name}}” ngày {{date}} đã xong",
+      "missed": "bỏ lỡ",
+      "unfinished": "chưa xong",
+      "skipped": "đã bỏ qua",
+      "moved": "đã dời"
+    },
+    "nextBlock": {
+      "title": "Chu kỳ tiếp theo",
+      "ended": "Chu kỳ này đã kết thúc.",
+      "pending": "Nhấn nút bên dưới khi bạn hoàn tất chu kỳ này.",
+      "body": "Lịch mới {{weeks}} sẽ bắt đầu vào thứ Hai đầu tiên sau ngày {{date}} và kế thừa mức tạ bạn đạt được. Hệ số tải tổng thể quay về 100%.",
+      "start": "Bắt đầu chu kỳ tiếp theo",
+      "confirm": "Xác nhận bắt đầu chu kỳ {{block}}"
+    },
+    "volume": {
+      "title": "Khối lượng tuần này",
+      "map": "Bản đồ cơ →",
+      "about": "Số hiệp chính mỗi nhóm cơ; nhóm cơ phụ tính nửa hiệp. Vùng đánh dấu là {{min}}–{{max}} hiệp, ngưỡng tối ưu cho mục tiêu “{{goal}}”."
+    },
+    "blockCard": {
+      "title": "Chu kỳ {{block}} · {{weeks}}",
+      "done": "{{done}} / {{total}} buổi",
+      "weekLabel": "Tuần {{week}}, {{phase}}: xong {{done}} / {{total}} buổi"
+    },
+    "weekStrip": {
+      "label": "Tuần này",
+      "session": "{{date}}: {{name}}",
+      "rest": "{{date}}: ngày nghỉ"
+    },
+    "allSessions": "Tất cả buổi tập"
+  },
+  "exercise": {
+    "compound": "đa khớp",
+    "isolation": "cô lập",
+    "setsReps": "{{sets}} × {{reps}}",
+    "setsSeconds": "{{sets}} × {{seconds}} giây",
+    "pairLoad": "2 × {{weight}} kg",
+    "load": "{{weight}} kg",
+    "perHand": {
+      "db": "mỗi tay một quả tạ đơn",
+      "kb": "mỗi tay một quả tạ ấm"
+    },
+    "single": {
+      "db": "một quả tạ đơn",
+      "kb": "một quả tạ ấm"
+    },
+    "perSide": "mỗi bên",
+    "photoShows": {
+      "kb": "Ảnh minh họa dùng tạ ấm, còn bạn dùng tạ đơn: chuyển động và kỹ thuật tương tự nhau.",
+      "db": "Ảnh minh họa dùng tạ đơn, còn bạn dùng tạ ấm: chuyển động và kỹ thuật tương tự nhau."
+    },
+    "photo": {
+      "open": "Xem ảnh “{{name}}” toàn màn hình",
+      "start": "Bắt đầu",
+      "end": "Kết thúc",
+      "startAlt": "Tư thế bắt đầu",
+      "endAlt": "Tư thế kết thúc",
+      "play": "Chuyển động",
+      "pause": "Tạm dừng"
+    },
+    "instructions": "Kỹ thuật",
+    "source": "{{name}} · hướng dẫn kỹ thuật & thư viện bài tập"
+  },
+  "session": {
+    "back": "Quay lại lịch tập",
+    "doneMark": "đã xong",
+    "workingSets_other": "{{count}} hiệp chính",
+    "rir": {
+      "title_other": "Giữ dư {{count}} lần (RIR).",
+      "body": "Mức tạ và số lần được chọn sao cho ở lần cuối bạn vẫn còn sức làm thêm khoảng {{count}} lần nữa. Nếu thấy nhẹ hơn hoặc nặng hơn, hãy nhập số thực tế bên dưới.",
+      "deloadTitle": "Tuần giảm tải (Deload).",
+      "deloadBody": "Ít hiệp hơn và khoảng 90% mức tạ bình thường. Kết thúc mỗi hiệp với khoảng 4 lần dự trữ để khớp và hệ thần kinh phục hồi."
+    },
+    "warmup": "Khởi động 5 phút: nhảy dây hoặc chạy tại chỗ, xoay kỹ các khớp, sau đó làm 10 lần squat và 10 lần chống đẩy nghiêng.",
+    "card": {
+      "position": "{{index}} · {{kind}}",
+      "rest": "Nghỉ {{time}}",
+      "reserve": "RIR {{count}}",
+      "e1rm": "≈1RM {{weight}} kg",
+      "e1rmPerHand": "≈1RM {{weight}} kg mỗi tay",
+      "e1rmHelp": "Số này là gì?",
+      "limitReps": "ngưỡng ≈{{value}} lần",
+      "limitSeconds": "ngưỡng ≈{{value}} giây",
+      "edited": "bạn đã chỉnh",
+      "rated": "đã cập nhật theo cảm nhận",
+      "warmupSets": "Hiệp khởi động: {{sets}}",
+      "warmupSet": "{{weight}} kg × {{reps}}",
+      "warmupSetPair": "2 × {{weight}} kg × {{reps}}",
+      "explain": "≈1RM là mức tạ tối đa ước tính cho 1 lần lặp chuẩn kỹ thuật{{perHand}}. Tính theo công thức Epley: tạ × (1 + (số lần + dự trữ) / 30). Hôm nay: {{weight}} × (1 + ({{reps}} + {{rir}}) / 30) ≈ {{result}} kg.",
+      "explainPerHand": " (tính theo mỗi tay)"
+    },
+    "plates": {
+      "label": "Bánh tạ mỗi bên",
+      "barOnly": "chỉ thanh đòn, {{bar}} kg",
+      "loading": "đòn {{bar}} kg + {{plates}} mỗi bên"
+    },
+    "edit": {
+      "weight": "Tạ, kg",
+      "weightPerHand": "Tạ mỗi tay, kg",
+      "reps": "Số lần",
+      "seconds": "Số giây",
+      "restore": "Khôi phục tính toán",
+      "hint": "Chỉnh tạ hoặc số lần theo thực tế bạn tập: các buổi sau sẽ tự tính lại theo mốc mới."
+    },
+    "swap": {
+      "random": "Đổi bài",
+      "none": "Không có bài thay thế",
+      "done": "Đã đổi {{from}} trong tất cả buổi {{session}} và tính lại mức tạ.",
+      "details": "Kỹ thuật & đổi bài tập",
+      "choose": "Thay thế trong buổi mẫu này",
+      "auto": "Tự động",
+      "exclude": "Loại khỏi mọi buổi tập",
+      "excludeHint": "Dành cho bài tập gây khó chịu hoặc đau khớp. Bạn có thể khôi phục lại trong Cài đặt.",
+      "randomLabel_other": "Đổi sang bài khác, có {{count}} lựa chọn"
+    },
+    "missing": "Buổi tập này không còn nằm trong lịch.",
+    "summary": "Tuần {{week}} · {{phase}} · {{sets}}",
+    "sets": {
+      "label": "Các hiệp",
+      "hint": "Chạm vào ô hiệp ngay khi tập xong: đồng hồ nghỉ sẽ tự đếm ngược.",
+      "done": "Hiệp {{n}}, đã xong",
+      "current": "Hiệp {{n}}, hiện tại",
+      "upcoming": "Hiệp {{n}}"
+    },
+    "rate": {
+      "label": "Cảm giác bài này thế nào?",
+      "hint": "Hệ thống sẽ điều chỉnh các buổi tiếp theo."
+    },
+    "nextTime": "Buổi sau, {{date}}: {{dose}}",
+    "failHint": "Nếu bị hụt nhiều lần lặp, hãy nhập số lần thực tế vào ô bên dưới.",
+    "progress": {
+      "set": "Hiệp {{current}} / {{total}}",
+      "allDone": "Đã xong toàn bộ {{total}} hiệp",
+      "ring": "Hoàn thành {{percent}}% số hiệp"
+    },
+    "finish": {
+      "markDone": "Hoàn thành buổi tập",
+      "marked": "Đã hoàn thành"
+    },
+    "timer": {
+      "label": "Đồng hồ nghỉ",
+      "sameExercise": "Nghỉ · sắp tới hiệp {{n}} / {{total}}",
+      "nextExercise": "Bài tiếp theo: {{name}}",
+      "nextSet": "hiệp {{n}} / {{total}} · {{dose}}",
+      "minus": "−15 giây",
+      "plus": "+15 giây",
+      "minusLabel": "Giảm 15 giây",
+      "plusLabel": "Thêm 15 giây",
+      "skip": "Bỏ qua",
+      "go": "Tập tiếp!",
+      "ok": "OK"
+    }
+  },
+  "phaseShort": {
+    "intro": "Mở đầu",
+    "working": "Chính",
+    "peak": "Đỉnh",
+    "deload": "Giảm tải"
+  },
+  "missed": {
+    "titlePlan": "Bạn đã lỡ buổi {{name}} ngày {{date}}.",
+    "titleSession": "Buổi tập này dự kiến vào ngày {{date}}.",
+    "moveRest": "Bạn có thể tập hôm nay: {{count}} buổi còn lại sẽ dời thêm {{days}}, giữ nguyên thứ tự và tiến độ.",
+    "moveLast": "Bạn có thể tập hôm nay: lịch tập sẽ được kéo dài thêm số ngày tương ứng.",
+    "skipHint": "Hoặc bỏ qua buổi này và tiếp tục lịch bình thường.",
+    "doToday": "Tập hôm nay",
+    "skip": "Bỏ qua",
+    "open": "Mở",
+    "skippedTitle": "Buổi tập này đã được bỏ qua.",
+    "skippedBody": "Buổi này không tính vào lịch. Nếu bạn đã tập bù, hãy khôi phục và tích các hiệp.",
+    "restore": "Khôi phục"
+  },
+  "progress": {
+    "subtitle": "Sức mạnh ước tính (1RM), chu kỳ {{block}}",
+    "intro": "Hiệp, số lần và mức tạ cho từng bài xuyên suốt lịch tập. Đường liền là kết quả bạn đã tập, đường nét đứt là kế hoạch dự kiến.",
+    "explainTitle": "≈1RM là gì?",
+    "explainBody": "Đây là mức tạ tối đa ước tính cho 1 lần lặp chuẩn kỹ thuật. Bạn không cần thử tạ tối đa; công thức Epley sẽ tự tính:",
+    "explainFormula": "1RM ≈ tạ × (1 + (số lần + dự trữ) / 30)",
+    "explainExample": "Ví dụ, 20 kg làm 10 lần và còn dư 2 lần: 20 × (1 + 12 / 30) = 28 kg.",
+    "explainWhy": "Khi tạ và số lần thay đổi qua các buổi, 1RM quy đổi chúng về một chỉ số chung để theo dõi tiến bộ sức mạnh.",
+    "empty": "Chưa có bài tập nào trong lịch.",
+    "unit": {
+      "weighted": "kg ≈1RM",
+      "reps": "lần tối đa",
+      "timed": "giây tối đa"
+    },
+    "perHand": "mỗi tay",
+    "edited": "đã áp dụng chỉnh sửa",
+    "legend": {
+      "done": "đã tập",
+      "plan": "kế hoạch"
+    },
+    "today": "hôm nay",
+    "chartLabel": "Tiến độ của {{name}}",
+    "summary": {
+      "sessions": "Số buổi: {{count}}",
+      "last": "Gần nhất: {{value}}",
+      "best": "Tốt nhất: {{value}}"
+    },
+    "result": {
+      "weighted": "{{load}} × {{reps}}",
+      "reps": "{{count}} lần",
+      "timed": "{{seconds}} giây"
+    },
+    "table": {
+      "caption": "Các buổi tập {{name}}",
+      "date": "Ngày",
+      "sets": "Hiệp",
+      "load": "Mức tạ",
+      "e1rm": "≈1RM",
+      "limit": "Ngưỡng",
+      "deload": "giảm tải"
+    },
+    "show": "Xem tiến độ của {{name}}",
+    "sessionDetails": "Tiến độ & lịch trình {{weeks}}"
+  },
+  "map": {
+    "intro": {
+      "overview": "Chạm vào nhóm cơ để xem chức năng và các bài tập tác động vào nó.",
+      "done": "Mức độ tác động lên các nhóm cơ từ các buổi bạn đã hoàn thành.",
+      "plan": "Phân bổ số hiệp hàng tuần theo lịch tập hiện tại của bạn."
+    },
+    "mode": {
+      "label": "Chế độ bản đồ",
+      "overview": "Tổng quan",
+      "done": "Đã tập",
+      "plan": "Kế hoạch"
+    },
+    "period": {
+      "label": "Khoảng thời gian",
+      "7": "7 ngày",
+      "30": "30 ngày",
+      "0": "Toàn bộ"
+    },
+    "front": "Mặt trước",
+    "back": "Mặt sau",
+    "frontLabel": "Bản đồ cơ, mặt trước",
+    "backLabel": "Bản đồ cơ, mặt sau",
+    "zone": "{{muscle}}: {{tier}}",
+    "zonePlain": "{{muscle}}",
+    "tiers": {
+      "0": "chưa tập",
+      "1": "nhẹ",
+      "2": "đang tăng",
+      "3": "tối ưu",
+      "4": "vượt ngưỡng"
+    },
+    "legend": "Chú giải tải",
+    "norm": "Mục tiêu cho “{{goal}}”: {{min}}–{{max}} hiệp/tuần với nhóm cơ lớn, ít hơn với nhóm cơ nhỏ. Nhóm cơ phụ tính nửa hiệp.",
+    "noHistory": "Chưa có bài tập hoàn thành trong khoảng thời gian này: tích hiệp khi tập để bản đồ sáng lên.",
+    "workouts_other": "{{count}} buổi tập",
+    "exercises": {
+      "all": "Tất cả bài tập",
+      "muscle": "Bài tập {{muscle}}"
+    },
+    "regularWeek": "một tuần bình thường",
+    "ranked": {
+      "plan": "Số hiệp/tuần theo lịch",
+      "done7": "Số hiệp trong 7 ngày qua",
+      "done30": "Trung bình hiệp/tuần (30 ngày)",
+      "done0": "Trung bình hiệp/tuần (toàn bộ)"
+    },
+    "detail": {
+      "label": "Chi tiết {{muscle}}",
+      "sets7": "hiệp · 7 ngày",
+      "sets30": "hiệp · 30 ngày",
+      "planned": "dự kiến/tuần",
+      "target": "mục tiêu/tuần",
+      "since": "lần tập gần nhất",
+      "never": "—",
+      "today": "hôm nay",
+      "days": "{{count}} ngày",
+      "recovering": "Nhóm cơ này vẫn đang phục hồi: nên nghỉ đủ 48 giờ trước buổi tập nặng tiếp theo.",
+      "notInPlan": "Lịch tập hiện tại chưa có bài tác động trực tiếp nhóm cơ này. Bạn có thể đổi bài trong buổi tập.",
+      "exercises_other": "{{count}} bài tập {{muscle}}",
+      "browse": "Xem ↓",
+      "close": "Đóng {{muscle}}"
+    }
+  },
+  "library": {
+    "count_other": "{{count}} bài tập",
+    "search": "Tìm tên bài, nhóm cơ hoặc dụng cụ",
+    "searchLabel": "Tìm kiếm bài tập",
+    "filter": {
+      "label": "Hiển thị",
+      "all": "Tất cả",
+      "owned": "Có dụng cụ",
+      "plan": "Trong lịch"
+    },
+    "density": {
+      "label": "Kiểu hiển thị",
+      "compact": "Danh sách gọn",
+      "grid": "Lưới",
+      "cards": "Thẻ chi tiết"
+    },
+    "muscles": "Lọc theo nhóm cơ",
+    "tags": {
+      "inPlan": "Trong lịch",
+      "excluded": "Đã loại",
+      "noGear": "Không dụng cụ",
+      "needs": "Cần {{gear}}",
+      "assists": "Phụ trợ"
+    },
+    "empty": "Không tìm thấy bài phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.",
+    "open": "Mở ảnh của {{name}}",
+    "detail": {
+      "primary": "Nhóm cơ chính",
+      "secondary": "Nhóm cơ phụ",
+      "equipment": "Dụng cụ",
+      "type": "Phân loại",
+      "difficulty": "Độ khó",
+      "next": "Buổi tiếp theo",
+      "capacityWeighted": "≈1RM hiện tại",
+      "capacityOther": "Ngưỡng hiện tại",
+      "weighted": "dùng tạ, theo dõi ≈1RM",
+      "reps": "tính theo số lần",
+      "timed": "giữ theo thời gian",
+      "compound": "đa khớp (compound)",
+      "isolation": "cô lập (isolation)",
+      "steps_other": "Kỹ thuật · {{count}} bước",
+      "exclude": "Không gợi ý bài này",
+      "restore": "Đưa lại vào lịch"
+    }
+  },
+  "body": {
+    "log": "Ghi số đo",
+    "closeForm": "Đóng",
+    "intro": "Cân và đo mỗi tuần một lần vào buổi sáng trước khi ăn. Cân nặng ở ngày bắt đầu giúp ước tính mức tạ khởi điểm.",
+    "form": {
+      "title": "Thêm số đo",
+      "date": "Ngày",
+      "weight": "Cân nặng, kg",
+      "neck": "Cổ, cm",
+      "chest": "Ngực, cm",
+      "waist": "Eo, cm",
+      "hips": "Hông, cm",
+      "arm": "Bắp tay, cm",
+      "thigh": "Đùi, cm",
+      "save": "Lưu",
+      "hint": "Chỉ cần nhập các số đo bạn đã đo. Dùng thước dây không siết chặt: eo ngang rốn, cổ dưới thanh quản. Tỷ lệ mỡ ước tính theo công thức US Navy (sai số khoảng ±3–4%).",
+      "hintFemale": "Chỉ cần nhập các số đo bạn đã đo. Dùng thước dây không siết chặt: eo ngang rốn, cổ dưới thanh quản, hông ở điểm rộng nhất. Tỷ lệ mỡ ước tính theo công thức US Navy (sai số khoảng ±3–4%)."
+    },
+    "metric": {
+      "label": "Chỉ số",
+      "kg": "Cân nặng",
+      "bf": "Mỡ cơ thể",
+      "neck": "Cổ",
+      "chest": "Ngực",
+      "waist": "Eo",
+      "hips": "Hông",
+      "arm": "Bắp tay",
+      "thigh": "Đùi"
+    },
+    "noWeight": "Chưa ghi cân nặng",
+    "since": "{{change}} · {{days}}",
+    "chartLabel": "Biểu đồ {{metric}}",
+    "needTwo": "Cần ít nhất 2 lần ghi để vẽ biểu đồ.",
+    "navy": "Ước tính US Navy",
+    "bmi": "BMI",
+    "bmiCategory": {
+      "under": "thiếu cân",
+      "normal": "bình thường",
+      "over": "thừa cân",
+      "high": "béo phì"
+    },
+    "journal": {
+      "title": "Nhật ký số đo",
+      "empty": "Chưa có số đo nào.",
+      "delete": "Xóa bản ghi ngày {{date}}",
+      "fat": "mỡ {{value}}%"
+    },
+    "unit": {
+      "kg": "kg",
+      "cm": "cm",
+      "bf": "%"
+    }
+  },
+  "photos": {
+    "title": "Ảnh tiến độ",
+    "titlePose": "Ảnh tiến độ · {{pose}}",
+    "about": "Chụp mỗi 2–4 tuần với cùng ánh sáng và góc đứng. Ảnh chỉ lưu trực tiếp trên thiết bị này.",
+    "pose": {
+      "label": "Góc chụp",
+      "front": "Trước",
+      "side": "Nghiêng",
+      "back": "Sau"
+    },
+    "date": "Ngày",
+    "add": "Thêm ảnh",
+    "saving": "Đang lưu ảnh…",
+    "loading": "Đang tải ảnh…",
+    "errorLoad": "Không thể tải ảnh. Hãy tải lại trang.",
+    "errorSave": "Không thể lưu ảnh. Hãy thử ảnh JPEG hoặc PNG khác.",
+    "errorSpace": "Thiết bị đã hết dung lượng lưu ảnh.",
+    "empty": "Ảnh của bạn",
+    "apart": "cách nhau {{days}}",
+    "first": "Ảnh đầu",
+    "second": "Ảnh thứ hai",
+    "alt": "Ảnh {{pose}}, {{date}}",
+    "open": "Mở ảnh ngày {{date}}",
+    "delta": {
+      "weight": "cân nặng {{change}}",
+      "waist": "eo {{change}}"
+    },
+    "delete": "Xóa ảnh",
+    "confirmDelete": "Nhấn lần nữa để xóa",
+    "deleteFailed": "Không thể xóa"
+  },
+  "backup": {
+    "title": "Sao lưu",
+    "about": "Một tệp duy nhất chứa toàn bộ hồ sơ, lịch tập, kết quả, số đo và ảnh để chuyển sang thiết bị khác hoặc khôi phục.",
+    "export": "Lưu tệp sao lưu",
+    "import": "Nạp từ tệp",
+    "exported": "Đã lưu tệp sao lưu.",
+    "exportFailed": "Không thể lưu tệp sao lưu. Vui lòng thử lại.",
+    "invalid": "Đây không phải tệp sao lưu hợp lệ của Homebody.",
+    "tooNew": "Tệp sao lưu được tạo bởi phiên bản mới hơn. Hãy cập nhật ứng dụng.",
+    "previewTitle": "Khôi phục bản sao lưu ngày {{date}}?",
+    "previewUnknownDate": "không rõ ngày",
+    "previewBody": "Gồm {{sessions}}, {{measurements}} và {{photos}}. Dữ liệu hiện tại sẽ được thay thế; ảnh từ bản sao lưu được thêm vào.",
+    "sessions_other": "{{count}} buổi đã tập",
+    "measurements_other": "{{count}} lần đo",
+    "photos_other": "{{count}} ảnh",
+    "legacy": "Tệp này từ phiên bản thử nghiệm cũ và sẽ được chuyển đổi.",
+    "confirm": "Xác nhận khôi phục",
+    "restored": "Đã khôi phục dữ liệu của bạn.",
+    "restoreFailed": "Không thể khôi phục bản sao lưu. Dữ liệu vẫn giữ nguyên."
+  },
+  "reset": {
+    "title": "Đặt lại",
+    "counts": "Buổi đã sửa: {{edits}}. Bài đã đổi: {{swaps}}. Tải kế thừa: {{carried}}. Buổi đã xong: {{done}}.",
+    "about": "Đặt lại sẽ xóa các chỉnh sửa tạ, bài đã đổi và đưa mức tải về 100%, tính lại từ hồ sơ. Các buổi đã tập xong vẫn giữ nguyên.",
+    "action": "Khôi phục tính toán tự động",
+    "confirm": "Xác nhận đặt lại",
+    "eraseAbout": "Xóa toàn bộ dữ liệu trên thiết bị gồm lịch sử tập, số đo và ảnh. Hãy sao lưu trước nếu cần.",
+    "erase": "Xóa toàn bộ dữ liệu",
+    "eraseConfirm": "Xác nhận xóa tất cả"
+  }
+}

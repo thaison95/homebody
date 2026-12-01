@@ -46,6 +46,7 @@ export const EQUIPMENT_IDS = [
   'bar',
   'dip',
   'bands',
+  'twister',
   'box',
   'ball',
   'medball',
@@ -104,10 +105,11 @@ export const DifficultyLevelSchema = z.enum(DIFFICULTY_LEVELS);
 
 const text = z.string().trim().min(1);
 
-/** A display name in every supported locale. */
+/** A display name in every required locale, plus optional extra locales. */
 export const LocalizedNameSchema = z.strictObject({
   en: text,
   ru: text,
+  vi: text.optional(),
 });
 
 export const ExerciseSchema = z
@@ -180,6 +182,7 @@ export const ExerciseSchema = z
     instructions: z.strictObject({
       en: z.array(text).min(1),
       ru: z.array(text).min(1).optional(),
+      vi: z.array(text).min(1).optional(),
     }),
   })
   .superRefine((exercise, ctx) => {

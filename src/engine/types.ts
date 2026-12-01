@@ -56,8 +56,26 @@ export type Override = { weight?: number; reps?: number; rating?: Rating };
 /** Moves every session planned on or after `at` forward by `days`. */
 export type Shift = { at: IsoDate; days: number };
 
+export type ProgramId = 'auto' | 'badminton_30' | 'badminton_15';
+
 export type TemplateId =
-  'FA' | 'FB' | 'FC' | 'UA' | 'UB' | 'LA' | 'LB' | 'PA' | 'PB' | 'QA' | 'QB' | 'GA' | 'GB';
+  | 'FA'
+  | 'FB'
+  | 'FC'
+  | 'UA'
+  | 'UB'
+  | 'LA'
+  | 'LB'
+  | 'PA'
+  | 'PB'
+  | 'QA'
+  | 'QB'
+  | 'GA'
+  | 'GB'
+  | 'BM1'
+  | 'BM2'
+  | 'BM3'
+  | 'BMQ';
 
 /** Identifies a slot of a template: `<template>|<index>`. Swaps are stored per slot. */
 export type SlotKey = `${TemplateId}|${number}`;
@@ -67,6 +85,8 @@ export type OverrideKey = `${string}|${IsoDate}`;
 
 /** Everything the engine needs to know about the user. */
 export type EngineInput = {
+  /** Training program mode. Defaults to `'auto'` when omitted. */
+  program?: ProgramId;
   profile: Profile;
   schedule: Schedule;
   /** Multiplier applied to every automatically calculated weight (1 = 100 %). */

@@ -386,3 +386,77 @@ describe('rep ranges, rest and set duration', () => {
     expect(setSeconds(requireExercise('One-Arm_Dumbbell_Row'), 8)).toBe((8 * 3.5 + 8) * 2);
   });
 });
+
+describe('buildPlan: badminton programs', () => {
+  it('builds the 3-day 30-minute badminton rotation with exact exercises', () => {
+    const plan = buildPlan(
+      makeInput({
+        program: 'badminton_30',
+        equipment: { kb: true, bar: true, bands: true, twister: true },
+        equipmentConfig: {
+          db: [8],
+          kb: [8],
+          bb: { bar: 20, step: 2.5, max: 100 },
+          ez: { bar: 10, step: 2.5, max: 50 },
+        },
+      }),
+      catalog,
+    );
+    expect(plan.split).toEqual(['BM1', 'BM2', 'BM3']);
+    expect(plan.sessions.slice(0, 3).map((s) => s.template)).toEqual(['BM1', 'BM2', 'BM3']);
+    expect(plan.sessions[0]?.minutes).toBe(30);
+    expect(plan.sessions[0]?.items.map((i) => i.exerciseId)).toEqual([
+      'Kettlebell_Swing',
+      'Pullups',
+      'Power_Twister_Bend',
+      'External_Rotation_with_Band',
+    ]);
+    expect(plan.sessions[1]?.items.map((i) => i.exerciseId)).toEqual([
+      'Kettlebell_Goblet_Lunge',
+      'Hanging_Leg_Raise',
+      'Band_Woodchopper',
+      'Band_Kettlebell_Wrist_Curl',
+    ]);
+    expect(plan.sessions[2]?.items.map((i) => i.exerciseId)).toEqual([
+      'Kettlebell_One-Legged_Deadlift',
+      'Band_Face_Pull',
+      'Power_Twister_Bend',
+      'Band_Wrist_Snap',
+    ]);
+  });
+
+  it('builds the 15-minute Pareto circuit and keeps the 1-set finisher in deload', () => {
+    const plan = buildPlan(
+      makeInput({
+        program: 'badminton_15',
+        equipment: { kb: true, bar: true, bands: true },
+      }),
+      catalog,
+    );
+    expect(plan.split).toEqual(['BMQ']);
+    const week1 = plan.sessions.find((s) => s.week === 0);
+    const deload = plan.sessions.find((s) => s.week === 3);
+    expect(week1?.minutes).toBe(15);
+    expect(week1?.items.map((i) => [i.exerciseId, i.sets])).toEqual([
+      ['Kettlebell_Swing', 3],
+      ['Pullups', 3],
+      ['Kettlebell_Goblet_Lunge', 3],
+      ['External_Rotation_with_Band', 1],
+    ]);
+    expect(deload?.items.map((i) => i.sets)).toEqual([2, 2, 2, 1]);
+  });
+
+  it('respects swaps and exclusions inside fixed programs', () => {
+    const plan = buildPlan(
+      makeInput({
+        program: 'badminton_30',
+        equipment: { kb: true, bar: true, bands: true, twister: true },
+        swaps: { 'BM1|1': 'Band_Assisted_Pull-Up' },
+        excluded: { Power_Twister_Bend: true },
+      }),
+      catalog,
+    );
+    expect(plan.sessions[0]?.items[1]?.exerciseId).toBe('Band_Assisted_Pull-Up');
+    expect(plan.sessions[0]?.items[2]?.exerciseId).not.toBe('Power_Twister_Bend');
+  });
+});

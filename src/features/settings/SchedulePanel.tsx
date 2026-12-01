@@ -6,18 +6,28 @@ import { Fieldset } from '@/components/Fieldset';
 import { Grid } from '@/components/Grid';
 import { Section } from '@/components/Section';
 import { Segmented } from '@/components/Segmented';
-import { isIsoDate } from '@/engine';
+import { isIsoDate, type ProgramId } from '@/engine';
 import { useFormat } from '@/i18n/useFormat';
 import { actions, PLAN_WEEKS, SESSION_MINUTES, useAppStore } from '@/store';
+
+const PROGRAMS: readonly ProgramId[] = ['auto', 'badminton_30', 'badminton_15'];
 
 export function SchedulePanel() {
   const { t } = useTranslation();
   const format = useFormat();
+  const program = useAppStore((store) => store.state.program ?? 'auto');
   const schedule = useAppStore((store) => store.state.schedule);
   const weekdays = format.weekdays();
 
   return (
     <Section title={t('settings.schedule.title')}>
+      <Segmented
+        legend={t('programs.label')}
+        showLegend
+        value={program}
+        onChange={(value) => actions.setProgram(value)}
+        options={PROGRAMS.map((id) => ({ value: id, label: t(`programs.${id}.short`) }))}
+      />
       <Fieldset
         legend={`${t('settings.schedule.days')} · ${t('settings.schedule.perWeek', { count: schedule.days.length })}`}
       >

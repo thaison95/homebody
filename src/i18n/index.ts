@@ -4,10 +4,12 @@ import { initReactI18next } from 'react-i18next';
 import { DEFAULT_LOCALE, detectLocale, type Locale, LOCALES, saveLocale, toLocale } from './locale';
 import en from './locales/en.json';
 import ru from './locales/ru.json';
+import vi from './locales/vi.json';
 
 export const resources = {
   en: { translation: en },
   ru: { translation: ru },
+  vi: { translation: vi },
 } as const;
 
 function syncDocumentLanguage(language: string): void {

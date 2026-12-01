@@ -157,6 +157,10 @@
       "name": "Resistance bands",
       "inline": "bands"
     },
+    "twister": {
+      "name": "Power twister 30 kg",
+      "inline": "power twister"
+    },
     "box": {
       "name": "Box, chair or step",
       "inline": "box or chair"
@@ -197,6 +201,28 @@
     "beginner": "beginner",
     "intermediate": "intermediate",
     "expert": "advanced"
+  },
+  "programs": {
+    "label": "Program",
+    "auto": {
+      "short": "Auto"
+    },
+    "badminton_30": {
+      "short": "Badminton 30′"
+    },
+    "badminton_15": {
+      "short": "Badminton 15′"
+    },
+    "session": {
+      "guideTitle": "Badminton session structure & tempo",
+      "warmup30": "5 min warm-up: circle wrists, ankles, shoulders, and knees thoroughly before starting.",
+      "warmup15": "2 min quick warm-up (wrists, shoulders, knees). Run exercises 1–3 as a 3-round circuit (rest 60 s after each round), then finish with 1 set of Band External Rotation.",
+      "BM1": "Superset flow: pair 1 + 2 (Group A) and 3 + 4 (Group B). Rest 30–45 s between exercises and 60 s between rounds, then finish with 5 min stretching.",
+      "BM2": "Focus on knee stability in lunges, a braced core on the bar, and controlled wrist flexion/extension. Finish with 5 min stretching.",
+      "BM3": "Focus on single-leg landing balance, crisp upper-back posture in face pulls, fast/controlled power twister bends, and explosive wrist snaps.",
+      "BMQ": "80/20 Pareto circuit (11 min main block + 2 min shoulder-care finisher): push pace with minimal rest inside each round.",
+      "tips": "Control the lowering phase (2 s eccentric), keep initial tension on resistance bands, and warm up wrists & shoulders well."
+    }
   },
   "templates": {
     "FA": {
@@ -250,6 +276,22 @@
     "GB": {
       "name": "Legs B",
       "focus": "Hinge focus"
+    },
+    "BM1": {
+      "name": "Badminton 1 · Power & Smash",
+      "focus": "Explosive hips, lats, chest & shoulder protection"
+    },
+    "BM2": {
+      "name": "Badminton 2 · Footwork & Core",
+      "focus": "Court lunge, rotational core & wrist control"
+    },
+    "BM3": {
+      "name": "Badminton 3 · Balance & Reaction",
+      "focus": "Single-leg stability, upper back & wrist snap"
+    },
+    "BMQ": {
+      "name": "Badminton Express · 15′ Pareto",
+      "focus": "3-round compound circuit + rotator cuff finisher"
     }
   },
   "phase": {

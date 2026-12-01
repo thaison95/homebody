@@ -475,3 +475,21 @@ describe('SessionScreen: missed and skipped sessions', () => {
     vi.setSystemTime(new Date(2026, 9, 14, 12));
   });
 });
+
+describe('SessionScreen: badminton program', () => {
+  it('shows badminton warm-up, coaching guide, and Vietnamese instructions', async () => {
+    actions.setProgram('badminton_30');
+    await i18n.changeLanguage('vi');
+    render(<SessionScreen sessionId={FIRST} />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Buổi 1 · Bộc phát & Đập cầu' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/5 phút khởi động: xoay kỹ cổ tay/)).toBeInTheDocument();
+    expect(screen.getByText('Cấu trúc buổi tập & Lưu ý cầu lông')).toBeInTheDocument();
+    expect(card('Gậy bẻ lò xo 30kg (Power Twister)')).toBeInTheDocument();
+    expect(card('Xoay vai ngoài với dây kháng lực')).toHaveTextContent(
+      'kẹp sát khuỷu tay vào hông',
+    );
+  });
+});

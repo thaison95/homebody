@@ -84,6 +84,19 @@ describe('schedule', () => {
     expect(next.schedule).toMatchObject({ weeks: 8, deload: false, days: [0, 2, 4] });
     expect(next.setupDone).toBe(false);
   });
+
+  it('configures the badminton 30-min and 15-min programs with required gear', () => {
+    const b30 = apply(sample, settings.setProgram(sample, 'badminton_30')).state;
+    expect(b30.program).toBe('badminton_30');
+    expect(b30.setupDone).toBe(true);
+    expect(b30.schedule.minutes).toBe(30);
+    expect(b30.equipment).toMatchObject({ kb: true, bar: true, bands: true, twister: true });
+    expect(b30.equipmentConfig.kb).toEqual([8]);
+
+    const b15 = apply(own, settings.setProgram(own, 'badminton_15')).state;
+    expect(b15.program).toBe('badminton_15');
+    expect(b15.schedule.minutes).toBe(15);
+  });
 });
 
 describe('equipment', () => {

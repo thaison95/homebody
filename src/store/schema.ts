@@ -67,10 +67,13 @@ export const MeasurementSchema = z.object({
 
 const FlagsSchema = z.record(z.string(), z.literal(true));
 
+export const ProgramIdSchema = z.enum(['auto', 'badminton_30', 'badminton_15']);
+
 export const AppStateSchema = z.object({
   version: z.literal(STATE_VERSION),
   /** False while the app still shows the sample profile. */
   setupDone: z.boolean(),
+  program: ProgramIdSchema.optional(),
   profile: ProfileSchema,
   schedule: ScheduleSchema,
   loadScale: z.number().min(0.1).max(3),

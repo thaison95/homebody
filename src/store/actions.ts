@@ -16,6 +16,7 @@ function bind<Args extends unknown[]>(transform: (snapshot: Snapshot, ...args: A
  * transform from `./transforms` bound to the store.
  */
 export const actions = {
+  setProgram: bind(settings.setProgram),
   setProfile: bind(settings.setProfile),
   setBodyWeight: bind(settings.setBodyWeight),
   setLoadScale: bind(settings.setLoadScale),

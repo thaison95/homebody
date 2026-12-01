@@ -151,7 +151,23 @@ function Workout({
       )}
 
       <EffortNote session={session} />
-      <Muted small>{t('session.warmup')}</Muted>
+      {session.template.startsWith('BM') ? (
+        <>
+          <Muted small>
+            {t(
+              session.template === 'BMQ'
+                ? 'programs.session.warmup15'
+                : 'programs.session.warmup30',
+            )}
+          </Muted>
+          <Disclosure summary={t('programs.session.guideTitle')}>
+            <Muted small>{t(`programs.session.${session.template}`)}</Muted>
+            <Muted small>{t('programs.session.tips')}</Muted>
+          </Disclosure>
+        </>
+      ) : (
+        <Muted small>{t('session.warmup')}</Muted>
+      )}
 
       {session.items.map((item, index) => {
         const exercise = CATALOG.byId.get(item.exerciseId);

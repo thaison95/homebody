@@ -5,9 +5,11 @@ import { ButtonLink } from '@/components/Button';
 import { Page } from '@/components/Layout';
 import { Panel } from '@/components/Panel';
 import { Section } from '@/components/Section';
+import { Segmented } from '@/components/Segmented';
+import type { ProgramId } from '@/engine';
 import { routeHref } from '@/lib/router';
 import { useToday } from '@/lib/useToday';
-import { firstMissed, nextSession, useAppStore, usePlan } from '@/store';
+import { actions, firstMissed, nextSession, useAppStore, usePlan } from '@/store';
 
 import { BlockCard } from './BlockCard';
 import { MissedBanner } from './MissedBanner';
@@ -18,11 +20,14 @@ import { VolumePanel } from './VolumePanel';
 import { WeekList } from './WeekList';
 import { WeekStrip } from './WeekStrip';
 
+const PROGRAMS: readonly ProgramId[] = ['auto', 'badminton_30', 'badminton_15'];
+
 export function PlanScreen() {
   const { t } = useTranslation();
   const today = useToday();
   const { plan, volume } = usePlan();
   const setupDone = useAppStore((store) => store.state.setupDone);
+  const program = useAppStore((store) => store.state.program ?? 'auto');
   const upcoming = useAppStore((store) => nextSession(plan.sessions, store.state, today));
   const missed = useAppStore((store) => firstMissed(plan.sessions, store.state, today));
 
@@ -39,6 +44,13 @@ export function PlanScreen() {
           <strong>{t('plan.sample.title')}</strong> {t('plan.sample.body')}
         </Banner>
       )}
+
+      <Segmented
+        legend={t('programs.label')}
+        value={program}
+        onChange={(value) => actions.setProgram(value)}
+        options={PROGRAMS.map((id) => ({ value: id, label: t(`programs.${id}.short`) }))}
+      />
 
       {plan.sessions.length === 0 ? (
         <Panel>

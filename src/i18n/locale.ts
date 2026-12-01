@@ -1,7 +1,7 @@
 import { readPref, writePref } from '@/lib/storage';
 
 /** Supported UI languages. The first one is the fallback. */
-export const LOCALES = ['en', 'ru'] as const;
+export const LOCALES = ['en', 'ru', 'vi'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -11,6 +11,7 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
   ru: 'Русский',
+  vi: 'Tiếng Việt',
 };
 
 const PREF_KEY = 'locale';

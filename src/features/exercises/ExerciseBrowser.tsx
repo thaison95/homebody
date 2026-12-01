@@ -8,7 +8,7 @@ import { Segmented } from '@/components/Segmented';
 import type { Exercise, MuscleId } from '@/data';
 import { hasEquipment } from '@/engine';
 import { useExerciseText } from '@/features/exercise/useExerciseText';
-import { i18n } from '@/i18n';
+import { i18n, LOCALES } from '@/i18n';
 import { useFormat } from '@/i18n/useFormat';
 import { cx } from '@/lib/cx';
 import { readPref, writePref } from '@/lib/storage';
@@ -37,11 +37,15 @@ function savedDensity(): Density {
   return DENSITIES.find((density) => density === saved) ?? 'grid';
 }
 
-/** Everything searchable about an exercise, in both languages. */
+/** Everything searchable about an exercise, in all supported languages. */
 function searchText(exercise: Exercise): string {
   const parts: string[] = [exercise.name.en, exercise.name.ru];
-  for (const names of Object.values(exercise.implementNames ?? {})) parts.push(names.en, names.ru);
-  for (const locale of ['en', 'ru'] as const) {
+  if (exercise.name.vi) parts.push(exercise.name.vi);
+  for (const names of Object.values(exercise.implementNames ?? {})) {
+    parts.push(names.en, names.ru);
+    if (names.vi) parts.push(names.vi);
+  }
+  for (const locale of LOCALES) {
     const t = i18n.getFixedT(locale);
     for (const muscle of [...exercise.primary, ...exercise.secondary]) {
       parts.push(t(`muscles.${muscle}.name`));

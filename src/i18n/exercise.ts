@@ -12,10 +12,10 @@ export function exerciseName(exercise: Exercise, locale: Locale, owned: OwnedEqu
     const implement = implementOf(exercise, owned);
     if (implement === 'db' || implement === 'kb') {
       const name = exercise.implementNames[implement];
-      if (name) return name[locale];
+      if (name) return name[locale] ?? name.en;
     }
   }
-  return exercise.name[locale];
+  return exercise.name[locale] ?? exercise.name.en;
 }
 
 /**

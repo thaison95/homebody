@@ -57,4 +57,12 @@ describe('setLocale', () => {
   it('applies English plural rules', () => {
     expect([1, 2].map((count) => i18n.t('units.reps', { count }))).toEqual(['1 rep', '2 reps']);
   });
+
+  it('switches to Vietnamese and formats units', async () => {
+    await setLocale('vi');
+    expect(i18n.language).toBe('vi');
+    expect(document.documentElement.lang).toBe('vi');
+    expect(i18n.t('nav.plan')).toBe('Lịch tập');
+    expect(i18n.t('units.sets', { count: 3 })).toBe('3 hiệp');
+  });
 });
