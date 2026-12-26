@@ -8,8 +8,8 @@
       content="Home workout planner and load calculator. Works offline and keeps your data on your device."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f1eb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#110f0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090c11" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
     <title>Homebody</title>
@@ -17,7 +17,7 @@
     <style>
       /* First paint, before the app has loaded: the ground color and the mark. */
       html {
-        background: #f6f1eb;
+        background: #f2f5f9;
         color-scheme: light dark;
       }
       .boot {
@@ -27,11 +27,11 @@
       }
       @media (prefers-color-scheme: dark) {
         html:not([data-theme='light']) {
-          background: #110f0d;
+          background: #090c11;
         }
       }
       html[data-theme='dark'] {
-        background: #110f0d;
+        background: #090c11;
       }
     </style>
   </head>
@@ -39,7 +39,7 @@
     <div id="root">
       <div class="boot">
         <svg width="56" height="56" viewBox="0 0 30 30" role="img" aria-label="Homebody">
-          <rect width="30" height="30" rx="9" fill="#FF6A2B" />
+          <rect width="30" height="30" rx="7" fill="#FF5D1F" />
           <path
             d="M7.5 15.5 L15 9 L22.5 15.5"
             fill="none"

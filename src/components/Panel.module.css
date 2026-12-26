@@ -1,4 +1,4 @@
-/* A card: depth comes from the surface stepping up from the ground, never from a shadow. */
+/* A card: crisp precision hairline border and surface elevation stepping up from the ground. */
 .panel {
   --field-bg: var(--bg);
   --tabs-track: var(--surface-3);
@@ -8,6 +8,7 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
+  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--surface);
 }

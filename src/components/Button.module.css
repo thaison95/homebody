@@ -12,20 +12,48 @@
   color: var(--ink);
   font-size: var(--text-title);
   font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    box-shadow var(--duration-fast) ease-out,
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
 .button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .primary {
   min-height: var(--control-l);
   border-color: transparent;
   background: var(--accent);
+  box-shadow: var(--shadow-accent);
   color: var(--on-accent);
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-hover);
 }
 
 .ghost {
@@ -34,37 +62,68 @@
   color: var(--accent-ink);
 }
 
+.ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
 .danger {
   border-color: var(--danger);
   background: transparent;
   color: var(--danger);
 }
 
+.danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-accent);
+}
+
 .sm {
   min-height: var(--control-s);
   padding: 0 14px;
   border-radius: var(--radius-s);
+  font-family: var(--font-sans);
   font-size: var(--text-body);
-  font-weight: 600;
+  font-stretch: normal;
+  font-weight: 700;
 }
 
 .block {
   width: 100%;
 }
 
-/* Icon button: a circle on a surface. Always labelled for assistive technology. */
+/* Icon button: a crisp bordered squircle on a surface. Always labelled for assistive technology. */
 .icon {
   display: inline-grid;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
   background: var(--surface);
   color: var(--ink);
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+.icon:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon:active {
+    transform: scale(0.94);
+  }
 }
 
 .icon[aria-current='page'] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
   color: var(--accent-ink);
 }

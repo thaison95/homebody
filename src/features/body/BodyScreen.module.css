@@ -18,14 +18,15 @@
   font-stretch: var(--display-stretch);
   font-variant-numeric: tabular-nums;
   font-weight: var(--display-weight);
-  line-height: 1.05;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
   white-space: nowrap;
 }
 
 .unit {
   margin-inline-start: 6px;
   color: var(--ink-muted);
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .journal {
@@ -40,7 +41,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -58,17 +59,26 @@
 .entryText strong {
   font-family: var(--font-mono);
   font-size: var(--text-body);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .delete {
   display: grid;
   flex: none;
-  width: var(--control);
-  height: var(--control);
+  width: 38px;
+  height: 38px;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
   background: transparent;
   color: var(--ink-muted);
+  transition:
+    border-color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.delete:hover {
+  border-color: var(--danger);
+  color: var(--danger);
 }

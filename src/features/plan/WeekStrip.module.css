@@ -11,31 +11,51 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  padding: 9px 0;
+  padding: 10px 0 9px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-m);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+a.day:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.day:active {
+    transform: scale(0.95);
+  }
 }
 
 .weekday {
   color: var(--ink-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .number {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 18px;
   font-stretch: var(--display-stretch);
+  font-variant-numeric: tabular-nums;
   font-weight: var(--display-weight);
   line-height: 1;
 }
 
 .dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
 }
 
 .planned {
@@ -48,13 +68,20 @@
 
 /* Today is the one accent-filled day. */
 .today {
+  border-color: transparent;
   background: var(--accent);
+  box-shadow: var(--shadow-accent);
   color: var(--on-accent);
+}
+
+a.today:hover {
+  border-color: transparent;
+  background: var(--accent-hover);
 }
 
 .today .weekday {
   color: inherit;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .today .planned,

@@ -9,19 +9,20 @@
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-stretch: normal;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.43;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
 
 .done {
   color: var(--ink-muted);
   font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 .weeks {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   padding: 0;
   list-style: none;
 }
@@ -34,13 +35,15 @@
 }
 
 .track {
-  height: 8px;
+  height: 9px;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
 }
 
 .complete {
+  border-color: transparent;
   background: var(--good);
 }
 
@@ -48,17 +51,22 @@
   display: block;
   height: 100%;
   background: var(--accent);
+  transition: inline-size var(--duration-normal) var(--ease-snappy);
 }
 
 .label {
   overflow: hidden;
   color: var(--ink-muted);
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .week[aria-current='step'] .label {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--accent-ink);
+  font-weight: 700;
 }

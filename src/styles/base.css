@@ -8,6 +8,7 @@
 html {
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 body {
@@ -16,8 +17,9 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.43;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Display type: Archivo, expanded, heavy. Used for titles and numbers. */
@@ -28,8 +30,8 @@ h3 {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-weight: var(--display-weight);
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
@@ -45,9 +47,9 @@ h3 {
   font-family: var(--font-sans);
   font-size: var(--text-title);
   font-stretch: normal;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.375;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
 p,
@@ -85,6 +87,11 @@ svg {
   max-width: 100%;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
@@ -92,15 +99,4 @@ svg {
 
 [hidden] {
   display: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
 }

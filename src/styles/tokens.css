@@ -1,9 +1,10 @@
 /*
- * Design tokens of the Homebody design system.
+ * Design tokens of the Homebody athletic design system.
  *
- * Token names and values mirror the system's tokens.json one to one; the
- * usage notes there are the reference. Components take every color, size and
- * radius from here and never hard-code design values (see docs/adr/0002).
+ * Palette direction: Cool Carbon/Obsidian (dark) & Studio Chalk (light)
+ * paired with Kinetic Court Orange for energy/action and Pulse Mint for
+ * completed/improving metrics. Precision hairline borders and tighter radii
+ * create an athletic performance-instrument feel.
  *
  * Colors are written as light-dark(<light>, <dark>). The scheme follows the
  * device unless the user picks one (data-theme on <html>).
@@ -11,44 +12,54 @@
 :root {
   color-scheme: light dark;
 
-  /* Ground and surfaces */
-  --bg: light-dark(#f6f1eb, #110f0d);
-  --surface: light-dark(#ffffff, #1a1714);
-  --surface-2: light-dark(#f1eae2, #221d19);
-  --surface-3: light-dark(#ede5dc, #241f1b);
-  --line: light-dark(#e2d9cf, #2e2924);
+  /* Gradient interpolation helper for pre-2024 browser fallback */
+  --in-oklab: ;
+
+  /* Ground and surfaces: cool slate-carbon dark, crisp studio chalk light */
+  --bg: light-dark(#f2f5f9, #090c11);
+  --surface: light-dark(#ffffff, #11161f);
+  --surface-2: light-dark(#e9eef5, #171d29);
+  --surface-3: light-dark(#eef2f7, #1c2432);
+  --line: light-dark(#d5dde8, #242e3e);
+  --line-strong: light-dark(#b7c4d6, #354359);
 
   /* Text */
-  --ink: light-dark(#1a1512, #f4efe9);
-  --ink-muted: light-dark(#6e655c, #a69d93);
+  --ink: light-dark(#0d1219, #f3f6fa);
+  --ink-muted: light-dark(#526073, #8f9db3);
 
   /* Brand and action: fills use accent, text on a surface uses accent-ink */
-  --accent: light-dark(#f05a1a, #ff6a2b);
-  --accent-ink: light-dark(#a83d0c, #ff8a52);
-  --on-accent: #1a0e07;
-  --accent-soft: light-dark(#fce4d6, #2e1d14);
+  --accent: light-dark(#ef4e0d, #ff5d1f);
+  --accent-hover: light-dark(#d84307, #ff7038);
+  --accent-ink: light-dark(#b83906, #ff814e);
+  --on-accent: #0e0704;
+  --accent-soft: light-dark(#ffe9de, #2d160c);
+  --accent-border: color-mix(in oklab, var(--accent) 42%, var(--line));
 
-  /* Done and improving */
-  --good: light-dark(#12a47c, #3dd6a8);
-  --good-ink: light-dark(#0a7a5c, #3dd6a8);
-  --on-good: light-dark(#06281e, #08241c);
-  --good-soft: light-dark(#ddf3ea, #12261f);
+  /* Done and improving: electric pulse mint */
+  --good: light-dark(#059c6c, #24e0a0);
+  --good-ink: light-dark(#047852, #36e8ab);
+  --on-good: light-dark(#032318, #042117);
+  --good-soft: light-dark(#d6f7ec, #0c261f);
 
   /* Training load, reserved for the muscle map and load bars */
-  --heat-0: light-dark(#e4dcd3, #3a332e);
-  --heat-1: light-dark(#f6d3b5, #5e3a26);
-  --heat-2: light-dark(#f2a66a, #a4521f);
-  --heat-3: light-dark(#ea6a24, #ff7a2f);
-  --heat-4: light-dark(#d9304a, #ff3e5b);
-  --body: light-dark(#d9d0c6, #2a2420);
+  --heat-0: light-dark(#dfe6f0, #252f40);
+  --heat-1: light-dark(#fbd0b8, #5a2c1c);
+  --heat-2: light-dark(#f6985e, #a84919);
+  --heat-3: light-dark(#ee5c18, #ff6c24);
+  --heat-4: light-dark(#d92149, #ff335c);
+  --body: light-dark(#d2dbe6, #1d2533);
 
   /* Rest timer, deliberately inverted against the theme */
-  --timer-bg: light-dark(#1a1512, #f4efe9);
-  --timer-ink: light-dark(#f6f1eb, #110f0d);
-  --timer-well: light-dark(#2e2924, #e3dbd2);
+  --timer-bg: light-dark(#0d1219, #f3f6fa);
+  --timer-ink: light-dark(#f2f5f9, #090c11);
+  --timer-well: light-dark(#1e2633, #dfe5ee);
 
-  /* Shadows: floating things only, cards never get one */
-  --shadow-float: light-dark(0 14px 32px rgb(60 38 20 / 18%), 0 18px 40px rgb(0 0 0 / 45%));
+  /* Depth & kinetic surfaces */
+  --shadow-float: light-dark(0 16px 36px rgb(13 18 25 / 16%), 0 20px 44px rgb(0 0 0 / 56%));
+  --shadow-accent: light-dark(0 6px 20px rgb(239 78 13 / 24%), 0 8px 24px rgb(255 93 31 / 22%));
+  --glass-bg: color-mix(in oklab, var(--bg) 82%, transparent);
+  --hero-glow: color-mix(in oklab, var(--accent) 11%, var(--surface));
+  --hero-border: color-mix(in oklab, var(--accent) 36%, var(--line));
 
   /*
    * Typography. Fonts are bundled with the app. Archivo has no Cyrillic
@@ -61,17 +72,17 @@
   --display-weight: 800;
 
   /* Type scale: size / line height */
-  --display-rx: 2.875rem; /* 46px, the prescription */
-  --display-l: 2rem; /* 32px, hero card titles */
+  --display-rx: 3rem; /* 48px, the prescription scoreboard */
+  --display-l: 2.125rem; /* 34px, hero card titles */
   --display-m: 1.75rem; /* 28px, screen titles */
   --display-s: 1.375rem; /* 22px, card titles and stat values */
   --text-title: 1rem; /* 16px / 22px, weight 600 */
   --text-body: 0.875rem; /* 14px / 20px */
   --text-body-s: 0.8125rem; /* 13px / 18px */
   --text-caption: 0.75rem; /* 12px / 16px */
-  --text-tab: 0.6875rem; /* 11px / 14px, weight 500 */
+  --text-tab: 0.6875rem; /* 11px / 14px, weight 600 */
   --text-eyebrow: 0.6875rem; /* 11px mono, uppercase */
-  --tracking-eyebrow: 0.12em;
+  --tracking-eyebrow: 0.14em;
 
   /* Spacing, 4px base */
   --space-1: 4px;
@@ -82,11 +93,11 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Radius grows with the object */
-  --radius-s: 10px;
-  --radius-m: 14px;
-  --radius-l: 18px;
-  --radius-xl: 24px;
+  /* Sharper, precision athletic radii */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --radius-xl: 18px;
   --radius-pill: 999px;
 
   /*
@@ -95,23 +106,24 @@
    */
   --danger: var(--heat-4);
   --photo-plate: #ffffff; /* exercise photos always sit on a white plate */
-  --scrim: light-dark(rgb(255 255 255 / 88%), rgb(17 15 13 / 78%));
+  --scrim: light-dark(rgb(255 255 255 / 90%), rgb(9 12 17 / 82%));
   --on-scrim: var(--ink);
-  --overlay: #110f0d; /* the full-screen photo viewer is dark in both themes */
-  --on-overlay: #f4efe9;
+  --overlay: #090c11; /* the full-screen photo viewer is dark in both themes */
+  --on-overlay: #f3f6fa;
   --focus-ring: 2px solid var(--accent-ink);
-  --focus-offset: 3px;
+  --focus-offset: 2px;
   --control: 44px; /* minimum touch target */
   --control-l: 54px; /* primary button */
   --control-s: 38px; /* small button */
-  --content-width: 60rem;
-  --tab-bar-height: 82px;
+  --content-width: 68rem;
+  --tab-bar-height: 74px;
   --rail-width: 5.5rem;
   --z-tab-bar: 5;
   --z-timer: 6;
   --z-overlay: 20;
-  --duration-fast: 0.2s;
-  --duration-normal: 0.35s;
+  --duration-fast: 0.16s;
+  --duration-normal: 0.28s;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Barbell plates use the colors people know from real plates */
   --plate-25: light-dark(#cf3a2e, #e2564a);
@@ -122,10 +134,25 @@
   --plate-small: light-dark(#2a2f36, #59616d);
 }
 
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
 :root[data-theme='light'] {
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --line: CanvasText;
+    --line-strong: Highlight;
+    --hero-border: Highlight;
+    --accent-border: Highlight;
+  }
 }

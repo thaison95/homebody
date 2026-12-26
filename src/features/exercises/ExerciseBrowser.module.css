@@ -10,18 +10,24 @@
 .count {
   color: var(--ink-muted);
   font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 .search {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 48px;
+  height: 46px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-m);
   background: var(--surface);
   color: var(--ink-muted);
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.search:hover {
+  border-color: var(--line-strong);
 }
 
 .search:focus-within {
@@ -56,25 +62,34 @@
 .density {
   display: flex;
   flex: none;
+  gap: 2px;
   padding: 3px;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
   background: var(--surface);
 }
 
 .densityButton {
   display: grid;
-  width: 36px;
+  width: 34px;
   height: 32px;
   place-items: center;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   background: transparent;
   color: var(--ink-muted);
   font-size: var(--text-caption);
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.densityButton:hover {
+  color: var(--ink);
 }
 
 .densityButton[aria-pressed='true'] {
-  background: var(--line);
+  background: var(--surface-3);
   color: var(--ink);
 }
 

@@ -24,7 +24,7 @@
   opacity: 0;
 }
 
-/* The "Start · End" pill: the dot of the frame on screen is lit. */
+/* The "Start · End" pill: crisp translucent badge with lit dot. */
 .pill {
   position: absolute;
   inset-block-end: var(--space-3);
@@ -32,12 +32,18 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px var(--space-3);
-  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
   background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--on-scrim);
-  font-size: var(--text-caption);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .dot {
@@ -62,11 +68,14 @@
   inset-block-start: var(--space-3);
   inset-inline-end: var(--space-3);
   display: grid;
-  width: var(--control-s);
-  height: var(--control-s);
+  width: 34px;
+  height: 34px;
   place-items: center;
-  border-radius: 50%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
   background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--on-scrim);
   font-size: var(--text-caption);
 }

@@ -2,3 +2,24 @@
   margin-top: var(--space-2);
   font-size: var(--display-s);
 }
+
+.overviewGrid {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sideStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 56.25rem) {
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+}

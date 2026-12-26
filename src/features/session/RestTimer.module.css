@@ -11,9 +11,10 @@
 
 .timer {
   width: 100%;
-  max-width: 30rem;
+  max-width: 31rem;
   overflow: hidden;
-  border-radius: 22px;
+  border: 1px solid var(--timer-well);
+  border-radius: var(--radius-xl);
   background: var(--timer-bg);
   box-shadow: var(--shadow-float);
   color: var(--timer-ink);
@@ -21,7 +22,7 @@
 }
 
 .track {
-  height: 4px;
+  height: 5px;
   background: var(--timer-well);
 }
 
@@ -46,10 +47,11 @@
 
 .time {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: 40px;
   font-stretch: var(--display-stretch);
   font-variant-numeric: tabular-nums;
   font-weight: var(--display-weight);
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -65,7 +67,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .buttons {
@@ -76,13 +78,27 @@
 }
 
 .button {
-  height: 40px;
+  height: 42px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: var(--timer-well);
   color: var(--timer-ink);
   font-family: var(--font-mono);
   font-size: var(--text-body-s);
+  font-weight: 600;
+  transition:
+    opacity var(--duration-fast) ease-out,
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active {
+    transform: scale(0.96);
+  }
 }
 
 .button:focus-visible {
@@ -90,8 +106,8 @@
 }
 
 .skip {
-  background: var(--timer-ink);
-  color: var(--timer-bg);
+  background: var(--accent);
+  color: var(--on-accent);
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 800;
 }

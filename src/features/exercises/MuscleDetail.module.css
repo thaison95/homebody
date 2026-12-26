@@ -1,11 +1,12 @@
-/* A raised sheet: surface-2 on top of the ground. */
+/* A raised sheet: surface-2 with strong border on top of the ground. */
 .sheet {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-xl);
   background: var(--surface-2);
 }
 
@@ -22,10 +23,15 @@
   width: var(--control-s);
   height: var(--control-s);
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
   color: var(--ink-muted);
+}
+
+.close:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
 
 .note {
@@ -42,8 +48,12 @@
   border: 0;
   border-top: 1px solid var(--line);
   background: transparent;
-  font-weight: 600;
+  font-weight: 700;
   text-align: start;
+}
+
+.browse:hover {
+  color: var(--accent-ink);
 }
 
 .arrow {

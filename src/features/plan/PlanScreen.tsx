@@ -46,6 +46,7 @@ export function PlanScreen() {
       )}
 
       <Segmented
+        look="tabs"
         legend={t('programs.label')}
         value={program}
         onChange={(value) => actions.setProgram(value)}
@@ -63,15 +64,20 @@ export function PlanScreen() {
             <MissedBanner session={missed} sessions={plan.sessions} today={today} context="plan" />
           )}
 
-          {upcoming ? (
-            <TodayHero session={upcoming} today={today} />
-          ) : (
-            <Section title={t('plan.blockDone.title')} description={t('plan.blockDone.body')} />
-          )}
-
-          <BlockCard sessions={plan.sessions} today={today} />
-          <WeekStrip sessions={plan.sessions} today={today} />
-          <VolumePanel volume={volume} />
+          <div className={styles.overviewGrid}>
+            <div className={styles.sideStack}>
+              {upcoming ? (
+                <TodayHero session={upcoming} today={today} />
+              ) : (
+                <Section title={t('plan.blockDone.title')} description={t('plan.blockDone.body')} />
+              )}
+              <BlockCard sessions={plan.sessions} today={today} />
+              <WeekStrip sessions={plan.sessions} today={today} />
+            </div>
+            <div className={styles.sideStack}>
+              <VolumePanel volume={volume} />
+            </div>
+          </div>
 
           <h2 className={styles.heading}>{t('plan.allSessions')}</h2>
           <WeekList sessions={plan.sessions} today={today} />

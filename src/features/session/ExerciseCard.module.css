@@ -1,4 +1,4 @@
-/* Design system: ExerciseCard. */
+/* Design system: ExerciseCard. Scoreboard prescription for instant legibility across the room. */
 .card {
   --field-bg: var(--bg);
 
@@ -6,8 +6,14 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--surface);
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.complete {
+  border-color: color-mix(in oklab, var(--good) 45%, var(--line));
 }
 
 .body {
@@ -23,11 +29,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 30px;
+  min-height: 32px;
 }
 
 .name {
   font-size: var(--display-s);
+  letter-spacing: -0.02em;
 }
 
 .muscles {
@@ -36,12 +43,17 @@
   font-size: var(--text-body-s);
 }
 
-/* The numbers are the interface: the prescription is the largest thing on the card. */
+/* The numbers are the interface: athletic scoreboard prescription strip. */
 .rx {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-variant-numeric: tabular-nums;
@@ -49,13 +61,19 @@
   line-height: 1;
 }
 
+.complete .rx {
+  border-inline-start-color: var(--good);
+}
+
 .dose {
   font-size: var(--display-rx);
+  letter-spacing: -0.03em;
 }
 
 .load {
   color: var(--accent);
   font-size: var(--display-m);
+  letter-spacing: -0.02em;
 }
 
 .complete .dose {
@@ -71,9 +89,9 @@
 
 /* A tappable data chip: dotted underline, opens its explanation. */
 .chipButton {
-  padding: 5px 10px;
-  border: 0;
-  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
   background: var(--surface-3);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -81,6 +99,11 @@
   font-variant-numeric: tabular-nums;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.chipButton:hover {
+  border-color: var(--line-strong);
 }
 
 .note {
@@ -91,17 +114,27 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 30px;
+  min-height: 32px;
   padding: 0 var(--space-3);
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: transparent;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
   color: var(--ink);
   font-size: var(--text-caption);
+  font-weight: 600;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.swap:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface-3);
 }
 
 .swap:disabled {
   color: var(--ink-muted);
+  opacity: 0.6;
 }
 
 .swap svg {
@@ -112,7 +145,7 @@
 @media (min-width: 44rem) {
   .card {
     display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
   }
 
   .card > :nth-child(n + 3) {
