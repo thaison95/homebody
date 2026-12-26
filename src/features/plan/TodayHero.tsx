@@ -63,13 +63,18 @@ export function TodayHero({ session, today }: { session: LoadedSession; today: I
     labels.phase(session),
   ].join(' · ');
 
+  const effectiveRir =
+    session.items.length > 0
+      ? Math.min(...session.items.map((item) => item.rir ?? session.rir))
+      : session.rir;
+
   return (
     <section className={styles.hero} aria-labelledby="next-session-title">
       <div className={styles.top}>
         <Eyebrow accent>{eyebrow}</Eyebrow>
         {!session.deload && (
           <Chip kind="data" className={styles.rir}>
-            {t('plan.hero.rirChip', { rir: session.rir })}
+            {t('plan.hero.rirChip', { rir: effectiveRir })}
           </Chip>
         )}
       </div>

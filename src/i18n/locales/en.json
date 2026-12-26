@@ -216,11 +216,11 @@
     "session": {
       "guideTitle": "Badminton session structure & tempo",
       "warmup30": "5 min warm-up: circle wrists, ankles, shoulders, and knees thoroughly before starting.",
-      "warmup15": "2 min quick warm-up (wrists, shoulders, knees). Run exercises 1–3 as a 3-round circuit (rest 60 s after each round), then finish with 1 set of Band External Rotation.",
-      "BM1": "Superset flow: pair 1 + 2 (Group A) and 3 + 4 (Group B). Rest 30–45 s between exercises and 60 s between rounds, then finish with 5 min stretching.",
+      "warmup15": "2 min quick warm-up (wrists, ankles, shoulders, knees). Run exercises 1–2 as an alternating superset (rest 45 s between exercises), then lunges, and finish with 1 set of Band External Rotation.",
+      "BM1": "Superset flow: pair 1 + 2 (Group A) and 3 + 4 (Group B). Rest 75–90 s on Swing/Pullups, 45–60 s on Power Twister/External Rotation, then finish with 5 min stretching.",
       "BM2": "Focus on knee stability in lunges, a braced core on the bar, and controlled wrist flexion/extension. Finish with 5 min stretching.",
-      "BM3": "Focus on single-leg landing balance, crisp upper-back posture in face pulls, fast/controlled power twister bends, and explosive wrist snaps.",
-      "BMQ": "80/20 Pareto circuit (11 min main block + 2 min shoulder-care finisher): push pace with minimal rest inside each round.",
+      "BM3": "Focus on single-leg balance, upper-back stability in face pulls and one-arm rows, controlled calf raises for Achilles resilience, and crisp explosive wrist snaps.",
+      "BMQ": "80/20 Pareto express session: alternate kettlebell swing and pullups with ~45 s transition so power and strength stay sharp instead of turning into pure cardio.",
       "tips": "Control the lowering phase (2 s eccentric), keep initial tension on resistance bands, and warm up wrists & shoulders well."
     }
   },
@@ -287,11 +287,11 @@
     },
     "BM3": {
       "name": "Badminton 3 · Balance & Reaction",
-      "focus": "Single-leg stability, upper back & wrist snap"
+      "focus": "Single-leg balance, upper back, calves/Achilles & wrist snap"
     },
     "BMQ": {
-      "name": "Badminton Express · 15′ Pareto",
-      "focus": "3-round compound circuit + rotator cuff finisher"
+      "name": "Badminton Express · Pareto",
+      "focus": "Swing & pullup superset, lunge & shoulder care"
     }
   },
   "phase": {
@@ -322,7 +322,9 @@
     "lightestTooHeavy": "Even the lightest weight is on the heavy side: do fewer reps and build up gradually.",
     "notEnoughWeight": "Not enough weight for the target rep range: slow the lowering phase down to 3 seconds.",
     "bigStep": "A big weight jump: fewer reps than usual for now, they will come back next week.",
-    "tooManyReps": "That is a lot of reps: switch to a harder variation or slow down, 3 seconds on the way down."
+    "tooManyReps": "That is a lot of reps: switch to a harder variation or slow down, 3 seconds on the way down.",
+    "tooLightPower": "Resistance is light/capped for this explosive slot: keep every rep fast and crisp, stop if speed drops, or add a brief pause between reps.",
+    "rangeCapped": "Target rep ceiling reached for this slot: increase resistance or slow the lowering phase to keep progressing."
   },
   "shell": {
     "skip": "Skip to content",
@@ -455,7 +457,8 @@
     "volume": {
       "title": "This week’s load",
       "map": "Muscle map →",
-      "about": "Working sets per muscle; secondary work counts as half a set. The marked zone is {{min}}–{{max}} sets, the optimal range for the “{{goal}}” goal."
+      "about": "Working sets per muscle; secondary work counts as half a set. The marked zone is {{min}}–{{max}} sets, the optimal range for the “{{goal}}” goal.",
+      "aboutSupplemental": "Working sets per muscle; secondary work counts as half a set. The marked zone is {{min}}–{{max}} sets, suited for supplemental sport S&C alongside court play."
     },
     "blockCard": {
       "title": "Block {{block}} · {{weeks}}",
@@ -529,7 +532,8 @@
       "warmupSet": "{{weight}} kg × {{reps}}",
       "warmupSetPair": "2 × {{weight}} kg × {{reps}}",
       "explain": "≈1RM is the estimated one-rep max: the heaviest weight you could lift once in this exercise with good form{{perHand}}. You never have to test it. It is calculated with the Epley formula from the weight, the reps and the reps in reserve: weight × (1 + (reps + reserve) / 30). Today: {{weight}} × (1 + ({{reps}} + {{rir}}) / 30) ≈ {{result}} kg. This number shows your strength growing even when the weights and reps change, and the calculator uses it to pick the weights for your next sessions.",
-      "explainPerHand": " (per hand here)"
+      "explainPerHand": " (per hand here)",
+      "explainCapped": "Estimated 1RM is ~{{capacity}} kg, while reps are capped inside this slot’s {{min}}–{{max}} range for quality and sport transfer."
     },
     "plates": {
       "label": "Plates on each side",
@@ -670,10 +674,10 @@
       "plan": "Plan"
     },
     "period": {
-      "label": "Period",
+      "0": "All time",
       "7": "7 days",
       "30": "30 days",
-      "0": "All time"
+      "label": "Period"
     },
     "front": "Front",
     "back": "Back",
@@ -720,7 +724,8 @@
       "exercises_other": "{{count}} {{muscle}} exercises",
       "browse": "Show ↓",
       "close": "Close {{muscle}}"
-    }
+    },
+    "normSupplemental": "Optimal supplemental range: {{min}}–{{max}} sets per week (scaled down for small muscles)."
   },
   "library": {
     "count_one": "{{count}} exercise",

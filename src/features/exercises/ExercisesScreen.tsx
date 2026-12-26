@@ -7,7 +7,14 @@ import { Panel } from '@/components/Panel';
 import { Section } from '@/components/Section';
 import { Segmented } from '@/components/Segmented';
 import { MUSCLE_IDS, type MuscleId } from '@/data';
-import { addDays, GOALS, muscleLoad, volumeTier } from '@/engine';
+import {
+  addDays,
+  GOALS,
+  muscleLoad,
+  SUPPLEMENTAL_WEEKLY_SETS,
+  type VolumeMode,
+  volumeTier,
+} from '@/engine';
 import { useFormat } from '@/i18n/useFormat';
 import { MUSCLE_MODES, type MuscleMode, navigate } from '@/lib/router';
 import { useToday } from '@/lib/useToday';
@@ -37,6 +44,8 @@ export function ExercisesScreen({ mode = 'overview', muscle }: Props) {
   const { volume } = usePlan();
   const history = useAppStore((store) => store.history);
   const goal = useAppStore((store) => store.state.profile.goal);
+  const program = useAppStore((store) => store.state.program ?? 'auto');
+  const volumeMode: VolumeMode = program === 'auto' ? 'goal' : 'supplemental';
   const [period, setPeriod] = useState<Period>(7);
 
   const week = muscleLoad(history, CATALOG, { today, days: 7 });
@@ -47,10 +56,11 @@ export function ExercisesScreen({ mode = 'overview', muscle }: Props) {
   const heated = mode !== 'overview';
   const perWeek = mode === 'plan' ? volume : window.perWeek;
   const setsOf = (id: MuscleId) => perWeek[id] ?? 0;
-  const tierOf = (id: MuscleId) => volumeTier(id, setsOf(id), goal);
+  const tierOf = (id: MuscleId) => volumeTier(id, setsOf(id), goal, volumeMode);
   // The selected muscle is always rated, in the overview by the last seven days.
   const detailTier =
-    muscle && (heated ? tierOf(muscle) : volumeTier(muscle, week.perWeek[muscle] ?? 0, goal));
+    muscle &&
+    (heated ? tierOf(muscle) : volumeTier(muscle, week.perWeek[muscle] ?? 0, goal, volumeMode));
 
   const go = (next: { mode?: MuscleMode; muscle?: MuscleId | undefined }) => {
     const nextMode = next.mode ?? mode;
@@ -77,7 +87,8 @@ export function ExercisesScreen({ mode = 'overview', muscle }: Props) {
       .filter((entry) => entry.date <= today)
       .map((entry) => entry.sessionId),
   ).size;
-  const [min, max] = GOALS[goal].weeklySets;
+  const [min, max] =
+    volumeMode === 'supplemental' ? SUPPLEMENTAL_WEEKLY_SETS : GOALS[goal].weeklySets;
   const scaleMax = Math.max(max * 1.2, ...MUSCLE_IDS.map(setsOf));
   const ranked = [...MUSCLE_IDS].sort((a, b) => setsOf(b) - setsOf(a));
 
@@ -135,6 +146,7 @@ export function ExercisesScreen({ mode = 'overview', muscle }: Props) {
         <MuscleDetail
           muscle={muscle}
           goal={goal}
+          volumeMode={volumeMode}
           today={today}
           tier={detailTier}
           sets7={week.total[muscle] ?? 0}
@@ -153,7 +165,13 @@ export function ExercisesScreen({ mode = 'overview', muscle }: Props) {
         <Section
           title={t(mode === 'plan' ? 'map.ranked.plan' : `map.ranked.done${period}`)}
           description={[
-            t('map.norm', { goal: t(`goal.${goal}`).toLocaleLowerCase(format.locale), min, max }),
+            volumeMode === 'supplemental'
+              ? t('map.normSupplemental', { min, max })
+              : t('map.norm', {
+                  goal: t(`goal.${goal}`).toLocaleLowerCase(format.locale),
+                  min,
+                  max,
+                }),
             mode === 'done' && Object.keys(window.total).length === 0 ? t('map.noHistory') : null,
           ]
             .filter(Boolean)

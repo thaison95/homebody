@@ -1,6 +1,6 @@
 import type { MuscleId, PatternId } from '@/data/schema';
 
-import type { Goal, Level, Rating, RepRange, TemplateId } from './types';
+import type { Goal, Level, Rating, RepRange, SlotFocus, TemplateId } from './types';
 
 /**
  * Training level.
@@ -182,7 +182,7 @@ export const TEMPLATES: Record<TemplateId, { variant: number; slots: readonly Pa
   GB: { variant: 1, slots: ['hinge', 'squat', 'lunge', 'glute', 'calves', 'core'] },
   BM1: { variant: 0, slots: ['hinge', 'pull_vertical', 'push_horizontal', 'rear_delts'] },
   BM2: { variant: 1, slots: ['lunge', 'core', 'core', 'forearms'] },
-  BM3: { variant: 2, slots: ['hinge', 'rear_delts', 'push_horizontal', 'forearms'] },
+  BM3: { variant: 2, slots: ['hinge', 'rear_delts', 'pull_horizontal', 'calves', 'forearms'] },
   BMQ: { variant: 0, slots: ['hinge', 'pull_vertical', 'lunge', 'rear_delts'] },
 };
 
@@ -202,13 +202,17 @@ export type FixedProgramSlot = {
   exerciseId: string;
   sets: number;
   rest: number;
+  focus: SlotFocus;
   reps?: RepRange;
 };
 
 export type FixedProgramTemplate = {
-  minutes: number;
+  warmupSeconds: number;
   items: readonly FixedProgramSlot[];
 };
+
+/** Optimal weekly hard sets per large muscle for supplemental sport S&C alongside court play. */
+export const SUPPLEMENTAL_WEEKLY_SETS: readonly [min: number, max: number] = [6, 10];
 
 /** Fixed templates for the Badminton & Home Strength routines (`tap-gemini.md`). */
 export const PROGRAM_SPLITS: Record<'badminton_30' | 'badminton_15', readonly TemplateId[]> = {
@@ -218,46 +222,51 @@ export const PROGRAM_SPLITS: Record<'badminton_30' | 'badminton_15', readonly Te
 
 export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>> = {
   BM1: {
-    minutes: 30,
+    warmupSeconds: 300,
     items: [
       {
         pattern: 'hinge',
         exerciseId: 'Kettlebell_Swing',
         sets: 3,
-        rest: 45,
-        reps: { target: 15, min: 12, max: 20 },
+        rest: 75,
+        focus: 'power',
+        reps: { target: 13, min: 12, max: 15 },
       },
       {
         pattern: 'pull_vertical',
         exerciseId: 'Pullups',
         sets: 3,
-        rest: 60,
+        rest: 90,
+        focus: 'strength',
         reps: { target: 7, min: 6, max: 8 },
       },
       {
         pattern: 'push_horizontal',
         exerciseId: 'Power_Twister_Bend',
-        sets: 3,
-        rest: 45,
+        sets: 2,
+        rest: 60,
+        focus: 'strength',
         reps: { target: 11, min: 10, max: 12 },
       },
       {
         pattern: 'rear_delts',
         exerciseId: 'External_Rotation_with_Band',
         sets: 3,
-        rest: 60,
-        reps: { target: 15, min: 15, max: 15 },
+        rest: 45,
+        focus: 'prehab',
+        reps: { target: 15, min: 12, max: 15 },
       },
     ],
   },
   BM2: {
-    minutes: 30,
+    warmupSeconds: 300,
     items: [
       {
         pattern: 'lunge',
         exerciseId: 'Kettlebell_Goblet_Lunge',
         sets: 3,
-        rest: 60,
+        rest: 75,
+        focus: 'strength',
         reps: { target: 10, min: 8, max: 12 },
       },
       {
@@ -265,32 +274,36 @@ export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>
         exerciseId: 'Hanging_Leg_Raise',
         sets: 3,
         rest: 60,
+        focus: 'strength',
         reps: { target: 11, min: 10, max: 12 },
       },
       {
         pattern: 'core',
         exerciseId: 'Band_Woodchopper',
         sets: 3,
-        rest: 45,
-        reps: { target: 12, min: 12, max: 12 },
+        rest: 60,
+        focus: 'power',
+        reps: { target: 12, min: 10, max: 12 },
       },
       {
         pattern: 'forearms',
         exerciseId: 'Band_Kettlebell_Wrist_Curl',
-        sets: 3,
+        sets: 2,
         rest: 45,
+        focus: 'prehab',
         reps: { target: 18, min: 15, max: 20 },
       },
     ],
   },
   BM3: {
-    minutes: 30,
+    warmupSeconds: 300,
     items: [
       {
         pattern: 'hinge',
         exerciseId: 'Kettlebell_One-Legged_Deadlift',
         sets: 3,
-        rest: 60,
+        rest: 75,
+        focus: 'strength',
         reps: { target: 9, min: 8, max: 10 },
       },
       {
@@ -298,39 +311,52 @@ export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>
         exerciseId: 'Band_Face_Pull',
         sets: 3,
         rest: 45,
-        reps: { target: 15, min: 15, max: 15 },
+        focus: 'prehab',
+        reps: { target: 15, min: 12, max: 15 },
       },
       {
-        pattern: 'push_horizontal',
-        exerciseId: 'Power_Twister_Bend',
+        pattern: 'pull_horizontal',
+        exerciseId: 'One-Arm_Kettlebell_Row',
+        sets: 3,
+        rest: 60,
+        focus: 'strength',
+        reps: { target: 10, min: 8, max: 12 },
+      },
+      {
+        pattern: 'calves',
+        exerciseId: 'Calf_Raises_-_With_Bands',
         sets: 3,
         rest: 45,
-        reps: { target: 11, min: 10, max: 12 },
+        focus: 'prehab',
+        reps: { target: 18, min: 15, max: 20 },
       },
       {
         pattern: 'forearms',
         exerciseId: 'Band_Wrist_Snap',
-        sets: 3,
-        rest: 45,
-        reps: { target: 20, min: 20, max: 20 },
+        sets: 2,
+        rest: 60,
+        focus: 'power',
+        reps: { target: 18, min: 15, max: 20 },
       },
     ],
   },
   BMQ: {
-    minutes: 15,
+    warmupSeconds: 120,
     items: [
       {
         pattern: 'hinge',
         exerciseId: 'Kettlebell_Swing',
         sets: 3,
-        rest: 20,
-        reps: { target: 15, min: 12, max: 20 },
+        rest: 45,
+        focus: 'power',
+        reps: { target: 13, min: 12, max: 15 },
       },
       {
         pattern: 'pull_vertical',
         exerciseId: 'Pullups',
         sets: 3,
-        rest: 20,
+        rest: 45,
+        focus: 'strength',
         reps: { target: 7, min: 6, max: 8 },
       },
       {
@@ -338,6 +364,7 @@ export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>
         exerciseId: 'Kettlebell_Goblet_Lunge',
         sets: 3,
         rest: 60,
+        focus: 'strength',
         reps: { target: 8, min: 6, max: 10 },
       },
       {
@@ -345,7 +372,8 @@ export const PROGRAM_TEMPLATES: Partial<Record<TemplateId, FixedProgramTemplate>
         exerciseId: 'External_Rotation_with_Band',
         sets: 1,
         rest: 30,
-        reps: { target: 18, min: 15, max: 20 },
+        focus: 'prehab',
+        reps: { target: 15, min: 12, max: 18 },
       },
     ],
   },

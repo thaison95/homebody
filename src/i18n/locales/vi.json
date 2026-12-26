@@ -211,11 +211,11 @@
     "session": {
       "guideTitle": "Cấu trúc buổi tập & Lưu ý cầu lông",
       "warmup30": "5 phút khởi động: xoay kỹ cổ tay, cổ chân, vai và khớp gối trước khi vào bài chính.",
-      "warmup15": "2 phút khởi động nhanh (cổ tay, vai, khớp gối). Tập liên tục 3 vòng (Rounds) các bài 1–3, nghỉ 60 giây sau mỗi vòng; kết thúc bằng 1 hiệp Xoay vai ngoài.",
-      "BM1": "Tập Superset: Nhóm A (Bài 1 + 2), Nhóm B (Bài 3 + 4). Nghỉ 30–45 giây giữa các bài, nghỉ 60 giây giữa các hiệp. Cuối buổi giãn cơ 5 phút.",
+      "warmup15": "2 phút khởi động nhanh (cổ tay, cổ chân, vai, khớp gối). Ghép Superset xen kẽ bài 1–2 (nghỉ 45 giây giữa hai bài để giữ sức mạnh & phát lực), tiếp đến Lunge và kết thúc bằng 1 hiệp Xoay vai ngoài.",
+      "BM1": "Tập Superset: Nhóm A (Bài 1 + 2), Nhóm B (Bài 3 + 4). Nghỉ 75–90 giây cho Swing/Kéo xà, 45–60 giây cho Gậy lò xo/Xoay vai ngoài. Cuối buổi giãn cơ 5 phút.",
       "BM2": "Tập trung giữ vững khớp gối khi Lunge cứu cầu, siết cơ bụng trên xà và cuộn cổ tay chậm rãi. Cuối buổi giãn cơ 5 phút.",
-      "BM3": "Tập trung thăng bằng đơn chân khi tiếp đất, ép bả vai ở Face Pull, bẻ gậy lò xo nhịp kiểm soát/nhanh và búng cổ tay bộc phát.",
-      "BMQ": "Lịch trình Pareto 80/20 (11 phút mạch chính + 2 phút Finisher bảo vệ vai): không nghỉ giữa các bài trong cùng 1 vòng.",
+      "BM3": "Tập trung thăng bằng đơn chân, kéo lưng giữa cân bằng vai (Face Pull & Chèo tạ ấm một tay), nhón bắp chân kiểm soát bảo vệ gân Achilles và búng cổ tay bộc phát.",
+      "BMQ": "Buổi rút gọn Pareto 80/20: xen kẽ Swing và Kéo xà với 45 giây nghỉ chuyển bài để giữ chất lượng phát lực và sức mạnh thay vì biến thành cardio thuần.",
       "tips": "Kiểm soát chiều hạ/nhả chậm 2 giây (Eccentric), luôn giữ dây kháng lực hơi căng từ đầu và khởi động thật kỹ cổ tay & khớp vai."
     }
   },
@@ -282,11 +282,11 @@
     },
     "BM3": {
       "name": "Buổi 3 · Thăng bằng & Phản xạ",
-      "focus": "Trụ đơn chân, lưng trên thủ cầu & búng cổ tay"
+      "focus": "Thăng bằng đơn chân, lưng trên, bắp chân/Achilles & búng cổ tay"
     },
     "BMQ": {
-      "name": "Cấp tốc 15′ · Pareto 80/20",
-      "focus": "3 vòng Compound bộc phát + Finisher bảo vệ vai"
+      "name": "Cầu lông Rút gọn · Pareto",
+      "focus": "Superset Swing & Kéo xà, Lunge & bảo vệ vai"
     }
   },
   "phase": {
@@ -317,7 +317,9 @@
     "lightestTooHeavy": "Ngay cả mức tạ nhẹ nhất vẫn hơi nặng: hãy làm ít lần hơn và tăng dần qua từng tuần.",
     "notEnoughWeight": "Mức tạ hiện có hơi nhẹ so với mục tiêu: hãy hãm chậm pha hạ tạ trong 3 giây.",
     "bigStep": "Bước nhảy tạ khá lớn: tạm thời làm ít lần hơn, số lần sẽ tăng lại ở tuần sau.",
-    "tooManyReps": "Số lần lặp đã khá cao: hãy chuyển sang biến thể khó hơn hoặc hạ chậm 3 giây mỗi lần."
+    "tooManyReps": "Số lần lặp đã khá cao: hãy chuyển sang biến thể khó hơn hoặc hạ chậm 3 giây mỗi lần.",
+    "tooLightPower": "Mức kháng lực đang nhẹ hoặc bị giới hạn cho bài bộc phát: giữ từng lần nhanh và dứt khoát, dừng nếu tốc độ giảm, hoặc nghỉ dừng 1 giây giữa mỗi lần.",
+    "rangeCapped": "Đã chạm trần số lần mục tiêu của bài này: tăng kháng lực (tạ/dây dày hơn) hoặc hãm chậm pha hạ để tiếp tục tiến bộ."
   },
   "shell": {
     "skip": "Chuyển đến nội dung",
@@ -446,7 +448,8 @@
     "volume": {
       "title": "Khối lượng tuần này",
       "map": "Bản đồ cơ →",
-      "about": "Số hiệp chính mỗi nhóm cơ; nhóm cơ phụ tính nửa hiệp. Vùng đánh dấu là {{min}}–{{max}} hiệp, ngưỡng tối ưu cho mục tiêu “{{goal}}”."
+      "about": "Số hiệp chính mỗi nhóm cơ; nhóm cơ phụ tính nửa hiệp. Vùng đánh dấu là {{min}}–{{max}} hiệp, ngưỡng tối ưu cho mục tiêu “{{goal}}”.",
+      "aboutSupplemental": "Số hiệp chính mỗi nhóm cơ; nhóm cơ phụ tính nửa hiệp. Vùng đánh dấu là {{min}}–{{max}} hiệp, ngưỡng phù hợp cho tập bổ trợ thể thao song song với đánh cầu trên sân."
     },
     "blockCard": {
       "title": "Chu kỳ {{block}} · {{weeks}}",
@@ -518,7 +521,8 @@
       "warmupSet": "{{weight}} kg × {{reps}}",
       "warmupSetPair": "2 × {{weight}} kg × {{reps}}",
       "explain": "≈1RM là mức tạ tối đa ước tính cho 1 lần lặp chuẩn kỹ thuật{{perHand}}. Tính theo công thức Epley: tạ × (1 + (số lần + dự trữ) / 30). Hôm nay: {{weight}} × (1 + ({{reps}} + {{rir}}) / 30) ≈ {{result}} kg.",
-      "explainPerHand": " (tính theo mỗi tay)"
+      "explainPerHand": " (tính theo mỗi tay)",
+      "explainCapped": "Sức tối đa 1RM ước tính khoảng {{capacity}} kg, nhưng số lần được giữ trong khung {{min}}–{{max}} để đảm bảo chất lượng kỹ thuật và chuyển hóa cho cầu lông."
     },
     "plates": {
       "label": "Bánh tạ mỗi bên",
@@ -658,10 +662,10 @@
       "plan": "Kế hoạch"
     },
     "period": {
-      "label": "Khoảng thời gian",
+      "0": "Toàn bộ",
       "7": "7 ngày",
       "30": "30 ngày",
-      "0": "Toàn bộ"
+      "label": "Khoảng thời gian"
     },
     "front": "Mặt trước",
     "back": "Mặt sau",
@@ -706,7 +710,8 @@
       "exercises_other": "{{count}} bài tập {{muscle}}",
       "browse": "Xem ↓",
       "close": "Đóng {{muscle}}"
-    }
+    },
+    "normSupplemental": "Ngưỡng bổ trợ thể thao: {{min}}–{{max}} hiệp/tuần (giảm tỷ lệ cho nhóm cơ nhỏ)."
   },
   "library": {
     "count_other": "{{count}} bài tập",

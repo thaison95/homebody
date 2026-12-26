@@ -126,12 +126,24 @@ export type TemplatePlan = {
   minutes: number;
 };
 
+/** Training focus of a curated program slot. Controls RIR, rest, and coaching notes. */
+export type SlotFocus = 'power' | 'strength' | 'prehab';
+
+/** Optimal weekly-volume reference range: user goal or sport-supplemental S&C. */
+export type VolumeMode = 'goal' | 'supplemental';
+
 export type PlanItem = SlotPick & {
   sets: number;
   /** Target, minimum and maximum repetitions for the goal. */
   reps: RepRange;
   /** Rest between sets in seconds. */
   rest: number;
+  /** Optional slot-specific reps in reserve (overrides session.rir for curated sport routines). */
+  rir?: number;
+  /** Optional training focus for curated sport slots. */
+  focus?: SlotFocus;
+  /** When true, prescribed reps are clamped into `reps.min..reps.max` instead of drifting unbounded. */
+  fixedRange?: boolean;
 };
 
 export type Session = {
@@ -157,6 +169,8 @@ export type Plan = {
   /** Templates in the order they rotate through the training days. */
   split: readonly TemplateId[];
   templates: Partial<Record<TemplateId, TemplatePlan>>;
+  /** Program mode used to build this plan. */
+  program?: ProgramId;
 };
 
 /** Why a prescription deviates from the ideal rep range. Translated by the UI. */
@@ -165,6 +179,10 @@ export type NoteKey =
   | 'lightestTooHeavy'
   /** The heaviest available weight is too light: reps exceed the range. */
   | 'notEnoughWeight'
+  /** Fixed light resistance on an explosive/power slot: keep reps crisp and capped in range. */
+  | 'tooLightPower'
+  /** A curated reps slot hit its target range ceiling: progress by adding resistance or slowing tempo. */
+  | 'rangeCapped'
   /** The step to the next weight is large: reps fall below the range for now. */
   | 'bigStep'
   /** A bodyweight exercise became too easy: more than 25 reps per set. */

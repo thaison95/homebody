@@ -37,6 +37,14 @@ export function nearestBelow(target: number, weights: readonly number[]): number
   return result;
 }
 
+/** Progresses reps cleanly inside a fixed range across a training block. */
+function clampedProgressReps(range: RepRange, week: number, deload: boolean): number {
+  if (deload) return Math.max(1, Math.round(range.min * 0.85));
+  const span = Math.max(0, range.max - range.min);
+  const step = Math.min(span, Math.floor((week % 4) * (span / 2)));
+  return Math.min(range.max, range.min + step);
+}
+
 export type LoadChoice = { weight: number; reps: number; note?: NoteKey };
 
 /**
@@ -106,13 +114,13 @@ export function computeLoads(plan: Plan, input: EngineInput, catalog: Catalog): 
   const capacity: Record<string, Capacity> = {};
 
   const sessions = plan.sessions.map((session): LoadedSession => {
-    const rir = session.rir;
     let warmupPending = true;
 
     const items = session.items.map((item): LoadedItem => {
       const exercise = catalog.byId.get(item.exerciseId);
       if (!exercise) throw new Error(`Unknown exercise id "${item.exerciseId}"`);
       const id = exercise.id;
+      const rir = item.rir ?? session.rir;
 
       const carried = input.carried[id];
       const anchor = (capacity[id] ??= carried
@@ -146,29 +154,47 @@ export function computeLoads(plan: Plan, input: EngineInput, catalog: Catalog): 
         const effective = session.deload ? scaled * DELOAD_LOAD : scaled;
         const choice = pickLoad(effective, item.reps, rir, options);
 
+        // Curated sport routines cap reps inside the slot's range instead of
+        // letting Epley prescribe 30-rep ballistic or unilateral sets with a light kettlebell.
+        const wasCapped = Boolean(item.fixedRange && choice.reps > item.reps.max);
+        const capped: LoadChoice = wasCapped
+          ? {
+              weight: choice.weight,
+              reps: clampedProgressReps(item.reps, session.week, session.deload),
+              ...(!session.deload && {
+                note: item.focus === 'power' ? 'tooLightPower' : 'notEnoughWeight',
+              }),
+            }
+          : choice;
+
         if (applied) {
-          const weight = applied.weight ?? choice.weight;
-          const reps = applied.reps ?? choice.reps;
+          const weight = applied.weight ?? capped.weight;
+          const reps = applied.reps ?? capped.reps;
+          const ratingOnlyEasyOnCap =
+            wasCapped && applied.weight == null && applied.reps == null && rating === 'easy';
           let achieved = e1rm(weight, Math.max(1, reps), actualRir);
           if (session.deload) achieved /= DELOAD_LOAD;
+          // Do not collapse tracked e1RM when a user rates capped light-weight reps as easy.
+          const nextCapacity =
+            ratingOnlyEasyOnCap && achieved < scaled ? scaled : reanchor(achieved);
           prescription = {
             type: 'weighted',
             weight,
             reps,
             options,
-            capacity: reanchor(achieved),
-            edited: true,
+            capacity: nextCapacity,
+            edited: !ratingOnlyEasyOnCap || achieved >= scaled,
           };
         } else {
           prescription = {
             type: 'weighted',
-            weight: choice.weight,
-            reps: choice.reps,
+            weight: capped.weight,
+            reps: capped.reps,
             options,
             capacity: scaled,
             edited: false,
           };
-          if (choice.note) prescription.note = choice.note;
+          if (capped.note) prescription.note = capped.note;
         }
 
         if (warmupPending && exercise.compound && !session.deload) {
@@ -181,23 +207,39 @@ export function computeLoads(plan: Plan, input: EngineInput, catalog: Catalog): 
           warmupPending = false;
         }
       } else if (exercise.type === 'reps') {
-        const planned = session.deload
-          ? Math.round((projected - 4) * 0.8)
+        const rawPlanned = session.deload
+          ? Math.round((projected - rir) * 0.8)
           : Math.round(projected - rir);
+        // Only cap fixedRange reps from above so beginners are never pushed over max reps.
+        const maxAllowed = session.deload
+          ? Math.max(1, Math.round(item.reps.max * 0.8))
+          : item.reps.max;
+        const wasCapped = Boolean(item.fixedRange && rawPlanned > maxAllowed);
+        const planned = wasCapped ? maxAllowed : rawPlanned;
         const reps = Math.max(1, Math.min(40, planned));
 
         if (applied) {
           const done = applied.reps ?? reps;
-          const achieved = session.deload ? done / 0.8 + 4 + (actualRir - rir) : done + actualRir;
+          const ratingOnlyEasyOnCap = wasCapped && applied.reps == null && rating === 'easy';
+          const achieved = session.deload ? done / 0.8 + rir + (actualRir - rir) : done + actualRir;
+          // Do not collapse tracked max reps when a user rates capped slot reps as easy.
+          const nextCapacity =
+            ratingOnlyEasyOnCap && achieved < projected
+              ? projected
+              : reanchor(Math.max(1, achieved));
           prescription = {
             type: 'reps',
             reps: done,
-            capacity: reanchor(Math.max(1, achieved)),
-            edited: true,
+            capacity: nextCapacity,
+            edited: !ratingOnlyEasyOnCap || achieved >= projected,
           };
         } else {
           prescription = { type: 'reps', reps, capacity: projected, edited: false };
-          if (projected - rir > 25) prescription.note = 'tooManyReps';
+          if (wasCapped && !session.deload) {
+            prescription.note = item.focus === 'power' ? 'tooLightPower' : 'rangeCapped';
+          } else if (!item.fixedRange && projected - rir > 25) {
+            prescription.note = 'tooManyReps';
+          }
         }
       } else {
         const planned = (projected * holdShare(rir, 0.5, session.deload)) / 5;

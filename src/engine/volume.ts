@@ -1,6 +1,11 @@
 import type { MuscleId } from '@/data/schema';
 
-import { GOALS, SECONDARY_SET_VALUE, SMALL_MUSCLE_SCALE } from './constants';
+import {
+  GOALS,
+  SECONDARY_SET_VALUE,
+  SMALL_MUSCLE_SCALE,
+  SUPPLEMENTAL_WEEKLY_SETS,
+} from './constants';
 import { addDays, diffDays } from './dates';
 import type {
   Catalog,
@@ -10,6 +15,7 @@ import type {
   MuscleLoad,
   PlanItem,
   Session,
+  VolumeMode,
   VolumeTier,
 } from './types';
 
@@ -85,19 +91,28 @@ export function muscleLoad(
   return { perWeek, total, last, weeks };
 }
 
-/** Optimal weekly sets for a muscle: the goal's range, scaled down for small muscles. */
-export function optimalWeeklySets(muscle: MuscleId, goal: Goal): [min: number, max: number] {
-  const [min, max] = GOALS[goal].weeklySets;
+/** Optimal weekly sets for a muscle: goal range or supplemental sport range, scaled for small muscles. */
+export function optimalWeeklySets(
+  muscle: MuscleId,
+  goal: Goal,
+  mode: VolumeMode = 'goal',
+): [min: number, max: number] {
+  const [min, max] = mode === 'supplemental' ? SUPPLEMENTAL_WEEKLY_SETS : GOALS[goal].weeklySets;
   const scale = SMALL_MUSCLE_SCALE[muscle] ?? 1;
-  return [min * scale, max * scale];
+  return [Math.round(min * scale * 10) / 10, Math.round(max * scale * 10) / 10];
 }
 
 /**
  * Heat tier of a muscle for a weekly number of sets:
  * 0 no work · 1 very low · 2 below optimal · 3 optimal · 4 above optimal.
  */
-export function volumeTier(muscle: MuscleId, weeklySets: number, goal: Goal): VolumeTier {
-  const [min, max] = optimalWeeklySets(muscle, goal);
+export function volumeTier(
+  muscle: MuscleId,
+  weeklySets: number,
+  goal: Goal,
+  mode: VolumeMode = 'goal',
+): VolumeTier {
+  const [min, max] = optimalWeeklySets(muscle, goal, mode);
   if (!(weeklySets > 0)) return 0;
   if (weeklySets < min * 0.5) return 1;
   if (weeklySets < min) return 2;

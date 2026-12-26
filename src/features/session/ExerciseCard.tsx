@@ -102,7 +102,7 @@ export function ExerciseCard({
 
         <p className={styles.chips}>
           <Chip kind="data">{t('session.card.rest', { time: formatClock(item.rest) })}</Chip>
-          <Chip kind="data">{t('session.card.reserve', { count: session.rir })}</Chip>
+          <Chip kind="data">{t('session.card.reserve', { count: item.rir ?? session.rir })}</Chip>
           {p.type === 'weighted' ? (
             <button
               type="button"
@@ -136,13 +136,24 @@ export function ExerciseCard({
         {p.type === 'weighted' && explaining && (
           <Banner tone="info" className={styles.note}>
             <span id={explainerId}>
-              {t('session.card.explain', {
-                perHand: pair ? t('session.card.explainPerHand') : '',
-                weight: format.number(p.weight),
-                reps: p.reps,
-                rir: session.rir,
-                result: format.number(e1rm(p.weight, p.reps, session.rir), 1),
-              })}
+              {(() => {
+                const effectiveRir = item.rir ?? session.rir;
+                const shownE1rm = e1rm(p.weight, p.reps, effectiveRir);
+                if (item.fixedRange && Math.abs(shownE1rm - p.capacity) > 1) {
+                  return t('session.card.explainCapped', {
+                    capacity: roundedCapacity,
+                    min: item.reps.min,
+                    max: item.reps.max,
+                  });
+                }
+                return t('session.card.explain', {
+                  perHand: pair ? t('session.card.explainPerHand') : '',
+                  weight: format.number(p.weight),
+                  reps: p.reps,
+                  rir: effectiveRir,
+                  result: format.number(shownE1rm, 1),
+                });
+              })()}
             </span>
           </Banner>
         )}

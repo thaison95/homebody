@@ -11,6 +11,7 @@ import {
   type IsoDate,
   optimalWeeklySets,
   RECOVERY_HOURS,
+  type VolumeMode,
   type VolumeTier,
 } from '@/engine';
 import { useFormat } from '@/i18n/useFormat';
@@ -24,6 +25,7 @@ const TIER_TONES = { 0: 'neutral', 1: 'heat1', 2: 'heat2', 3: 'heat3', 4: 'heat4
 type Props = {
   muscle: MuscleId;
   goal: Parameters<typeof optimalWeeklySets>[1];
+  volumeMode?: VolumeMode;
   today: IsoDate;
   /** Tier to show as a chip; omitted in the overview. */
   tier?: VolumeTier | undefined;
@@ -38,12 +40,23 @@ type Props = {
 
 /** The sheet for one muscle: what it does, how much it got, and where to find its exercises. */
 export function MuscleDetail(props: Props) {
-  const { muscle, goal, today, tier, sets7, sets30, planned, lastTrained, onBrowse, onClose } =
-    props;
+  const {
+    muscle,
+    goal,
+    volumeMode = 'goal',
+    today,
+    tier,
+    sets7,
+    sets30,
+    planned,
+    lastTrained,
+    onBrowse,
+    onClose,
+  } = props;
   const { t } = useTranslation();
   const format = useFormat();
   const name = t(`muscles.${muscle}.name`);
-  const [min, max] = optimalWeeklySets(muscle, goal);
+  const [min, max] = optimalWeeklySets(muscle, goal, volumeMode);
   const daysAgo = lastTrained ? diffDays(lastTrained, today) : undefined;
   const count = CATALOG.list.filter((exercise) => exercise.primary.includes(muscle)).length;
 

@@ -229,9 +229,7 @@ describe('PlanScreen', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: 'Badminton 15′' }));
     expect(store().state.program).toBe('badminton_15');
-    expect(
-      screen.getByRole('region', { name: 'Badminton Express · 15′ Pareto' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Badminton Express · Pareto' })).toBeInTheDocument();
   });
 });
 

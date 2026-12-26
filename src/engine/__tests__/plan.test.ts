@@ -388,7 +388,7 @@ describe('rep ranges, rest and set duration', () => {
 });
 
 describe('buildPlan: badminton programs', () => {
-  it('builds the 3-day 30-minute badminton rotation with exact exercises', () => {
+  it('builds the 3-day badminton rotation with rebalanced exercises and realistic durations', () => {
     const plan = buildPlan(
       makeInput({
         program: 'badminton_30',
@@ -402,15 +402,20 @@ describe('buildPlan: badminton programs', () => {
       }),
       catalog,
     );
+    expect(plan.program).toBe('badminton_30');
     expect(plan.split).toEqual(['BM1', 'BM2', 'BM3']);
     expect(plan.sessions.slice(0, 3).map((s) => s.template)).toEqual(['BM1', 'BM2', 'BM3']);
-    expect(plan.sessions[0]?.minutes).toBe(30);
+    expect(plan.sessions[0]?.minutes).toBeGreaterThanOrEqual(24);
+    expect(plan.sessions[0]?.minutes).toBeLessThanOrEqual(35);
     expect(plan.sessions[0]?.items.map((i) => i.exerciseId)).toEqual([
       'Kettlebell_Swing',
       'Pullups',
       'Power_Twister_Bend',
       'External_Rotation_with_Band',
     ]);
+    // Ballistic power slot keeps higher RIR than strength slots.
+    expect(plan.sessions[0]?.items[0]?.rir).toBe(4);
+    expect(plan.sessions[0]?.items[1]?.rir).toBe(3);
     expect(plan.sessions[1]?.items.map((i) => i.exerciseId)).toEqual([
       'Kettlebell_Goblet_Lunge',
       'Hanging_Leg_Raise',
@@ -420,12 +425,16 @@ describe('buildPlan: badminton programs', () => {
     expect(plan.sessions[2]?.items.map((i) => i.exerciseId)).toEqual([
       'Kettlebell_One-Legged_Deadlift',
       'Band_Face_Pull',
-      'Power_Twister_Bend',
+      'One-Arm_Kettlebell_Row',
+      'Calf_Raises_-_With_Bands',
       'Band_Wrist_Snap',
     ]);
+    // Peak week still avoids grinding power/prehab slots to RIR 1.
+    const peak = plan.sessions.find((s) => s.week === 2 && s.template === 'BM1');
+    expect(peak?.items.map((i) => i.rir)).toEqual([3, 2, 2, 2]);
   });
 
-  it('builds the 15-minute Pareto circuit and keeps the 1-set finisher in deload', () => {
+  it('builds the 15-minute Pareto circuit with superset-friendly rest and keeps the 1-set finisher in deload', () => {
     const plan = buildPlan(
       makeInput({
         program: 'badminton_15',
@@ -436,17 +445,18 @@ describe('buildPlan: badminton programs', () => {
     expect(plan.split).toEqual(['BMQ']);
     const week1 = plan.sessions.find((s) => s.week === 0);
     const deload = plan.sessions.find((s) => s.week === 3);
-    expect(week1?.minutes).toBe(15);
-    expect(week1?.items.map((i) => [i.exerciseId, i.sets])).toEqual([
-      ['Kettlebell_Swing', 3],
-      ['Pullups', 3],
-      ['Kettlebell_Goblet_Lunge', 3],
-      ['External_Rotation_with_Band', 1],
+    expect(week1?.minutes).toBeGreaterThanOrEqual(15);
+    expect(week1?.minutes).toBeLessThanOrEqual(22);
+    expect(week1?.items.map((i) => [i.exerciseId, i.sets, i.rest])).toEqual([
+      ['Kettlebell_Swing', 3, 45],
+      ['Pullups', 3, 45],
+      ['Kettlebell_Goblet_Lunge', 3, 60],
+      ['External_Rotation_with_Band', 1, 30],
     ]);
     expect(deload?.items.map((i) => i.sets)).toEqual([2, 2, 2, 1]);
   });
 
-  it('respects swaps and exclusions inside fixed programs', () => {
+  it('respects swaps and exclusions inside fixed programs and preserves slot metadata by key', () => {
     const plan = buildPlan(
       makeInput({
         program: 'badminton_30',
@@ -458,5 +468,35 @@ describe('buildPlan: badminton programs', () => {
     );
     expect(plan.sessions[0]?.items[1]?.exerciseId).toBe('Band_Assisted_Pull-Up');
     expect(plan.sessions[0]?.items[2]?.exerciseId).not.toBe('Power_Twister_Bend');
+
+    // When a slot is dropped completely (no equipment fallback), later slots keep their own reps/rest.
+    const dropped = buildPlan(
+      makeInput({
+        program: 'badminton_30',
+        equipment: { kb: true, bar: false, bands: true, twister: true },
+        excluded: { Pullups: true, 'Chin-Up': true, 'Band_Assisted_Pull-Up': true },
+      }),
+      catalog,
+    );
+    const extRot = dropped.sessions[0]?.items.find(
+      (i) => i.exerciseId === 'External_Rotation_with_Band',
+    );
+    expect(extRot?.key).toBe('BM1|3');
+    expect(extRot?.rest).toBe(45);
+    expect(extRot?.focus).toBe('prehab');
+
+    // Swapping a BM2 core slot to a timed exercise omits fixedRange and uses hold duration.
+    const plankPlan = buildPlan(
+      makeInput({
+        program: 'badminton_30',
+        equipment: { kb: true, bar: true, bands: true, twister: true },
+        swaps: { 'BM2|1': 'Plank' },
+      }),
+      catalog,
+    );
+    const bm2 = plankPlan.sessions.find((s) => s.template === 'BM2');
+    const plank = bm2?.items.find((i) => i.exerciseId === 'Plank');
+    expect(plank?.fixedRange).toBeUndefined();
+    expect(bm2?.minutes).toBeGreaterThanOrEqual(27);
   });
 });

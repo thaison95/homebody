@@ -168,4 +168,14 @@ describe('volume tiers', () => {
       expect(max).toBeGreaterThan(min);
     }
   });
+
+  it('supports supplemental sport S&C ranges without float-rounding errors', () => {
+    expect(optimalWeeklySets('glutes', 'hypertrophy', 'supplemental')).toEqual([6, 10]);
+    expect(optimalWeeklySets('forearms', 'hypertrophy', 'supplemental')).toEqual([3, 5]);
+    expect(optimalWeeklySets('calves', 'hypertrophy', 'supplemental')).toEqual([4.8, 8]);
+    expect(volumeTier('calves', 4.8, 'hypertrophy', 'supplemental')).toBe(3);
+    expect(volumeTier('glutes', 7.5, 'hypertrophy', 'supplemental')).toBe(3);
+    expect(volumeTier('forearms', 5, 'hypertrophy', 'supplemental')).toBe(3);
+    expect(volumeTier('forearms', 9, 'hypertrophy', 'supplemental')).toBe(4);
+  });
 });

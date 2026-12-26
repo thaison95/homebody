@@ -4,7 +4,7 @@ import { BarList } from '@/components/BarList';
 import { ButtonLink } from '@/components/Button';
 import { Section } from '@/components/Section';
 import type { MuscleId } from '@/data';
-import { GOALS, volumeTier } from '@/engine';
+import { GOALS, SUPPLEMENTAL_WEEKLY_SETS, type VolumeMode, volumeTier } from '@/engine';
 import { useFormat } from '@/i18n/useFormat';
 import { routeHref } from '@/lib/router';
 import { useAppStore } from '@/store';
@@ -12,18 +12,22 @@ import { useAppStore } from '@/store';
 /** The scale of the bars, in sets: a little above the highest optimal maximum. */
 const SCALE_MAX = 24;
 
-/** Planned weekly sets per muscle against the optimal range of the goal. */
+/** Planned weekly sets per muscle against the optimal range of the goal or sport mode. */
 export function VolumePanel({ volume }: { volume: Partial<Record<MuscleId, number>> }) {
   const { t } = useTranslation();
   const format = useFormat();
   const goal = useAppStore((store) => store.state.profile.goal);
-  const [min, max] = GOALS[goal].weeklySets;
+  const program = useAppStore((store) => store.state.program ?? 'auto');
+  const mode: VolumeMode = program === 'auto' ? 'goal' : 'supplemental';
+  const [min, max] = mode === 'supplemental' ? SUPPLEMENTAL_WEEKLY_SETS : GOALS[goal].weeklySets;
+  const maxScale =
+    mode === 'supplemental' ? Math.max(Math.ceil(max * 1.4), ...Object.values(volume)) : SCALE_MAX;
 
   const rows = (Object.entries(volume) as [MuscleId, number][])
     .sort((a, b) => b[1] - a[1])
     .map(([muscle, sets]) => ({
       id: muscle,
-      tier: volumeTier(muscle, sets, goal),
+      tier: volumeTier(muscle, sets, goal, mode),
       label: format.capitalize(t(`muscles.${muscle}.name`)),
       value: sets,
       valueText: format.number(sets),
@@ -32,18 +36,22 @@ export function VolumePanel({ volume }: { volume: Partial<Record<MuscleId, numbe
   return (
     <Section
       title={t('plan.volume.title')}
-      description={t('plan.volume.about', {
-        min,
-        max,
-        goal: t(`goal.${goal}`).toLocaleLowerCase(format.locale),
-      })}
+      description={
+        mode === 'supplemental'
+          ? t('plan.volume.aboutSupplemental', { min, max })
+          : t('plan.volume.about', {
+              min,
+              max,
+              goal: t(`goal.${goal}`).toLocaleLowerCase(format.locale),
+            })
+      }
       aside={
         <ButtonLink variant="ghost" size="sm" href={routeHref({ name: 'exercises', mode: 'plan' })}>
           {t('plan.volume.map')}
         </ButtonLink>
       }
     >
-      <BarList rows={rows} max={SCALE_MAX} />
+      <BarList rows={rows} max={maxScale} />
     </Section>
   );
 }

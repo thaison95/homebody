@@ -457,3 +457,96 @@ describe('nextOccurrence', () => {
     expect(nextOccurrence(loaded.sessions, firstSession.id, 'Nope')).toBeUndefined();
   });
 });
+
+describe('computeLoads: badminton fixed programs', () => {
+  const bmInput = (patch: Partial<EngineInput> = {}) =>
+    makeInput({
+      program: 'badminton_30',
+      equipment: { kb: true, bar: true, bands: true, twister: true },
+      equipmentConfig: {
+        db: [8],
+        kb: [8],
+        bb: { bar: 20, step: 2.5, max: 100 },
+        ez: { bar: 10, step: 2.5, max: 50 },
+      },
+      ...patch,
+    });
+
+  it('caps light kettlebell weighted prescriptions inside the slot rep range and quiets note on deload', () => {
+    const loaded = load(bmInput());
+    const swings = [0, 1, 2, 3].map((week) => rxInWeek(loaded, 'Kettlebell_Swing', week));
+    expect(swings.map((p) => p.type === 'weighted' && p.reps)).toEqual([12, 13, 15, 10]);
+    expect(swings[0]?.note).toBe('tooLightPower');
+    expect(swings[3]?.note).toBeUndefined();
+
+    const lunge = rxInWeek(loaded, 'Kettlebell_Goblet_Lunge', 0);
+    expect(lunge.type === 'weighted' && lunge.reps).toBe(8);
+    expect(lunge.note).toBe('notEnoughWeight');
+  });
+
+  it('caps bodyweight/band reps only from above so beginners stay below max', () => {
+    const beg = load(bmInput({ profile: { ...makeInput().profile, level: 'beginner' } }));
+    const adv = load(bmInput({ profile: { ...makeInput().profile, level: 'advanced' } }));
+
+    // Beginners are never forced above their max reps on Pullups or band work.
+    expect(rxInWeek(beg, 'Pullups', 0)).toMatchObject({ type: 'reps', reps: 1 });
+    expect(rxInWeek(beg, 'External_Rotation_with_Band', 0)).toMatchObject({
+      type: 'reps',
+      reps: 7,
+    });
+    expect(rxInWeek(beg, 'Band_Wrist_Snap', 0)).toMatchObject({ type: 'reps', reps: 8 });
+
+    // Advanced athletes stay clamped at the slot ceiling with appropriate notes.
+    expect(rxInWeek(adv, 'External_Rotation_with_Band', 0)).toMatchObject({
+      type: 'reps',
+      reps: 15,
+      note: 'rangeCapped',
+    });
+    expect(rxInWeek(adv, 'Band_Wrist_Snap', 0)).toMatchObject({
+      type: 'reps',
+      reps: 20,
+      note: 'tooLightPower',
+    });
+  });
+
+  it('does not collapse tracked capacity when rating a capped slot easy without edits', () => {
+    const base = bmInput();
+    const firstId = buildPlan(base, catalog).sessions[0]!.id;
+    const baselineSwing = rxInWeek(load(base), 'Kettlebell_Swing', 0).capacity;
+    const easyLoaded = load(
+      bmInput({
+        overrides: { [overrideKey('Kettlebell_Swing', firstId)]: { rating: 'easy' } },
+      }),
+    );
+    const swing = rxInWeek(easyLoaded, 'Kettlebell_Swing', 0);
+    expect(swing.capacity).toBeCloseTo(baselineSwing);
+    expect(swing.rating).toBe('easy');
+    expect(swing.edited).toBe(false);
+
+    const adv = bmInput({ profile: { ...makeInput().profile, level: 'advanced' } });
+    const baseExt = rxInWeek(load(adv), 'External_Rotation_with_Band', 0).capacity;
+    const easyExt = rxInWeek(
+      load({
+        ...adv,
+        overrides: { [overrideKey('External_Rotation_with_Band', firstId)]: { rating: 'easy' } },
+      }),
+      'External_Rotation_with_Band',
+      0,
+    );
+    expect(easyExt.capacity).toBeCloseTo(baseExt);
+    expect(easyExt.rating).toBe('easy');
+    expect(easyExt.edited).toBe(false);
+  });
+
+  it('preserves manual user overrides even on clamped slots', () => {
+    const base = bmInput();
+    const firstId = buildPlan(base, catalog).sessions[0]!.id;
+    const loaded = load(
+      bmInput({
+        overrides: { [overrideKey('Kettlebell_Swing', firstId)]: { weight: 8, reps: 18 } },
+      }),
+    );
+    const swing = loaded.sessions[0]!.items[0]!.prescription;
+    expect(swing).toMatchObject({ type: 'weighted', weight: 8, reps: 18, edited: true });
+  });
+});

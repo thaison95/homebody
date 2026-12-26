@@ -22,6 +22,7 @@ import type {
   Plan,
   RepRange,
   Session,
+  SlotFocus,
   SlotKey,
   SlotPick,
   TemplateId,
@@ -198,6 +199,18 @@ function deloadSets(sets: number): number {
   return Math.max(Math.min(2, sets), sets - 1);
 }
 
+/** Maps a curated sport slot focus and block phase to the appropriate reps in reserve. */
+function slotRir(focus: SlotFocus, sessionRir: number, deload: boolean): number {
+  if (focus === 'power') return deload ? 5 : Math.max(3, sessionRir + 1);
+  return deload ? 4 : Math.max(2, sessionRir);
+}
+
+/** Extracts the original template slot index encoded in `SlotKey` (`<template>|<index>`). */
+function slotIndexOf(key: SlotKey): number {
+  const raw = key.split('|')[1];
+  return raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : -1;
+}
+
 /** Builds a fixed template from a curated program while respecting swaps and exclusions. */
 function buildFixedTemplate(
   template: TemplateId,
@@ -210,11 +223,13 @@ function buildFixedTemplate(
   const pool = catalog.list.filter((e) => !input.excluded[e.id]);
   const used = new Set<string>();
   const items: (SlotPick & { sets: number })[] = [];
+  let seconds = spec.warmupSeconds;
 
   spec.items.forEach((slot, index) => {
     const key = slotKey(template, index);
     const swapId = input.swaps[key];
     const swap = swapId === undefined ? undefined : catalog.byId.get(swapId);
+    const defaultEx = catalog.byId.get(slot.exerciseId);
 
     let exercise: Exercise | undefined;
     if (
@@ -224,18 +239,34 @@ function buildFixedTemplate(
       !input.excluded[swap.id]
     ) {
       exercise = swap;
-    } else if (!input.excluded[slot.exerciseId] && !used.has(slot.exerciseId)) {
-      exercise = catalog.byId.get(slot.exerciseId);
+    } else if (
+      defaultEx &&
+      hasEquipment(defaultEx, input.equipment) &&
+      !input.excluded[defaultEx.id] &&
+      !used.has(defaultEx.id)
+    ) {
+      exercise = defaultEx;
     } else {
-      exercise = candidates(slot.pattern, input.equipment, pool).find((e) => !used.has(e.id));
+      exercise =
+        candidates(slot.pattern, input.equipment, pool).find((e) => !used.has(e.id)) ??
+        (defaultEx && !input.excluded[defaultEx.id] && !used.has(defaultEx.id)
+          ? defaultEx
+          : undefined);
     }
 
     if (!exercise) return;
     used.add(exercise.id);
     items.push({ key, pattern: slot.pattern, exerciseId: exercise.id, sets: slot.sets });
+
+    const work =
+      exercise.type === 'timed'
+        ? exercise.baseline * TIMING.holdFraction
+        : (slot.reps?.target ?? 10) * 2.5;
+    const perSet = (work + TIMING.setOverhead) * (exercise.unilateral ? 2 : 1);
+    seconds += slot.sets * perSet + (slot.sets - 1) * slot.rest + 45;
   });
 
-  return { items, minutes: spec.minutes };
+  return { items, minutes: Math.round(seconds / 60) };
 }
 
 /**
@@ -275,6 +306,7 @@ export function buildPlan(input: EngineInput, catalog: Catalog): Plan {
     const week = Math.floor(offset / 7);
     const phase = block[week % block.length];
     const deload = phase === 'deload';
+    const sessionRir = typeof phase === 'number' ? phase : DELOAD_RIR;
     const shift = shifts.reduce((total, s) => total + (id >= s.at ? s.days : 0), 0);
     const fixedSpec = isFixed ? PROGRAM_TEMPLATES[template] : undefined;
 
@@ -285,23 +317,30 @@ export function buildPlan(input: EngineInput, catalog: Catalog): Plan {
       week,
       template,
       deload,
-      rir: typeof phase === 'number' ? phase : DELOAD_RIR,
+      rir: sessionRir,
       minutes: templatePlan.minutes,
-      items: templatePlan.items.map((item, idx) => {
+      items: templatePlan.items.map((item) => {
         const exercise = catalog.byId.get(item.exerciseId);
         if (!exercise) throw new Error(`Unknown exercise id "${item.exerciseId}"`);
-        const fixedSlot = fixedSpec?.items[idx];
+        const fixedSlot = fixedSpec?.items[slotIndexOf(item.key)];
+        const applyFixed = Boolean(fixedSlot && exercise.type !== 'timed');
         return {
           ...item,
           sets: deload ? deloadSets(item.sets) : item.sets,
           reps: fixedSlot?.reps ?? repRange(exercise, profile.goal),
           rest: fixedSlot?.rest ?? restSeconds(exercise, profile.goal),
+          ...(applyFixed &&
+            fixedSlot && {
+              rir: slotRir(fixedSlot.focus, sessionRir, deload),
+              focus: fixedSlot.focus,
+              fixedRange: true,
+            }),
         };
       }),
     });
   }
 
-  return { sessions, split, templates };
+  return { sessions, split, templates, program };
 }
 
 export type Phase = 'intro' | 'working' | 'peak' | 'deload';
